@@ -94,6 +94,25 @@
       cursor: not-allowed;
     }
 
+    .length-pill {
+      background-color: #FFFFFF;
+      color: #111111;
+      border: 2px solid #111111;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.12s ease, transform 0.1s ease;
+    }
+
+    .length-pill:hover {
+      background-color: #FFF7B2;
+    }
+
+    .length-pill.active {
+      background-color: #188FFF;
+      color: #FFFFFF;
+    }
+
     .option-btn {
       background-color: #FFFFFF;
       border: 2px solid #111111;
@@ -129,13 +148,25 @@
 <body class="min-h-screen py-5 px-3 sm:px-6 flex flex-col items-center">
   <div class="w-full max-w-4xl space-y-4">
     <header class="toybox-outer px-4 py-5 sm:py-6 text-center">
-      <div class="flex justify-start mb-2">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
         <a href="/" class="btn-white px-3 py-1 text-xs sm:text-sm">← Back to Main Page</a>
+        <div class="flex items-center gap-1.5" role="group" aria-label="Test Length">
+          <button type="button" data-mode="small" class="length-pill px-3 py-1 text-xs sm:text-sm">
+            Small (15)
+          </button>
+          <button type="button" data-mode="normal" class="length-pill active px-3 py-1 text-xs sm:text-sm">
+            Normal (25)
+          </button>
+          <button type="button" data-mode="big" class="length-pill px-3 py-1 text-xs sm:text-sm">
+            Big (40)
+          </button>
+        </div>
       </div>
+
       <h1 class="text-2xl sm:text-4xl font-bold tracking-tight text-[#111111]">
         william's brutally honest iq test :)
       </h1>
-      <p class="text-xs sm:text-sm text-[#111111] mt-1.5">
+      <p id="header-subtitle" class="text-xs sm:text-sm text-[#111111] mt-1.5">
         /iqtest • 25 procedural questions • 20:00 timer • zero score inflation
       </p>
 
@@ -267,7 +298,7 @@
           <h3 class="text-lg sm:text-xl font-bold text-[#111111]">
             Answer Notes & Procedural Explanations
           </h3>
-          <span class="text-xs font-bold text-[#111111]">All 25 Generated Items</span>
+          <span id="review-count-label" class="text-xs font-bold text-[#111111]">All 25 Generated Items</span>
         </div>
         <div id="review-list" class="space-y-4"></div>
       </div>
@@ -292,6 +323,12 @@
   </div>
 
   <script>
+    const TEST_MODES = {
+      small: { label: 'Small', count: 15, seconds: 12 * 60 },
+      normal: { label: 'Normal', count: 25, seconds: 20 * 60 },
+      big: { label: 'Big', count: 40, seconds: 32 * 60 }
+    };
+
     const Rand = {
       int: (min, max) => Math.floor(Math.random() * (max - min + 1)) + min,
       pick: (arr) => arr[Math.floor(Math.random() * arr.length)],
@@ -588,73 +625,147 @@
         }
       },
 
+      // Well-defined sequences only: Arithmetic, Geometric, Fibonacci, Squared, Cubic
       generateSequence(tier) {
         let seq = [];
         let answer = 0;
+        let sequenceKind = '';
         let ruleDesc = '';
 
         if (tier === 1) {
-          const start = Rand.int(4, 25);
-          const step1 = Rand.int(3, 9);
-          const step2 = Rand.int(2, 7);
-          seq = [start];
-          for (let i = 1; i < 6; i++) {
-            seq.push(seq[i - 1] + (i % 2 === 1 ? step1 : step2));
-          }
-          answer = seq[5] + step2;
-          ruleDesc = `Alternating step pattern: +${step1}, then +${step2}, repeating.`;
-        } else if (tier === 2) {
-          const start = Rand.int(2, 15);
-          const baseDiff = Rand.int(2, 5);
-          const accel = Rand.int(2, 4);
-          seq = [start];
-          let diff = baseDiff;
-          for (let i = 1; i < 6; i++) {
-            seq.push(seq[i - 1] + diff);
-            diff += accel;
-          }
-          answer = seq[5] + diff;
-          ruleDesc = `Increasing differences: steps start at +${baseDiff} and grow by +${accel} each jump.`;
-        } else if (tier === 3) {
-          const start = Rand.int(2, 6);
-          const mult = 2;
-          const offset = Rand.pick([-3, -1, 1, 3, 5]);
-          seq = [start];
-          for (let i = 1; i < 5; i++) {
-            seq.push(seq[i - 1] * mult + offset);
-          }
-          answer = seq[4] * mult + offset;
-          ruleDesc = `Recursive rule: multiply previous number by ${mult} and ${offset >= 0 ? 'add ' + offset : 'subtract ' + Math.abs(offset)}.`;
-        } else {
-          const variant = Rand.int(0, 1);
-          if (variant === 0) {
-            const a0 = Rand.int(2, 5);
-            const b0 = Rand.int(10, 20);
-            const primes = [2, 3, 5, 7, 11];
-            seq = [
-              a0, b0,
-              a0 * 2, b0 + primes[0],
-              a0 * 4, b0 + primes[0] + primes[1],
-              a0 * 8
-            ];
-            answer = b0 + primes[0] + primes[1] + primes[2];
-            ruleDesc = `Two interleaved sequences: odd spots double (×2), while even spots add prime numbers (+2, +3, +5).`;
+          const kind = Rand.pick(['arithmetic', 'geometric']);
+          if (kind === 'arithmetic') {
+            const start = Rand.int(3, 30);
+            const diff = Rand.int(3, 14) * Rand.pick([1, -1]);
+            const length = 5;
+            for (let i = 0; i < length; i++) seq.push(start + i * diff);
+            answer = start + length * diff;
+            sequenceKind = 'Arithmetic Sequence';
+            ruleDesc = `Arithmetic sequence starting at ${start} with a constant difference of ${diff >= 0 ? '+' + diff : diff} each step. Next term: ${seq[length - 1]} ${diff >= 0 ? '+' + diff : diff} = ${answer}.`;
           } else {
-            const c = Rand.int(1, 9);
-            const startN = Rand.int(2, 4);
-            seq = [];
-            for (let i = 0; i < 5; i++) {
+            const start = Rand.int(1, 5);
+            const ratio = Rand.pick([2, 3]);
+            const length = 5;
+            for (let i = 0; i < length; i++) seq.push(start * Math.pow(ratio, i));
+            answer = start * Math.pow(ratio, length);
+            sequenceKind = 'Geometric Sequence';
+            ruleDesc = `Geometric sequence starting at ${start} and multiplying by ${ratio} each step. Next term: ${seq[length - 1]} × ${ratio} = ${answer}.`;
+          }
+        } else if (tier === 2) {
+          const kind = Rand.pick(['squared', 'fibonacci', 'geometric']);
+          if (kind === 'squared') {
+            const offset = Rand.int(0, 6);
+            const startN = Rand.int(1, 4);
+            const length = 5;
+            for (let i = 0; i < length; i++) {
               const n = startN + i;
-              seq.push(n * n + n + c);
+              seq.push(n * n + offset);
             }
-            const nextN = startN + 5;
-            answer = nextN * nextN + nextN + c;
-            ruleDesc = `Formula n² + n + ${c} starting at n = ${startN}. Next is ${nextN}² + ${nextN} + ${c} = ${answer}.`;
+            const nextN = startN + length;
+            answer = nextN * nextN + offset;
+            sequenceKind = 'Squared Sequence';
+            ruleDesc = `Squared sequence (n²${offset > 0 ? ' + ' + offset : ''}) starting at n = ${startN}. Next is ${nextN}²${offset > 0 ? ' + ' + offset : ''} = ${answer}.`;
+          } else if (kind === 'fibonacci') {
+            const a = Rand.int(1, 6);
+            const b = Rand.int(2, 8);
+            seq = [a, b];
+            for (let i = 2; i < 6; i++) {
+              seq.push(seq[i - 1] + seq[i - 2]);
+            }
+            answer = seq[5] + seq[4];
+            sequenceKind = 'Fibonacci Sequence';
+            ruleDesc = `Fibonacci-style sequence where each term equals the sum of the two preceding terms (${seq[4]} + ${seq[5]} = ${answer}).`;
+          } else {
+            const start = Rand.int(2, 6);
+            const ratio = Rand.pick([2, 3]);
+            const shift = Rand.pick([-2, -1, 1, 2]);
+            const length = 5;
+            for (let i = 0; i < length; i++) {
+              seq.push(start * Math.pow(ratio, i) + shift);
+            }
+            answer = start * Math.pow(ratio, length) + shift;
+            sequenceKind = 'Shifted Geometric Sequence';
+            ruleDesc = `Geometric progression (${start} × ${ratio}ⁿ) shifted by ${shift >= 0 ? '+' + shift : shift} each term. Next term = ${answer}.`;
+          }
+        } else if (tier === 3) {
+          const kind = Rand.pick(['cubic', 'fibonacci', 'squared']);
+          if (kind === 'cubic') {
+            const shift = Rand.pick([0, 1, -1, 2]);
+            const startN = Rand.int(1, 3);
+            const length = 5;
+            for (let i = 0; i < length; i++) {
+              const n = startN + i;
+              seq.push(n * n * n + shift);
+            }
+            const nextN = startN + length;
+            answer = nextN * nextN * nextN + shift;
+            sequenceKind = 'Cubic Sequence';
+            ruleDesc = `Cubic sequence (n³${shift > 0 ? ' + ' + shift : shift < 0 ? ' - ' + Math.abs(shift) : ''}) starting at n = ${startN}. Next is ${nextN}³${shift > 0 ? ' + ' + shift : shift < 0 ? ' - ' + Math.abs(shift) : ''} = ${answer}.`;
+          } else if (kind === 'fibonacci') {
+            const a = Rand.int(1, 4);
+            const b = Rand.int(2, 5);
+            const mult = 2;
+            seq = [a, b];
+            for (let i = 2; i < 6; i++) {
+              seq.push(seq[i - 1] + mult * seq[i - 2]);
+            }
+            answer = seq[5] + mult * seq[4];
+            sequenceKind = 'Weighted Fibonacci Sequence';
+            ruleDesc = `Fibonacci-like rule where each term is (previous term) + 2 × (term before that): ${seq[5]} + 2×${seq[4]} = ${answer}.`;
+          } else {
+            const a = Rand.int(1, 3);
+            const b = Rand.int(1, 3);
+            const length = 5;
+            for (let i = 0; i < length; i++) {
+              const n = i + 1;
+              seq.push(a * n * n + b);
+            }
+            const nextN = length + 1;
+            answer = a * nextN * nextN + b;
+            sequenceKind = 'Quadratic (Squared) Sequence';
+            ruleDesc = `Squared sequence ${a}n²${b > 0 ? ' + ' + b : ''} for n = 1..5. At n = ${nextN}, ${a}×${nextN}²${b > 0 ? ' + ' + b : ''} = ${answer}.`;
+          }
+        } else {
+          const kind = Rand.pick(['cubic', 'fibonacci', 'geometric']);
+          if (kind === 'cubic') {
+            const a = Rand.pick([1, 2]);
+            const c = Rand.pick([-3, -1, 1, 3, 5]);
+            const startN = Rand.int(1, 3);
+            const length = 5;
+            for (let i = 0; i < length; i++) {
+              const n = startN + i;
+              seq.push(a * n * n * n + c);
+            }
+            const nextN = startN + length;
+            answer = a * nextN * nextN * nextN + c;
+            sequenceKind = 'Cubic Sequence';
+            ruleDesc = `Cubic progression ${a === 1 ? '' : a + '×'}n³ ${c >= 0 ? '+ ' + c : '- ' + Math.abs(c)} starting at n = ${startN}. Next term (n = ${nextN}) = ${answer}.`;
+          } else if (kind === 'fibonacci') {
+            const a = Rand.int(1, 3);
+            const b = Rand.int(1, 4);
+            const c = Rand.int(1, 4);
+            seq = [a, b, c];
+            for (let i = 3; i < 6; i++) {
+              seq.push(seq[i - 1] + seq[i - 2] + seq[i - 3]);
+            }
+            answer = seq[5] + seq[4] + seq[3];
+            sequenceKind = 'Tribonacci (3-Term Fibonacci) Sequence';
+            ruleDesc = `Three-term Fibonacci (Tribonacci) sequence: each number is the sum of the previous three (${seq[3]} + ${seq[4]} + ${seq[5]} = ${answer}).`;
+          } else {
+            const start = Rand.int(2, 5);
+            const ratio = Rand.pick([2, 3]);
+            const length = 5;
+            for (let i = 0; i < length; i++) {
+              seq.push(start * Math.pow(ratio, i));
+            }
+            answer = start * Math.pow(ratio, length);
+            sequenceKind = 'Geometric Sequence';
+            ruleDesc = `Geometric sequence starting at ${start} with ratio ×${ratio}. Next term: ${seq[length - 1]} × ${ratio} = ${answer}.`;
           }
         }
 
         const distractors = new Set();
-        const deltas = [-11, -7, -4, -3, -2, -1, 1, 2, 3, 4, 6, 9, 12];
+        const deltas = [-15, -9, -6, -4, -2, -1, 1, 2, 4, 6, 9, 14, 21];
         while (distractors.size < 3) {
           const candidate = answer + Rand.pick(deltas);
           if (candidate !== answer && candidate > 0) {
@@ -668,14 +779,19 @@
         ]);
 
         const stimulusHtml = `
-          <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 bg-[#FFFDF0] border-2 border-[#111111] px-4 py-5 rounded-2xl w-full max-w-xl">
-            ${seq.map(num => `
-              <div class="px-3.5 py-2 rounded-xl bg-white border-2 border-[#111111] font-bold text-lg sm:text-xl text-[#111111]">
-                ${num}
+          <div class="flex flex-col items-center gap-2 bg-[#FFFDF0] border-2 border-[#111111] px-4 py-5 rounded-2xl w-full max-w-xl">
+            <span class="text-xs font-bold uppercase px-2.5 py-0.5 rounded bg-[#F6E24B] border border-[#111111]">
+              ${sequenceKind}
+            </span>
+            <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 pt-1">
+              ${seq.map(num => `
+                <div class="px-3.5 py-2 rounded-xl bg-white border-2 border-[#111111] font-bold text-lg sm:text-xl text-[#111111]">
+                  ${num}
+                </div>
+              `).join('')}
+              <div class="px-4 py-2 rounded-xl bg-[#F6E24B] border-2 border-[#111111] font-bold text-lg sm:text-xl text-[#111111]">
+                ?
               </div>
-            `).join('')}
-            <div class="px-4 py-2 rounded-xl bg-[#F6E24B] border-2 border-[#111111] font-bold text-lg sm:text-xl text-[#111111]">
-              ?
             </div>
           </div>
         `;
@@ -683,7 +799,7 @@
         return {
           domain: 'Quantitative Logic',
           tier,
-          prompt: 'Find the mathematical pattern and pick the missing number.',
+          prompt: `Identify the sequence (${sequenceKind.toLowerCase()}) and find the next number.`,
           stimulusHtml,
           options: optionsRaw.map(o => ({
             html: `<span class="font-bold text-lg text-[#111111]">${o.val}</span>`,
@@ -876,6 +992,7 @@
     };
 
     const App = {
+      modeKey: 'normal',
       questions: [],
       userAnswers: [],
       currentIndex: 0,
@@ -884,6 +1001,15 @@
       seedId: 0,
 
       init() {
+        document.querySelectorAll('.length-pill').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const chosenMode = btn.getAttribute('data-mode');
+            if (TEST_MODES[chosenMode]) {
+              this.setMode(chosenMode);
+            }
+          });
+        });
+
         document.getElementById('btn-prev').addEventListener('click', () => this.navigate(-1));
         document.getElementById('btn-next').addEventListener('click', () => this.handleNext());
         document.getElementById('btn-retake').addEventListener('click', () => this.startNewTest());
@@ -895,45 +1021,48 @@
           this.finishTest();
         });
 
+        this.setMode('normal');
+      },
+
+      setMode(modeKey) {
+        this.modeKey = modeKey;
+        document.querySelectorAll('.length-pill').forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-mode') === modeKey);
+        });
+        this.updateHeaderSubtitle();
         this.startNewTest();
+      },
+
+      updateHeaderSubtitle() {
+        const cfg = TEST_MODES[this.modeKey];
+        const mins = Math.floor(cfg.seconds / 60);
+        document.getElementById('header-subtitle').textContent =
+          `/iqtest • ${cfg.label} (${cfg.count} questions) • ${mins}:00 timer • zero score inflation`;
+      },
+
+      buildPlanForCount(totalCount) {
+        const domains = ['matrix', 'sequence', 'spatial', 'deductive'];
+        const plan = [];
+        for (let i = 0; i < totalCount; i++) {
+          const progress = i / totalCount;
+          let tier = 1;
+          if (progress >= 0.8) tier = 4;
+          else if (progress >= 0.54) tier = 3;
+          else if (progress >= 0.24) tier = 2;
+
+          const domain = domains[(i + (tier % 2)) % domains.length];
+          plan.push({ domain, tier });
+        }
+        return plan;
       },
 
       buildQuestionBattery() {
         this.seedId = Rand.int(1000, 9999);
+        const cfg = TEST_MODES[this.modeKey];
+        const plan = this.buildPlanForCount(cfg.count);
         const battery = [];
 
-        const plan = [
-          { domain: 'matrix', tier: 1 },
-          { domain: 'sequence', tier: 1 },
-          { domain: 'spatial', tier: 1 },
-          { domain: 'deductive', tier: 1 },
-          { domain: 'matrix', tier: 1 },
-          { domain: 'sequence', tier: 1 },
-
-          { domain: 'spatial', tier: 2 },
-          { domain: 'deductive', tier: 2 },
-          { domain: 'matrix', tier: 2 },
-          { domain: 'sequence', tier: 2 },
-          { domain: 'spatial', tier: 2 },
-          { domain: 'deductive', tier: 2 },
-          { domain: 'matrix', tier: 2 },
-
-          { domain: 'sequence', tier: 3 },
-          { domain: 'matrix', tier: 3 },
-          { domain: 'spatial', tier: 3 },
-          { domain: 'deductive', tier: 3 },
-          { domain: 'matrix', tier: 3 },
-          { domain: 'sequence', tier: 3 },
-          { domain: 'spatial', tier: 3 },
-
-          { domain: 'matrix', tier: 4 },
-          { domain: 'sequence', tier: 4 },
-          { domain: 'deductive', tier: 4 },
-          { domain: 'matrix', tier: 4 },
-          { domain: 'sequence', tier: 4 }
-        ];
-
-        const tierWeights = { 1: 1.0, 2: 1.6, 3: 2.3, 4: 3.2 };
+        const tierWeights = { 1: 1.0, 2: 1.65, 3: 2.4, 4: 3.3 };
         const tierLabels = {
           1: 'Tier 1 • Baseline',
           2: 'Tier 2 • Standard',
@@ -958,10 +1087,11 @@
       },
 
       startNewTest() {
+        const cfg = TEST_MODES[this.modeKey];
         this.questions = this.buildQuestionBattery();
         this.userAnswers = new Array(this.questions.length).fill(null);
         this.currentIndex = 0;
-        this.timeRemaining = 20 * 60;
+        this.timeRemaining = cfg.seconds;
 
         document.getElementById('view-results').classList.add('hidden');
         document.getElementById('review-section').classList.add('hidden');
@@ -988,11 +1118,12 @@
       },
 
       updateTimerDisplay() {
-        const mins = Math.floor(this.timeRemaining / 60);
-        const secs = this.timeRemaining % 60;
+        const safeTime = Math.max(0, this.timeRemaining);
+        const mins = Math.floor(safeTime / 60);
+        const secs = safeTime % 60;
         const el = document.getElementById('hud-timer');
         el.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-        el.style.color = this.timeRemaining <= 120 ? '#DC2626' : '#111111';
+        el.style.color = safeTime <= 120 ? '#DC2626' : '#111111';
       },
 
       renderQuestion() {
@@ -1004,7 +1135,7 @@
 
         document.getElementById('q-domain-badge').textContent = `${this.currentIndex + 1}. ${q.domain}`;
         document.getElementById('q-tier-badge').textContent = q.tierLabel;
-        document.getElementById('q-seed-id').textContent = `Seed #${this.seedId}-${this.currentIndex + 1}`;
+        document.getElementById('q-seed-id').textContent = `${TEST_MODES[this.modeKey].label} • Seed #${this.seedId}-${this.currentIndex + 1}`;
         document.getElementById('q-prompt').textContent = q.prompt;
         document.getElementById('q-stimulus').innerHTML = q.stimulusHtml;
 
@@ -1072,9 +1203,14 @@
         document.getElementById('custom-modal').classList.remove('flex');
       },
 
+      // Optimised IQ calculation:
+      // 1) Accounts for 1-in-4 (0.25) chance guessing floor so random guessing maps near the lower floor (~70)
+      // 2) Uses a logistic/power calibration curve centered at 100 with SD 15
+      // 3) Slightly scales precision bonus by test length (Big 40 > Normal 25 > Small 15)
       finishTest() {
         clearInterval(this.timerInterval);
-        const elapsedSeconds = Math.max(5, (20 * 60) - this.timeRemaining);
+        const totalSeconds = TEST_MODES[this.modeKey].seconds;
+        const elapsedSeconds = Math.max(5, totalSeconds - Math.max(0, this.timeRemaining));
 
         let rawCorrect = 0;
         let weightedEarned = 0;
@@ -1102,35 +1238,42 @@
         });
 
         const weightedRatio = weightedEarned / maxPossibleWeight;
+        const chanceFloor = 0.25;
+        const adjustedSkill = Math.max(0, Math.min(1, (weightedRatio - chanceFloor) / (1 - chanceFloor)));
 
+        // Maps adjustedSkill = 0.36 -> IQ 100 (average human performance above pure chance)
+        const pivot = 0.36;
         let baseIQ;
-        if (weightedRatio <= 0.52) {
-          baseIQ = 65 + (weightedRatio / 0.52) * 35;
+        if (adjustedSkill <= pivot) {
+          baseIQ = 68 + (adjustedSkill / pivot) * 32;
         } else {
-          baseIQ = 100 + Math.pow((weightedRatio - 0.52) / 0.48, 1.06) * 46;
+          const upperNorm = (adjustedSkill - pivot) / (1 - pivot);
+          baseIQ = 100 + Math.pow(upperNorm, 0.92) * 50;
         }
+
+        const lengthPrecisionBonus = this.modeKey === 'big' ? 1.5 : this.modeKey === 'small' ? -1.0 : 0;
 
         let speedModifier = 0;
         let speedLabel = 'Standard';
         const avgSecsPerQuestion = elapsedSeconds / this.questions.length;
 
-        if (weightedRatio > 0.45) {
-          if (avgSecsPerQuestion < 24) {
-            speedModifier = 3.5;
+        if (adjustedSkill >= 0.35) {
+          if (avgSecsPerQuestion < 22) {
+            speedModifier = 3.0;
             speedLabel = 'Fast Brain';
-          } else if (avgSecsPerQuestion < 36) {
-            speedModifier = 1.5;
+          } else if (avgSecsPerQuestion < 35) {
+            speedModifier = 1.2;
             speedLabel = 'Quick';
-          } else if (avgSecsPerQuestion > 45) {
+          } else if (avgSecsPerQuestion > 52) {
             speedModifier = -1.5;
             speedLabel = 'Slow';
           }
-        } else if (elapsedSeconds < 90) {
-          speedModifier = -5;
+        } else if (elapsedSeconds < this.questions.length * 3.5) {
+          speedModifier = -5.0;
           speedLabel = 'Random Clicking';
         }
 
-        const finalIQ = Math.round(Math.max(60, Math.min(152, baseIQ + speedModifier)));
+        const finalIQ = Math.round(Math.max(60, Math.min(155, baseIQ + speedModifier + lengthPrecisionBonus)));
         const zScore = (finalIQ - 100) / 15;
         const percentile = this.normalCDF(zScore) * 100;
         const verdict = this.getVerdictBracket(finalIQ);
@@ -1141,6 +1284,7 @@
           percentile,
           verdict,
           rawCorrect,
+          totalQuestions: this.questions.length,
           weightedEarned,
           maxPossibleWeight,
           elapsedSeconds,
@@ -1154,13 +1298,13 @@
           return {
             label: 'Youre mentally challenged',
             bgHex: '#FF6B6B',
-            commentary: 'Brutal honesty: Your accuracy was at or below random-guessing levels. Either you speed-clicked without reading anything, or abstract logic is rough right now.'
+            commentary: 'Brutal honesty: Your accuracy was right around random-guessing levels. Either you speed-clicked without reading anything, or abstract logic is rough right now.'
           };
         } else if (iq <= 90) {
           return {
             label: 'Not good at all mate',
             bgHex: '#FFA94D',
-            commentary: 'Brutal honesty: You got through the basic Tier 1 warmups, but multi-step sequences and mental rotation fell apart pretty fast.'
+            commentary: 'Brutal honesty: You got through the basic Tier 1 warmups, but sequences, rotations, and multi-step deduction fell apart pretty fast.'
           };
         } else if (iq <= 99) {
           return {
@@ -1178,13 +1322,13 @@
           return {
             label: 'Above average',
             bgHex: '#74C0FC',
-            commentary: 'Solid brainpower. You beat roughly 65% to 84% of the general population with clean pattern recognition and working memory.'
+            commentary: 'Solid brainpower. You beat roughly 65% to 84% of the general population with clean pattern recognition and sequence reasoning.'
           };
         } else if (iq <= 120) {
           return {
             label: 'Smart guy',
             bgHex: '#63E6BE',
-            commentary: 'Genuinely sharp. You solved Tier 3 rotational matrices and multi-layered number sequences cleanly—top ~10–15% territory.'
+            commentary: 'Genuinely sharp. You solved higher-tier rotational matrices and multi-step sequences cleanly—top ~10–15% territory.'
           };
         } else if (iq <= 130) {
           return {
@@ -1196,7 +1340,7 @@
           return {
             label: 'Smarty mc smart pants',
             bgHex: '#B197FC',
-            commentary: '98th+ percentile (Mensa qualifying zone). You cracked Tier 4 boolean XOR grids and interleaved prime sequences under time pressure.'
+            commentary: '98th+ percentile (Mensa qualifying zone). You cracked ceiling-tier boolean XOR grids and cubic/Fibonacci sequences under pressure.'
           };
         } else {
           return {
@@ -1229,8 +1373,10 @@
         document.getElementById('res-verdict-title').textContent = `"${data.verdict.label}"`;
         document.getElementById('res-honest-commentary').textContent = data.verdict.commentary;
 
-        document.getElementById('res-raw-score').textContent = `${data.rawCorrect} / 25`;
+        document.getElementById('res-raw-score').textContent = `${data.rawCorrect} / ${data.totalQuestions}`;
         document.getElementById('res-weighted-score').textContent = `${data.weightedEarned.toFixed(1)} / ${data.maxPossibleWeight.toFixed(1)}`;
+        document.getElementById('review-count-label').textContent = `All ${data.totalQuestions} Generated Items (${TEST_MODES[this.modeKey].label})`;
+
         const mins = Math.floor(data.elapsedSeconds / 60);
         const secs = data.elapsedSeconds % 60;
         document.getElementById('res-time-taken').textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
@@ -1241,7 +1387,7 @@
         const domainGrid = document.getElementById('domain-breakdown-grid');
         domainGrid.innerHTML = '';
         Object.entries(data.domainStats).forEach(([domainName, stat]) => {
-          const pct = Math.round((stat.weightEarned / stat.weightMax) * 100);
+          const pct = stat.weightMax > 0 ? Math.round((stat.weightEarned / stat.weightMax) * 100) : 0;
           let barColor = '#188FFF';
           let note = 'Solid baseline reasoning.';
           if (pct < 35) { barColor = '#FF4D4D'; note = 'Main weak spot; struggled with multi-step rules.'; }
@@ -1273,7 +1419,7 @@
         const peakH = 115;
 
         const minIQ = 55;
-        const maxIQ = 145;
+        const maxIQ = 150;
         const iqToX = (val) => {
           const clamped = Math.max(minIQ, Math.min(maxIQ, val));
           return padX + ((clamped - minIQ) / (maxIQ - minIQ)) * (width - 2 * padX);
