@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>/iqtest — william's brutally honest iq test :)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * {
+      font-family: "Comic Sans MS", "Comic Sans", "Chalkboard SE", cursive, sans-serif !important;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #F6E24B;
+      color: #111111;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    .toybox-outer {
+      background-color: #F6E24B;
+      border: 2px solid #111111;
+      border-radius: 18px;
+    }
+
+    .toybox-card {
+      background-color: #FFFFFF;
+      border: 2px solid #111111;
+      border-radius: 16px;
+    }
+
+    .toybox-subcard {
+      background-color: #FFFDF0;
+      border: 2px solid #111111;
+      border-radius: 12px;
+    }
+
+    .btn-green {
+      background-color: #3AC45C;
+      color: #111111;
+      border: 2px solid #111111;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease, filter 0.1s ease;
+    }
+
+    .btn-green:hover:not(:disabled) {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+    }
+
+    .btn-green:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn-blue {
+      background-color: #188FFF;
+      color: #FFFFFF;
+      border: 2px solid #111111;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease, filter 0.1s ease;
+    }
+
+    .btn-blue:hover:not(:disabled) {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .btn-blue:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn-white {
+      background-color: #FFFFFF;
+      color: #111111;
+      border: 2px solid #111111;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease, background-color 0.1s ease;
+    }
+
+    .btn-white:hover:not(:disabled) {
+      background-color: #F6E24B;
+    }
+
+    .btn-white:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .option-btn {
+      background-color: #FFFFFF;
+      border: 2px solid #111111;
+      border-radius: 12px;
+      color: #111111;
+      transition: background-color 0.12s ease, transform 0.1s ease;
+      cursor: pointer;
+    }
+
+    .option-btn:hover {
+      background-color: #FFF7B2;
+      transform: translateY(-1px);
+    }
+
+    .option-btn.selected {
+      background-color: #3AC45C;
+      color: #111111;
+    }
+
+    .option-btn.selected .opt-letter {
+      background-color: #111111;
+      color: #FFFFFF;
+    }
+
+    .opt-letter {
+      background-color: #F6E24B;
+      border: 2px solid #111111;
+      color: #111111;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body class="min-h-screen py-5 px-3 sm:px-6 flex flex-col items-center">
+  <div class="w-full max-w-4xl space-y-4">
+    <header class="toybox-outer px-4 py-5 sm:py-6 text-center">
+      <div class="flex justify-start mb-2">
+        <a href="/" class="btn-white px-3 py-1 text-xs sm:text-sm">← Back to Main Page</a>
+      </div>
+      <h1 class="text-2xl sm:text-4xl font-bold tracking-tight text-[#111111]">
+        william's brutally honest iq test :)
+      </h1>
+      <p class="text-xs sm:text-sm text-[#111111] mt-1.5">
+        /iqtest • 25 procedural questions • 20:00 timer • zero score inflation
+      </p>
+
+      <div id="test-hud" class="hidden mt-4 pt-3 border-t-2 border-[#111111] flex-wrap items-center justify-center gap-3 sm:gap-6">
+        <span class="px-3 py-1 bg-white border-2 border-[#111111] rounded-lg text-xs sm:text-sm font-bold">
+          Question: <span id="hud-progress-text">1 / 25</span>
+        </span>
+        <span class="px-3 py-1 bg-white border-2 border-[#111111] rounded-lg text-xs sm:text-sm font-bold">
+          Time Left: <span id="hud-timer">20:00</span>
+        </span>
+        <div class="w-full sm:w-48 h-4 bg-white border-2 border-[#111111] rounded-full overflow-hidden p-0.5">
+          <div id="progress-fill" class="h-full bg-[#3AC45C] rounded-full transition-all duration-200" style="width: 4%"></div>
+        </div>
+      </div>
+    </header>
+
+    <section id="view-test" class="toybox-outer p-4 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+        <h2 id="q-domain-badge" class="text-lg sm:text-xl font-bold text-[#111111]">
+          Fluid Reasoning
+        </h2>
+        <span id="q-tier-badge" class="px-3 py-1 bg-white border-2 border-[#111111] rounded-lg text-xs font-bold">
+          Tier 1 • Baseline
+        </span>
+      </div>
+
+      <div class="toybox-card p-5 sm:p-7 space-y-6">
+        <p id="q-prompt" class="text-base sm:text-lg font-bold text-[#111111] leading-snug">
+          Analyze the rows and columns. Which tile completes the 3×3 matrix?
+        </p>
+
+        <div id="q-stimulus" class="flex items-center justify-center"></div>
+
+        <div id="q-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4"></div>
+
+        <div class="pt-4 border-t-2 border-[#111111] flex items-center justify-between gap-3">
+          <button id="btn-prev" type="button" class="btn-white px-4 py-2 text-sm">
+            ← Previous
+          </button>
+          <span class="text-xs text-[#111111] hidden sm:inline" id="q-seed-id">
+            Seed #1000
+          </span>
+          <button id="btn-next" type="button" class="btn-green px-5 py-2 text-sm sm:text-base">
+            Next Question →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-results" class="hidden toybox-outer p-4 sm:p-6 space-y-4">
+      <h2 class="text-xl sm:text-2xl font-bold text-[#111111] px-1">
+        Official Toybox Brain Evaluation
+      </h2>
+
+      <div class="toybox-card p-5 sm:p-7 space-y-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-4 max-w-xl">
+            <div class="flex items-baseline gap-4">
+              <div id="res-iq-score" class="text-5xl sm:text-7xl font-bold text-[#111111]">
+                100
+              </div>
+              <div>
+                <div class="text-xs sm:text-sm font-bold uppercase text-[#111111]">Full-Scale IQ</div>
+                <div id="res-percentile" class="text-sm sm:text-base font-bold text-[#188FFF]">
+                  50.0th Percentile
+                </div>
+              </div>
+            </div>
+
+            <div id="res-verdict-box" class="p-4 rounded-xl border-2 border-[#111111] bg-[#F6E24B]">
+              <div class="text-xs font-bold uppercase text-[#111111] mb-1">
+                Brutally Honest Verdict:
+              </div>
+              <div id="res-verdict-title" class="text-xl sm:text-3xl font-bold text-[#111111]">
+                "Average"
+              </div>
+            </div>
+
+            <p id="res-honest-commentary" class="text-sm sm:text-base text-[#111111] leading-relaxed">
+              Commentary appears here.
+            </p>
+          </div>
+
+          <div class="w-full lg:w-96 toybox-subcard p-3 sm:p-4 flex flex-col items-center">
+            <div class="w-full flex justify-between items-center mb-1 text-xs font-bold text-[#111111]">
+              <span>Bell Curve (Mean 100, SD 15)</span>
+              <span id="res-zscore">z = +0.00</span>
+            </div>
+            <svg id="bell-curve-svg" viewBox="0 0 360 190" class="w-full h-auto overflow-visible"></svg>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t-2 border-[#111111]">
+          <div class="toybox-subcard p-3">
+            <div class="text-xs font-bold text-[#111111]">Raw Correct</div>
+            <div id="res-raw-score" class="text-lg font-bold text-[#111111] mt-0.5">0 / 25</div>
+          </div>
+          <div class="toybox-subcard p-3">
+            <div class="text-xs font-bold text-[#111111]">Weighted Pts</div>
+            <div id="res-weighted-score" class="text-lg font-bold text-[#111111] mt-0.5">0.0 / 48.3</div>
+          </div>
+          <div class="toybox-subcard p-3">
+            <div class="text-xs font-bold text-[#111111]">Time Taken</div>
+            <div id="res-time-taken" class="text-lg font-bold text-[#111111] mt-0.5">00:00</div>
+          </div>
+          <div class="toybox-subcard p-3">
+            <div class="text-xs font-bold text-[#111111]">Speed Rating</div>
+            <div id="res-speed-rating" class="text-lg font-bold text-[#111111] mt-0.5">Standard</div>
+          </div>
+        </div>
+
+        <div class="space-y-3 pt-2">
+          <h3 class="text-lg font-bold text-[#111111]">Category Breakdown</h3>
+          <div id="domain-breakdown-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+
+        <div class="pt-2 flex flex-wrap items-center gap-3">
+          <button id="btn-retake" type="button" class="btn-green px-5 py-2.5 text-sm sm:text-base">
+            Take It Again (New Questions)
+          </button>
+          <button id="btn-toggle-review" type="button" class="btn-blue px-5 py-2.5 text-sm sm:text-base">
+            Answer Notes & Explanations
+          </button>
+        </div>
+      </div>
+
+      <div id="review-section" class="hidden toybox-card p-5 sm:p-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[#111111] pb-3">
+          <h3 class="text-lg sm:text-xl font-bold text-[#111111]">
+            Answer Notes & Procedural Explanations
+          </h3>
+          <span class="text-xs font-bold text-[#111111]">All 25 Generated Items</span>
+        </div>
+        <div id="review-list" class="space-y-4"></div>
+      </div>
+    </section>
+  </div>
+
+  <div id="custom-modal" class="fixed inset-0 bg-black/50 z-50 hidden items-center justify-center p-4">
+    <div class="toybox-card max-w-md w-full p-6 space-y-4">
+      <h3 id="modal-title" class="text-xl font-bold text-[#111111]">Finish & Grade Test?</h3>
+      <p id="modal-body" class="text-sm sm:text-base text-[#111111]">
+        You still have unanswered questions. Unanswered items score 0 points.
+      </p>
+      <div class="flex flex-wrap justify-end gap-3 pt-2">
+        <button id="modal-cancel" type="button" class="btn-white px-4 py-2 text-sm">
+          Go Back
+        </button>
+        <button id="modal-confirm" type="button" class="btn-green px-5 py-2 text-sm">
+          Grade My Brain
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const Rand = {
+      int: (min, max) => Math.floor(Math.random() * (max - min + 1)) + min,
+      pick: (arr) => arr[Math.floor(Math.random() * arr.length)],
+      shuffle: (arr) => {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      },
+      sample: (arr, n) => Rand.shuffle(arr).slice(0, n)
+    };
+
+    const SVGFactory = {
+      renderShapeCell(cfg, size = 76) {
+        const half = size / 2;
+        const colors = {
+          blue: '#188FFF',
+          green: '#3AC45C',
+          yellow: '#F6E24B',
+          red: '#FF4D4D',
+          black: '#111111'
+        };
+        const fillColor = cfg.filled ? (colors[cfg.color] || '#3AC45C') : '#FFFFFF';
+        const strokeColor = '#111111';
+
+        const offsets = {
+          1: [[0, 0]],
+          2: [[-13, 0], [13, 0]],
+          3: [[0, -13], [-13, 11], [13, 11]]
+        }[cfg.count || 1];
+
+        const scale = cfg.count === 1 ? 1 : 0.56;
+        let elements = '';
+
+        offsets.forEach(([ox, oy]) => {
+          const transform = `translate(${half + ox}, ${half + oy}) rotate(${cfg.angle || 0}) scale(${scale})`;
+          if (cfg.shape === 'circle') {
+            elements += `<circle cx="0" cy="0" r="17" stroke="${strokeColor}" stroke-width="2.5" fill="${fillColor}" transform="${transform}"/>`;
+          } else if (cfg.shape === 'square') {
+            elements += `<rect x="-15" y="-15" width="30" height="30" rx="3" stroke="${strokeColor}" stroke-width="2.5" fill="${fillColor}" transform="${transform}"/>`;
+          } else if (cfg.shape === 'triangle') {
+            elements += `<polygon points="0,-18 17,13 -17,13" stroke="${strokeColor}" stroke-width="2.5" fill="${fillColor}" stroke-linejoin="round" transform="${transform}"/>`;
+          } else if (cfg.shape === 'diamond') {
+            elements += `<polygon points="0,-19 15,0 0,19 -15,0" stroke="${strokeColor}" stroke-width="2.5" fill="${fillColor}" stroke-linejoin="round" transform="${transform}"/>`;
+          } else if (cfg.shape === 'arrow') {
+            elements += `<g transform="${transform}">
+              <line x1="0" y1="15" x2="0" y2="-15" stroke="${strokeColor}" stroke-width="3" stroke-linecap="round"/>
+              <polyline points="-9,-6 0,-15 9,-6" fill="none" stroke="${strokeColor}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>`;
+          } else if (cfg.shape === 'cross') {
+            elements += `<g transform="${transform}">
+              <line x1="-14" y1="0" x2="14" y2="0" stroke="${strokeColor}" stroke-width="3" stroke-linecap="round"/>
+              <line x1="0" y1="-14" x2="0" y2="14" stroke="${strokeColor}" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="0" cy="-14" r="3.5" fill="#188FFF" stroke="#111111" stroke-width="1.5"/>
+            </g>`;
+          }
+        });
+
+        if (cfg.hasDot) {
+          elements += `<circle cx="${half}" cy="${half}" r="4" fill="#111111"/>`;
+        }
+
+        return `<svg viewBox="0 0 ${size} ${size}" class="w-16 h-16 sm:w-20 sm:h-20 mx-auto block">
+          <rect x="2" y="2" width="${size - 4}" height="${size - 4}" rx="10" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+          ${elements}
+        </svg>`;
+      },
+
+      renderMatrix3x3(gridCells) {
+        let cellsHtml = '';
+        for (let i = 0; i < 8; i++) {
+          cellsHtml += `<div class="bg-white border-2 border-[#111111] rounded-xl p-1 flex items-center justify-center">
+            ${this.renderShapeCell(gridCells[i], 72)}
+          </div>`;
+        }
+        cellsHtml += `<div class="bg-[#F6E24B] border-2 border-[#111111] rounded-xl p-1 flex items-center justify-center min-h-[76px] sm:min-h-[88px]">
+          <span class="font-bold text-3xl text-[#111111]">?</span>
+        </div>`;
+
+        return `<div class="grid grid-cols-3 gap-2 sm:gap-2.5 bg-[#FFFDF0] border-2 border-[#111111] p-3 rounded-2xl max-w-xs sm:max-w-sm w-full">
+          ${cellsHtml}
+        </div>`;
+      },
+
+      renderSpatialFigure(variant, angle, mirrored = false, size = 110) {
+        const half = size / 2;
+        const scaleX = mirrored ? -1 : 1;
+        const transform = `translate(${half}, ${half}) rotate(${angle}) scale(${scaleX}, 1)`;
+
+        const glyphs = [
+          `<path d="M -22 -28 L 10 -28 L 10 -12 L -6 -12 L -6 14 L 24 14 L 24 28 L -22 28 Z" fill="#188FFF" stroke="#111111" stroke-width="2.5" stroke-linejoin="round"/>
+           <circle cx="18" cy="-20" r="5" fill="#F6E24B" stroke="#111111" stroke-width="2"/>
+           <line x1="-22" y1="0" x2="-12" y2="0" stroke="#111111" stroke-width="3"/>`,
+          `<polygon points="-24,-24 16,-24 28,0 4,24 -24,12" fill="#3AC45C" stroke="#111111" stroke-width="2.5" stroke-linejoin="round"/>
+           <circle cx="-12" cy="-12" r="4.5" fill="#FF4D4D" stroke="#111111" stroke-width="1.8"/>
+           <rect x="4" y="2" width="8" height="8" fill="#FFFFFF" stroke="#111111" stroke-width="1.8"/>`,
+          `<path d="M -26 -22 L 4 -22 L 4 -4 L 26 -4 L 26 22 L -4 22 L -4 4 L -26 4 Z" fill="#F6E24B" stroke="#111111" stroke-width="2.5" stroke-linejoin="round"/>
+           <circle cx="-16" cy="-12" r="4.5" fill="#188FFF" stroke="#111111" stroke-width="1.8"/>
+           <polygon points="16,6 22,16 10,16" fill="#FF4D4D" stroke="#111111" stroke-width="1.8"/>`,
+          `<path d="M -20 -26 L 22 -26 L 22 -14 L -6 -14 L -6 -4 L 14 -4 L 14 8 L -6 8 L -6 26 L -20 26 Z" fill="#FF4D4D" stroke="#111111" stroke-width="2.5" stroke-linejoin="round"/>
+           <circle cx="16" cy="20" r="5" fill="#3AC45C" stroke="#111111" stroke-width="2"/>`
+        ];
+
+        return `<svg viewBox="0 0 ${size} ${size}" class="w-24 h-24 sm:w-28 sm:h-28 mx-auto block">
+          <rect x="2" y="2" width="${size - 4}" height="${size - 4}" rx="12" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+          <g transform="${transform}">
+            ${glyphs[variant % glyphs.length]}
+          </g>
+        </svg>`;
+      },
+
+      renderBitGrid(bits, size = 76) {
+        const cell = (size - 16) / 3;
+        let rects = '';
+        for (let r = 0; r < 3; r++) {
+          for (let c = 0; c < 3; c++) {
+            const idx = r * 3 + c;
+            const active = bits[idx] === 1;
+            rects += `<rect x="${8 + c * cell + 1.5}" y="${8 + r * cell + 1.5}" width="${cell - 3}" height="${cell - 3}" rx="3"
+              fill="${active ? '#188FFF' : '#FFFFFF'}" stroke="#111111" stroke-width="1.6"/>`;
+          }
+        }
+        return `<svg viewBox="0 0 ${size} ${size}" class="w-16 h-16 sm:w-20 sm:h-20 mx-auto block">
+          <rect x="2" y="2" width="${size - 4}" height="${size - 4}" rx="10" fill="#FFFDF0" stroke="#111111" stroke-width="2"/>
+          ${rects}
+        </svg>`;
+      },
+
+      renderBitMatrix3x3(grids) {
+        let cellsHtml = '';
+        for (let i = 0; i < 8; i++) {
+          cellsHtml += `<div class="bg-white border-2 border-[#111111] rounded-xl p-1 flex items-center justify-center">
+            ${this.renderBitGrid(grids[i], 72)}
+          </div>`;
+        }
+        cellsHtml += `<div class="bg-[#F6E24B] border-2 border-[#111111] rounded-xl p-1 flex items-center justify-center min-h-[76px] sm:min-h-[88px]">
+          <span class="font-bold text-3xl text-[#111111]">?</span>
+        </div>`;
+        return `<div class="grid grid-cols-3 gap-2 sm:gap-2.5 bg-[#FFFDF0] border-2 border-[#111111] p-3 rounded-2xl max-w-xs sm:max-w-sm w-full">
+          ${cellsHtml}
+        </div>`;
+      }
+    };
+
+    const Generators = {
+      generateMatrix(tier) {
+        if (tier <= 2) {
+          const shapes = Rand.sample(['circle', 'square', 'triangle', 'diamond'], 3);
+          const colors = Rand.sample(['blue', 'green', 'yellow', 'red'], 3);
+          const counts = tier === 1 ? [1, 2, 3] : Rand.shuffle([1, 2, 3]);
+          const fills = tier === 1 ? [true, false, true] : Rand.shuffle([true, false, true]);
+
+          const grid = [];
+          for (let r = 0; r < 3; r++) {
+            for (let c = 0; c < 3; c++) {
+              grid.push({
+                shape: shapes[(r + c) % 3],
+                count: counts[(r + c * 2) % 3],
+                color: tier === 1 ? colors[0] : colors[(r + c) % 3],
+                filled: fills[(r + c) % 3],
+                angle: 0
+              });
+            }
+          }
+          const correctCfg = grid[8];
+
+          const distractors = [];
+          while (distractors.length < 3) {
+            const cand = {
+              shape: Rand.pick(shapes),
+              count: Rand.pick([1, 2, 3]),
+              color: tier === 1 ? colors[0] : Rand.pick(colors),
+              filled: Rand.pick([true, false]),
+              angle: 0
+            };
+            const isSame = cand.shape === correctCfg.shape &&
+              cand.count === correctCfg.count &&
+              cand.color === correctCfg.color &&
+              cand.filled === correctCfg.filled;
+            const alreadyIn = distractors.some(d =>
+              d.shape === cand.shape && d.count === cand.count && d.color === cand.color && d.filled === cand.filled
+            );
+            if (!isSame && !alreadyIn) distractors.push(cand);
+          }
+
+          const optionsRaw = Rand.shuffle([
+            { cfg: correctCfg, isCorrect: true },
+            ...distractors.map(d => ({ cfg: d, isCorrect: false }))
+          ]);
+
+          return {
+            domain: 'Fluid Reasoning',
+            tier,
+            prompt: 'Look across the rows and down the columns. Which tile completes the 3×3 matrix?',
+            stimulusHtml: SVGFactory.renderMatrix3x3(grid),
+            options: optionsRaw.map(o => ({
+              html: SVGFactory.renderShapeCell(o.cfg, 68),
+              isCorrect: o.isCorrect
+            })),
+            explanation: `Each row and column cycles through shapes (${shapes.join(' → ')}), counts (${counts.join(', ')}), and fills so no attribute repeats in the same line.`
+          };
+        } else if (tier === 3) {
+          const baseAngle = Rand.pick([0, 45, 90]);
+          const rowStep = Rand.pick([45, 90]);
+          const colStep = Rand.pick([45, -45, 90]);
+          const shape = Rand.pick(['arrow', 'cross', 'triangle']);
+          const color = Rand.pick(['blue', 'green', 'yellow']);
+
+          const grid = [];
+          for (let r = 0; r < 3; r++) {
+            for (let c = 0; c < 3; c++) {
+              grid.push({
+                shape,
+                color,
+                count: 1,
+                filled: shape === 'triangle',
+                angle: (baseAngle + r * rowStep + c * colStep + 720) % 360,
+                hasDot: (r + c) % 2 === 0
+              });
+            }
+          }
+          const correctCfg = grid[8];
+          const usedAngles = new Set([correctCfg.angle + '_' + correctCfg.hasDot]);
+          const distractors = [];
+          while (distractors.length < 3) {
+            const ang = (correctCfg.angle + Rand.pick([45, 90, 135, 180, 225, 270])) % 360;
+            const dot = Rand.pick([true, false]);
+            const key = ang + '_' + dot;
+            if (!usedAngles.has(key)) {
+              usedAngles.add(key);
+              distractors.push({ ...correctCfg, angle: ang, hasDot: dot });
+            }
+          }
+
+          const optionsRaw = Rand.shuffle([
+            { cfg: correctCfg, isCorrect: true },
+            ...distractors.map(d => ({ cfg: d, isCorrect: false }))
+          ]);
+
+          return {
+            domain: 'Fluid Reasoning',
+            tier,
+            prompt: 'Figure out the rotation and center-dot rule to find the missing tile.',
+            stimulusHtml: SVGFactory.renderMatrix3x3(grid),
+            options: optionsRaw.map(o => ({
+              html: SVGFactory.renderShapeCell(o.cfg, 68),
+              isCorrect: o.isCorrect
+            })),
+            explanation: `Moving right rotates by ${colStep > 0 ? '+' : ''}${colStep}°, moving down rotates by +${rowStep}°, and the black center dot alternates every step.`
+          };
+        } else {
+          const grids = [];
+          for (let r = 0; r < 3; r++) {
+            const g1 = Array.from({ length: 9 }, () => Rand.int(0, 1));
+            const g2 = Array.from({ length: 9 }, () => Rand.int(0, 1));
+            g1[0] = 1; g2[0] = 1; g1[4] = 1; g2[4] = 0;
+            const g3 = g1.map((bit, idx) => bit ^ g2[idx]);
+            grids.push(g1, g2, g3);
+          }
+          const correctBits = grids[8];
+          const distractors = [];
+          while (distractors.length < 3) {
+            const copy = [...correctBits];
+            const flipIdx1 = Rand.int(0, 8);
+            copy[flipIdx1] ^= 1;
+            if (Math.random() > 0.5) {
+              const flipIdx2 = (flipIdx1 + Rand.int(1, 8)) % 9;
+              copy[flipIdx2] ^= 1;
+            }
+            const str = copy.join('');
+            if (str !== correctBits.join('') && !distractors.some(d => d.join('') === str)) {
+              distractors.push(copy);
+            }
+          }
+
+          const optionsRaw = Rand.shuffle([
+            { bits: correctBits, isCorrect: true },
+            ...distractors.map(b => ({ bits: b, isCorrect: false }))
+          ]);
+
+          return {
+            domain: 'Fluid Reasoning',
+            tier,
+            prompt: 'Combine the first two grids in each row using boolean grid logic to get the third.',
+            stimulusHtml: SVGFactory.renderBitMatrix3x3(grids),
+            options: optionsRaw.map(o => ({
+              html: SVGFactory.renderBitGrid(o.bits, 68),
+              isCorrect: o.isCorrect
+            })),
+            explanation: 'Row-wise XOR (Exclusive OR): A square is blue in column 3 ONLY if it is blue in column 1 OR column 2, but NOT both.'
+          };
+        }
+      },
+
+      generateSequence(tier) {
+        let seq = [];
+        let answer = 0;
+        let ruleDesc = '';
+
+        if (tier === 1) {
+          const start = Rand.int(4, 25);
+          const step1 = Rand.int(3, 9);
+          const step2 = Rand.int(2, 7);
+          seq = [start];
+          for (let i = 1; i < 6; i++) {
+            seq.push(seq[i - 1] + (i % 2 === 1 ? step1 : step2));
+          }
+          answer = seq[5] + step2;
+          ruleDesc = `Alternating step pattern: +${step1}, then +${step2}, repeating.`;
+        } else if (tier === 2) {
+          const start = Rand.int(2, 15);
+          const baseDiff = Rand.int(2, 5);
+          const accel = Rand.int(2, 4);
+          seq = [start];
+          let diff = baseDiff;
+          for (let i = 1; i < 6; i++) {
+            seq.push(seq[i - 1] + diff);
+            diff += accel;
+          }
+          answer = seq[5] + diff;
+          ruleDesc = `Increasing differences: steps start at +${baseDiff} and grow by +${accel} each jump.`;
+        } else if (tier === 3) {
+          const start = Rand.int(2, 6);
+          const mult = 2;
+          const offset = Rand.pick([-3, -1, 1, 3, 5]);
+          seq = [start];
+          for (let i = 1; i < 5; i++) {
+            seq.push(seq[i - 1] * mult + offset);
+          }
+          answer = seq[4] * mult + offset;
+          ruleDesc = `Recursive rule: multiply previous number by ${mult} and ${offset >= 0 ? 'add ' + offset : 'subtract ' + Math.abs(offset)}.`;
+        } else {
+          const variant = Rand.int(0, 1);
+          if (variant === 0) {
+            const a0 = Rand.int(2, 5);
+            const b0 = Rand.int(10, 20);
+            const primes = [2, 3, 5, 7, 11];
+            seq = [
+              a0, b0,
+              a0 * 2, b0 + primes[0],
+              a0 * 4, b0 + primes[0] + primes[1],
+              a0 * 8
+            ];
+            answer = b0 + primes[0] + primes[1] + primes[2];
+            ruleDesc = `Two interleaved sequences: odd spots double (×2), while even spots add prime numbers (+2, +3, +5).`;
+          } else {
+            const c = Rand.int(1, 9);
+            const startN = Rand.int(2, 4);
+            seq = [];
+            for (let i = 0; i < 5; i++) {
+              const n = startN + i;
+              seq.push(n * n + n + c);
+            }
+            const nextN = startN + 5;
+            answer = nextN * nextN + nextN + c;
+            ruleDesc = `Formula n² + n + ${c} starting at n = ${startN}. Next is ${nextN}² + ${nextN} + ${c} = ${answer}.`;
+          }
+        }
+
+        const distractors = new Set();
+        const deltas = [-11, -7, -4, -3, -2, -1, 1, 2, 3, 4, 6, 9, 12];
+        while (distractors.size < 3) {
+          const candidate = answer + Rand.pick(deltas);
+          if (candidate !== answer && candidate > 0) {
+            distractors.add(candidate);
+          }
+        }
+
+        const optionsRaw = Rand.shuffle([
+          { val: answer, isCorrect: true },
+          ...[...distractors].map(v => ({ val: v, isCorrect: false }))
+        ]);
+
+        const stimulusHtml = `
+          <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 bg-[#FFFDF0] border-2 border-[#111111] px-4 py-5 rounded-2xl w-full max-w-xl">
+            ${seq.map(num => `
+              <div class="px-3.5 py-2 rounded-xl bg-white border-2 border-[#111111] font-bold text-lg sm:text-xl text-[#111111]">
+                ${num}
+              </div>
+            `).join('')}
+            <div class="px-4 py-2 rounded-xl bg-[#F6E24B] border-2 border-[#111111] font-bold text-lg sm:text-xl text-[#111111]">
+              ?
+            </div>
+          </div>
+        `;
+
+        return {
+          domain: 'Quantitative Logic',
+          tier,
+          prompt: 'Find the mathematical pattern and pick the missing number.',
+          stimulusHtml,
+          options: optionsRaw.map(o => ({
+            html: `<span class="font-bold text-lg text-[#111111]">${o.val}</span>`,
+            isCorrect: o.isCorrect
+          })),
+          explanation: ruleDesc
+        };
+      },
+
+      generateSpatial(tier) {
+        const variant = Rand.int(0, 3);
+        const baseAngle = Rand.pick([0, 30, 45, 60, 90, 120, 150]);
+        const rotDelta = tier <= 2 ? Rand.pick([90, 180, 270]) : Rand.pick([45, 135, 225, 315]);
+        const correctAngle = (baseAngle + rotDelta) % 360;
+
+        const mirrorAngles = Rand.sample([0, 45, 90, 135, 180, 225, 270, 315], 3);
+
+        const optionsRaw = Rand.shuffle([
+          { angle: correctAngle, mirrored: false, isCorrect: true },
+          ...mirrorAngles.map(ang => ({ angle: ang, mirrored: true, isCorrect: false }))
+        ]);
+
+        const stimulusHtml = `
+          <div class="flex flex-col items-center gap-2 bg-[#FFFDF0] border-2 border-[#111111] p-4 rounded-2xl">
+            <span class="text-xs font-bold uppercase text-[#111111]">Reference Shape</span>
+            ${SVGFactory.renderSpatialFigure(variant, baseAngle, false, 124)}
+          </div>
+        `;
+
+        return {
+          domain: 'Spatial Reasoning',
+          tier,
+          prompt: 'Which option is the EXACT SAME shape rotated flat (NOT flipped/mirrored)?',
+          stimulusHtml,
+          options: optionsRaw.map(o => ({
+            html: SVGFactory.renderSpatialFigure(variant, o.angle, o.mirrored, 92),
+            isCorrect: o.isCorrect
+          })),
+          explanation: `The right answer is rotated clockwise by ${rotDelta}° without flipping. The other three are mirror reflections.`
+        };
+      },
+
+      generateDeductive(tier) {
+        if (tier === 1 || tier === 3) {
+          const entities = Rand.sample([
+            ['Zorbs', 'Vexels', 'Kryptons', 'Luminas'],
+            ['Alphas', 'Betas', 'Gammas', 'Deltas'],
+            ['Chronons', 'Tachyons', 'Gravitons', 'Bosons'],
+            ['Aethel', 'Bram', 'Cypher', 'Drakon']
+          ], 1)[0];
+
+          const [A, B, C, D] = entities;
+
+          if (tier === 1) {
+            const correct = `Some ${D} are not ${C}.`;
+            const distractors = [
+              `All ${D} are ${B}.`,
+              `No ${D} are ${C}.`,
+              `Some ${C} are ${A}.`
+            ];
+            const opts = Rand.shuffle([
+              { text: correct, isCorrect: true },
+              ...distractors.map(t => ({ text: t, isCorrect: false }))
+            ]);
+            return {
+              domain: 'Deductive Logic',
+              tier,
+              prompt: 'Read the 3 rules carefully. Which conclusion MUST be 100% true?',
+              stimulusHtml: `<div class="bg-[#FFFDF0] border-2 border-[#111111] rounded-2xl p-5 w-full max-w-xl text-sm sm:text-base text-[#111111] space-y-2 leading-relaxed">
+                <div>• All <strong class="underline">${A}</strong> are <strong class="underline">${B}</strong>.</div>
+                <div>• No <strong class="underline">${B}</strong> are <strong class="underline">${C}</strong>.</div>
+                <div>• Some <strong class="underline">${D}</strong> are <strong class="underline">${A}</strong>.</div>
+              </div>`,
+              options: opts.map(o => ({
+                html: `<span class="text-sm sm:text-base font-bold">${o.text}</span>`,
+                isCorrect: o.isCorrect
+              })),
+              explanation: `Since some ${D} are ${A}, and all ${A} are ${B}, those ${D} are also ${B}. Because no ${B} can be ${C}, those ${D} are definitely not ${C}.`
+            };
+          } else {
+            const names = Rand.sample(['Marcus', 'Elena', 'Victor', 'Sora', 'Julian'], 3);
+            const [P1, P2, P3] = names;
+            const stimulusHtml = `<div class="bg-[#FFFDF0] border-2 border-[#111111] rounded-2xl p-5 w-full max-w-xl text-sm sm:text-base text-[#111111] space-y-2.5 leading-relaxed">
+              <p class="text-xs font-bold uppercase bg-[#F6E24B] inline-block px-2 py-0.5 border border-[#111111] rounded">Rule: Knights ALWAYS tell the truth. Knaves ALWAYS lie.</p>
+              <div><strong>${P1}:</strong> "Both ${P2} and I are Knaves."</div>
+              <div><strong>${P2}:</strong> "${P3} is a Knight."</div>
+              <div><strong>${P3}:</strong> "${P1} and ${P2} are of different types."</div>
+            </div>`;
+            const correct = `${P1} is a Knave, ${P2} is a Knight, and ${P3} is a Knight.`;
+            const distractors = [
+              `${P1} is a Knight, ${P2} is a Knave, and ${P3} is a Knave.`,
+              `${P1} is a Knave, ${P2} is a Knave, and ${P3} is a Knight.`,
+              `${P1} is a Knave, ${P2} is a Knight, and ${P3} is a Knave.`
+            ];
+            const opts = Rand.shuffle([
+              { text: correct, isCorrect: true },
+              ...distractors.map(t => ({ text: t, isCorrect: false }))
+            ]);
+            return {
+              domain: 'Deductive Logic',
+              tier,
+              prompt: 'Figure out who is a truth-telling Knight and who is a lying Knave.',
+              stimulusHtml,
+              options: opts.map(o => ({
+                html: `<span class="text-sm font-bold">${o.text}</span>`,
+                isCorrect: o.isCorrect
+              })),
+              explanation: `${P1} cannot be a Knight (a Knight wouldn't call themselves a Knave). So ${P1} is lying, which means ${P2} is a Knight. Since ${P2} tells the truth, ${P3} is also a Knight.`
+            };
+          }
+        } else {
+          const letters = Rand.sample(['K', 'M', 'P', 'R', 'T', 'V', 'W', 'X', 'Z'], tier === 2 ? 5 : 7);
+          const digits = letters.map(() => Rand.int(1, 9));
+
+          if (tier === 2) {
+            const stimulusHtml = `<div class="bg-[#FFFDF0] border-2 border-[#111111] rounded-2xl p-5 w-full max-w-xl text-center space-y-3">
+              <div class="text-xs font-bold uppercase">Working Memory Sequence</div>
+              <div class="text-2xl sm:text-3xl font-bold tracking-wider text-[#188FFF]">
+                ${letters.map((l, i) => `${l}${digits[i]}`).join(' - ')}
+              </div>
+              <div class="text-xs sm:text-sm text-[#111111]">
+                Rule: Reverse the order of the pairs, then add <strong>+2</strong> to every number.
+              </div>
+            </div>`;
+            const correct = [...letters].reverse().map((l, idx) => `${l}${digits[digits.length - 1 - idx] + 2}`).join('-');
+            const wrong1 = letters.map((l, idx) => `${l}${digits[idx] + 2}`).join('-');
+            const wrong2 = [...letters].reverse().map((l, idx) => `${l}${digits[digits.length - 1 - idx] + 1}`).join('-');
+            const wrong3 = [...letters].reverse().map((l, idx) => `${l}${digits[idx] + 2}`).join('-');
+
+            const opts = Rand.shuffle([
+              { text: correct, isCorrect: true },
+              { text: wrong1, isCorrect: false },
+              { text: wrong2, isCorrect: false },
+              { text: wrong3, isCorrect: false }
+            ]);
+
+            return {
+              domain: 'Deductive Logic',
+              tier,
+              prompt: 'Do this mental transformation in your head without writing it down.',
+              stimulusHtml,
+              options: opts.map(o => ({
+                html: `<span class="font-bold text-sm sm:text-base">${o.text}</span>`,
+                isCorrect: o.isCorrect
+              })),
+              explanation: `Reversing the pairs gives ${[...letters].reverse().map((l, i) => l + digits[digits.length - 1 - i]).join('-')}, and adding +2 to each number produces ${correct}.`
+            };
+          } else {
+            const shift = Rand.pick([3, 4, 5]);
+            const word = Rand.sample(['BRAIN', 'LOGIC', 'QUERY', 'NEXUS', 'PRISM', 'AXION', 'SIGMA'], 1)[0];
+            const alpha = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            const shifted = word.split('').map(ch => {
+              const idx = alpha.indexOf(ch);
+              return alpha[(idx + shift) % 26];
+            });
+            const correct = [...shifted].reverse().join('');
+            const d1 = shifted.join('');
+            const d2 = word.split('').reverse().map(ch => alpha[(alpha.indexOf(ch) + shift - 1 + 26) % 26]).join('');
+            const d3 = word.split('').reverse().map(ch => alpha[(alpha.indexOf(ch) - shift + 26) % 26]).join('');
+
+            const stimulusHtml = `<div class="bg-[#FFFDF0] border-2 border-[#111111] rounded-2xl p-5 w-full max-w-xl text-center space-y-3">
+              <div class="text-xs font-bold uppercase">Cipher & Memory Test</div>
+              <div class="text-3xl font-bold tracking-[0.25em] text-[#3AC45C]" style="-webkit-text-stroke: 1px #111111;">${word}</div>
+              <div class="text-xs sm:text-sm text-[#111111]">
+                Shift every letter forward by <strong>+${shift}</strong> in the alphabet (A→${alpha[shift]}), then <strong>reverse</strong> the word.
+              </div>
+            </div>`;
+
+            const opts = Rand.shuffle([
+              { text: correct, isCorrect: true },
+              { text: d1, isCorrect: false },
+              { text: d2, isCorrect: false },
+              { text: d3, isCorrect: false }
+            ]);
+
+            return {
+              domain: 'Deductive Logic',
+              tier,
+              prompt: 'Compute the final ciphered and reversed word.',
+              stimulusHtml,
+              options: opts.map(o => ({
+                html: `<span class="font-bold text-lg tracking-widest">${o.text}</span>`,
+                isCorrect: o.isCorrect
+              })),
+              explanation: `Shifting "${word}" forward by +${shift} letters gives "${d1}". Reversing "${d1}" gives "${correct}".`
+            };
+          }
+        }
+      }
+    };
+
+    const App = {
+      questions: [],
+      userAnswers: [],
+      currentIndex: 0,
+      timeRemaining: 20 * 60,
+      timerInterval: null,
+      seedId: 0,
+
+      init() {
+        document.getElementById('btn-prev').addEventListener('click', () => this.navigate(-1));
+        document.getElementById('btn-next').addEventListener('click', () => this.handleNext());
+        document.getElementById('btn-retake').addEventListener('click', () => this.startNewTest());
+        document.getElementById('btn-toggle-review').addEventListener('click', () => this.toggleReview());
+
+        document.getElementById('modal-cancel').addEventListener('click', () => this.closeModal());
+        document.getElementById('modal-confirm').addEventListener('click', () => {
+          this.closeModal();
+          this.finishTest();
+        });
+
+        this.startNewTest();
+      },
+
+      buildQuestionBattery() {
+        this.seedId = Rand.int(1000, 9999);
+        const battery = [];
+
+        const plan = [
+          { domain: 'matrix', tier: 1 },
+          { domain: 'sequence', tier: 1 },
+          { domain: 'spatial', tier: 1 },
+          { domain: 'deductive', tier: 1 },
+          { domain: 'matrix', tier: 1 },
+          { domain: 'sequence', tier: 1 },
+
+          { domain: 'spatial', tier: 2 },
+          { domain: 'deductive', tier: 2 },
+          { domain: 'matrix', tier: 2 },
+          { domain: 'sequence', tier: 2 },
+          { domain: 'spatial', tier: 2 },
+          { domain: 'deductive', tier: 2 },
+          { domain: 'matrix', tier: 2 },
+
+          { domain: 'sequence', tier: 3 },
+          { domain: 'matrix', tier: 3 },
+          { domain: 'spatial', tier: 3 },
+          { domain: 'deductive', tier: 3 },
+          { domain: 'matrix', tier: 3 },
+          { domain: 'sequence', tier: 3 },
+          { domain: 'spatial', tier: 3 },
+
+          { domain: 'matrix', tier: 4 },
+          { domain: 'sequence', tier: 4 },
+          { domain: 'deductive', tier: 4 },
+          { domain: 'matrix', tier: 4 },
+          { domain: 'sequence', tier: 4 }
+        ];
+
+        const tierWeights = { 1: 1.0, 2: 1.6, 3: 2.3, 4: 3.2 };
+        const tierLabels = {
+          1: 'Tier 1 • Baseline',
+          2: 'Tier 2 • Standard',
+          3: 'Tier 3 • Advanced',
+          4: 'Tier 4 • Ceiling'
+        };
+
+        plan.forEach((spec, index) => {
+          let q;
+          if (spec.domain === 'matrix') q = Generators.generateMatrix(spec.tier);
+          else if (spec.domain === 'sequence') q = Generators.generateSequence(spec.tier);
+          else if (spec.domain === 'spatial') q = Generators.generateSpatial(spec.tier);
+          else q = Generators.generateDeductive(spec.tier);
+
+          q.index = index;
+          q.weight = tierWeights[spec.tier];
+          q.tierLabel = tierLabels[spec.tier];
+          battery.push(q);
+        });
+
+        return battery;
+      },
+
+      startNewTest() {
+        this.questions = this.buildQuestionBattery();
+        this.userAnswers = new Array(this.questions.length).fill(null);
+        this.currentIndex = 0;
+        this.timeRemaining = 20 * 60;
+
+        document.getElementById('view-results').classList.add('hidden');
+        document.getElementById('review-section').classList.add('hidden');
+        document.getElementById('view-test').classList.remove('hidden');
+
+        document.getElementById('test-hud').classList.remove('hidden');
+        document.getElementById('test-hud').classList.add('flex');
+
+        this.startTimer();
+        this.renderQuestion();
+      },
+
+      startTimer() {
+        if (this.timerInterval) clearInterval(this.timerInterval);
+        this.updateTimerDisplay();
+        this.timerInterval = setInterval(() => {
+          this.timeRemaining--;
+          this.updateTimerDisplay();
+          if (this.timeRemaining <= 0) {
+            clearInterval(this.timerInterval);
+            this.finishTest();
+          }
+        }, 1000);
+      },
+
+      updateTimerDisplay() {
+        const mins = Math.floor(this.timeRemaining / 60);
+        const secs = this.timeRemaining % 60;
+        const el = document.getElementById('hud-timer');
+        el.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        el.style.color = this.timeRemaining <= 120 ? '#DC2626' : '#111111';
+      },
+
+      renderQuestion() {
+        const q = this.questions[this.currentIndex];
+        const total = this.questions.length;
+
+        document.getElementById('hud-progress-text').textContent = `${this.currentIndex + 1} / ${total}`;
+        document.getElementById('progress-fill').style.width = `${((this.currentIndex + 1) / total) * 100}%`;
+
+        document.getElementById('q-domain-badge').textContent = `${this.currentIndex + 1}. ${q.domain}`;
+        document.getElementById('q-tier-badge').textContent = q.tierLabel;
+        document.getElementById('q-seed-id').textContent = `Seed #${this.seedId}-${this.currentIndex + 1}`;
+        document.getElementById('q-prompt').textContent = q.prompt;
+        document.getElementById('q-stimulus').innerHTML = q.stimulusHtml;
+
+        const optionsContainer = document.getElementById('q-options');
+        optionsContainer.innerHTML = '';
+        const letters = ['A', 'B', 'C', 'D'];
+
+        q.options.forEach((opt, idx) => {
+          const isSelected = this.userAnswers[this.currentIndex] === idx;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `option-btn flex items-center gap-3.5 p-3.5 text-left ${isSelected ? 'selected' : ''}`;
+          btn.innerHTML = `
+            <span class="opt-letter w-8 h-8 shrink-0 flex items-center justify-center font-bold text-sm">
+              ${letters[idx]}
+            </span>
+            <div class="flex-grow flex items-center justify-center sm:justify-start">
+              ${opt.html}
+            </div>
+          `;
+          btn.addEventListener('click', () => {
+            this.userAnswers[this.currentIndex] = idx;
+            this.renderQuestion();
+          });
+          optionsContainer.appendChild(btn);
+        });
+
+        document.getElementById('btn-prev').disabled = this.currentIndex === 0;
+        const nextBtn = document.getElementById('btn-next');
+        if (this.currentIndex === total - 1) {
+          nextBtn.textContent = 'Finish & Grade IQ ✓';
+          nextBtn.className = 'btn-blue px-5 py-2 text-sm sm:text-base';
+        } else {
+          nextBtn.textContent = 'Next Question →';
+          nextBtn.className = 'btn-green px-5 py-2 text-sm sm:text-base';
+        }
+      },
+
+      navigate(delta) {
+        const nextIdx = this.currentIndex + delta;
+        if (nextIdx >= 0 && nextIdx < this.questions.length) {
+          this.currentIndex = nextIdx;
+          this.renderQuestion();
+        }
+      },
+
+      handleNext() {
+        if (this.currentIndex < this.questions.length - 1) {
+          this.navigate(1);
+        } else {
+          const unansweredCount = this.userAnswers.filter(a => a === null).length;
+          if (unansweredCount > 0) {
+            document.getElementById('modal-title').textContent = `Submit with ${unansweredCount} Skipped Question${unansweredCount > 1 ? 's' : ''}?`;
+            document.getElementById('modal-body').textContent = `Skipped questions give 0 points. Ready to see your brutally honest IQ score?`;
+            document.getElementById('custom-modal').classList.remove('hidden');
+            document.getElementById('custom-modal').classList.add('flex');
+          } else {
+            this.finishTest();
+          }
+        }
+      },
+
+      closeModal() {
+        document.getElementById('custom-modal').classList.add('hidden');
+        document.getElementById('custom-modal').classList.remove('flex');
+      },
+
+      finishTest() {
+        clearInterval(this.timerInterval);
+        const elapsedSeconds = Math.max(5, (20 * 60) - this.timeRemaining);
+
+        let rawCorrect = 0;
+        let weightedEarned = 0;
+        let maxPossibleWeight = 0;
+
+        const domainStats = {
+          'Fluid Reasoning': { correct: 0, total: 0, weightEarned: 0, weightMax: 0 },
+          'Quantitative Logic': { correct: 0, total: 0, weightEarned: 0, weightMax: 0 },
+          'Spatial Reasoning': { correct: 0, total: 0, weightEarned: 0, weightMax: 0 },
+          'Deductive Logic': { correct: 0, total: 0, weightEarned: 0, weightMax: 0 }
+        };
+
+        this.questions.forEach((q, idx) => {
+          maxPossibleWeight += q.weight;
+          domainStats[q.domain].total++;
+          domainStats[q.domain].weightMax += q.weight;
+
+          const ansIdx = this.userAnswers[idx];
+          if (ansIdx !== null && q.options[ansIdx] && q.options[ansIdx].isCorrect) {
+            rawCorrect++;
+            weightedEarned += q.weight;
+            domainStats[q.domain].correct++;
+            domainStats[q.domain].weightEarned += q.weight;
+          }
+        });
+
+        const weightedRatio = weightedEarned / maxPossibleWeight;
+
+        let baseIQ;
+        if (weightedRatio <= 0.52) {
+          baseIQ = 65 + (weightedRatio / 0.52) * 35;
+        } else {
+          baseIQ = 100 + Math.pow((weightedRatio - 0.52) / 0.48, 1.06) * 46;
+        }
+
+        let speedModifier = 0;
+        let speedLabel = 'Standard';
+        const avgSecsPerQuestion = elapsedSeconds / this.questions.length;
+
+        if (weightedRatio > 0.45) {
+          if (avgSecsPerQuestion < 24) {
+            speedModifier = 3.5;
+            speedLabel = 'Fast Brain';
+          } else if (avgSecsPerQuestion < 36) {
+            speedModifier = 1.5;
+            speedLabel = 'Quick';
+          } else if (avgSecsPerQuestion > 45) {
+            speedModifier = -1.5;
+            speedLabel = 'Slow';
+          }
+        } else if (elapsedSeconds < 90) {
+          speedModifier = -5;
+          speedLabel = 'Random Clicking';
+        }
+
+        const finalIQ = Math.round(Math.max(60, Math.min(152, baseIQ + speedModifier)));
+        const zScore = (finalIQ - 100) / 15;
+        const percentile = this.normalCDF(zScore) * 100;
+        const verdict = this.getVerdictBracket(finalIQ);
+
+        this.renderResults({
+          finalIQ,
+          zScore,
+          percentile,
+          verdict,
+          rawCorrect,
+          weightedEarned,
+          maxPossibleWeight,
+          elapsedSeconds,
+          speedLabel,
+          domainStats
+        });
+      },
+
+      getVerdictBracket(iq) {
+        if (iq <= 80) {
+          return {
+            label: 'Youre mentally challenged',
+            bgHex: '#FF6B6B',
+            commentary: 'Brutal honesty: Your accuracy was at or below random-guessing levels. Either you speed-clicked without reading anything, or abstract logic is rough right now.'
+          };
+        } else if (iq <= 90) {
+          return {
+            label: 'Not good at all mate',
+            bgHex: '#FFA94D',
+            commentary: 'Brutal honesty: You got through the basic Tier 1 warmups, but multi-step sequences and mental rotation fell apart pretty fast.'
+          };
+        } else if (iq <= 99) {
+          return {
+            label: 'Slightly below',
+            bgHex: '#FFE066',
+            commentary: 'Brutal honesty: Just shy of the global 100 average. You handled straightforward rules okay, but dropped points on harder transformations.'
+          };
+        } else if (iq <= 104) {
+          return {
+            label: 'Average',
+            bgHex: '#F6E24B',
+            commentary: 'Brutal honesty: Dead-center normal human intelligence. Fake clickbait tests would tell you that you have a 128 IQ—this is what real 100–104 looks like.'
+          };
+        } else if (iq <= 115) {
+          return {
+            label: 'Above average',
+            bgHex: '#74C0FC',
+            commentary: 'Solid brainpower. You beat roughly 65% to 84% of the general population with clean pattern recognition and working memory.'
+          };
+        } else if (iq <= 120) {
+          return {
+            label: 'Smart guy',
+            bgHex: '#63E6BE',
+            commentary: 'Genuinely sharp. You solved Tier 3 rotational matrices and multi-layered number sequences cleanly—top ~10–15% territory.'
+          };
+        } else if (iq <= 130) {
+          return {
+            label: 'Very smart',
+            bgHex: '#3AC45C',
+            commentary: 'Top 2% to 9% intellect. You handled heavy cognitive load, mirror chirality, and formal deduction that wipes out 9 out of 10 people.'
+          };
+        } else if (iq <= 140) {
+          return {
+            label: 'Smarty mc smart pants',
+            bgHex: '#B197FC',
+            commentary: '98th+ percentile (Mensa qualifying zone). You cracked Tier 4 boolean XOR grids and interleaved prime sequences under time pressure.'
+          };
+        } else {
+          return {
+            label: 'This guy might be playing on cheats holy shit or hes js smart asf',
+            bgHex: '#FF8787',
+            commentary: '99.7th+ percentile outlier. Near-flawless execution on ceiling-tier puzzles at high speed. Either you are legitimately cracked or you inspected the source code.'
+          };
+        }
+      },
+
+      normalCDF(z) {
+        const t = 1 / (1 + 0.2316419 * Math.abs(z));
+        const d = 0.3989423 * Math.exp(-z * z / 2);
+        const prob = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
+        return z > 0 ? 1 - prob : prob;
+      },
+
+      renderResults(data) {
+        document.getElementById('view-test').classList.add('hidden');
+        document.getElementById('test-hud').classList.add('hidden');
+        document.getElementById('test-hud').classList.remove('flex');
+        document.getElementById('view-results').classList.remove('hidden');
+
+        document.getElementById('res-iq-score').textContent = data.finalIQ;
+        document.getElementById('res-percentile').textContent = `${data.percentile.toFixed(1)}th Percentile`;
+        document.getElementById('res-zscore').textContent = `z = ${data.zScore >= 0 ? '+' : ''}${data.zScore.toFixed(2)}`;
+
+        const verdictBox = document.getElementById('res-verdict-box');
+        verdictBox.style.backgroundColor = data.verdict.bgHex;
+        document.getElementById('res-verdict-title').textContent = `"${data.verdict.label}"`;
+        document.getElementById('res-honest-commentary').textContent = data.verdict.commentary;
+
+        document.getElementById('res-raw-score').textContent = `${data.rawCorrect} / 25`;
+        document.getElementById('res-weighted-score').textContent = `${data.weightedEarned.toFixed(1)} / ${data.maxPossibleWeight.toFixed(1)}`;
+        const mins = Math.floor(data.elapsedSeconds / 60);
+        const secs = data.elapsedSeconds % 60;
+        document.getElementById('res-time-taken').textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        document.getElementById('res-speed-rating').textContent = data.speedLabel;
+
+        this.renderBellCurve(data.finalIQ);
+
+        const domainGrid = document.getElementById('domain-breakdown-grid');
+        domainGrid.innerHTML = '';
+        Object.entries(data.domainStats).forEach(([domainName, stat]) => {
+          const pct = Math.round((stat.weightEarned / stat.weightMax) * 100);
+          let barColor = '#188FFF';
+          let note = 'Solid baseline reasoning.';
+          if (pct < 35) { barColor = '#FF4D4D'; note = 'Main weak spot; struggled with multi-step rules.'; }
+          else if (pct < 55) { barColor = '#F6E24B'; note = 'Average; missed harder abstractions.'; }
+          else if (pct >= 80) { barColor = '#3AC45C'; note = 'Strongest area; solved high-tier items.'; }
+
+          domainGrid.innerHTML += `
+            <div class="toybox-subcard p-3.5 space-y-2">
+              <div class="flex justify-between items-center font-bold text-sm text-[#111111]">
+                <span>${domainName}</span>
+                <span>${stat.correct}/${stat.total} (${pct}%)</span>
+              </div>
+              <div class="w-full h-3.5 bg-white border-2 border-[#111111] rounded-full overflow-hidden">
+                <div class="h-full" style="width: ${pct}%; background-color: ${barColor};"></div>
+              </div>
+              <p class="text-xs text-[#111111]">${note}</p>
+            </div>
+          `;
+        });
+
+        this.buildReviewList();
+      },
+
+      renderBellCurve(iq) {
+        const svg = document.getElementById('bell-curve-svg');
+        const width = 360;
+        const padX = 24;
+        const baseY = 150;
+        const peakH = 115;
+
+        const minIQ = 55;
+        const maxIQ = 145;
+        const iqToX = (val) => {
+          const clamped = Math.max(minIQ, Math.min(maxIQ, val));
+          return padX + ((clamped - minIQ) / (maxIQ - minIQ)) * (width - 2 * padX);
+        };
+
+        let pathD = `M ${padX} ${baseY}`;
+        let fillD = `M ${padX} ${baseY}`;
+        const userX = iqToX(iq);
+
+        for (let x = padX; x <= width - padX; x += 2) {
+          const curIQ = minIQ + ((x - padX) / (width - 2 * padX)) * (maxIQ - minIQ);
+          const z = (curIQ - 100) / 15;
+          const y = baseY - peakH * Math.exp(-0.5 * z * z);
+          pathD += ` L ${x.toFixed(1)} ${y.toFixed(1)}`;
+          if (x <= userX) {
+            fillD += ` L ${x.toFixed(1)} ${y.toFixed(1)}`;
+          }
+        }
+        fillD += ` L ${userX.toFixed(1)} ${baseY} Z`;
+
+        const userZ = (Math.max(minIQ, Math.min(maxIQ, iq)) - 100) / 15;
+        const userY = baseY - peakH * Math.exp(-0.5 * userZ * userZ);
+
+        const ticks = [70, 85, 100, 115, 130, 145];
+        const ticksSvg = ticks.map(t => {
+          const tx = iqToX(t);
+          return `
+            <line x1="${tx}" y1="${baseY}" x2="${tx}" y2="${baseY + 5}" stroke="#111111" stroke-width="2"/>
+            <text x="${tx}" y="${baseY + 18}" fill="#111111" font-size="11" font-weight="bold" text-anchor="middle">${t}</text>
+          `;
+        }).join('');
+
+        svg.innerHTML = `
+          <path d="${fillD}" fill="#3AC45C" fill-opacity="0.55"/>
+          <path d="${pathD}" fill="none" stroke="#111111" stroke-width="2.5"/>
+          <line x1="${padX}" y1="${baseY}" x2="${width - padX}" y2="${baseY}" stroke="#111111" stroke-width="2"/>
+          ${ticksSvg}
+          <line x1="${userX}" y1="${userY}" x2="${userX}" y2="${baseY}" stroke="#111111" stroke-width="2" stroke-dasharray="4,3"/>
+          <circle cx="${userX}" cy="${userY}" r="5" fill="#188FFF" stroke="#111111" stroke-width="2"/>
+          <rect x="${Math.min(width - 72, Math.max(4, userX - 34))}" y="${Math.max(2, userY - 28)}" width="68" height="20" rx="6" fill="#F6E24B" stroke="#111111" stroke-width="2"/>
+          <text x="${Math.min(width - 38, Math.max(38, userX))}" y="${Math.max(16, userY - 14)}" fill="#111111" font-size="11" font-weight="bold" text-anchor="middle">YOU: ${iq}</text>
+        `;
+      },
+
+      buildReviewList() {
+        const list = document.getElementById('review-list');
+        list.innerHTML = '';
+        const letters = ['A', 'B', 'C', 'D'];
+
+        this.questions.forEach((q, idx) => {
+          const userIdx = this.userAnswers[idx];
+          const correctIdx = q.options.findIndex(o => o.isCorrect);
+          const isCorrect = userIdx === correctIdx;
+
+          const statusBadge = isCorrect
+            ? `<span class="px-2.5 py-0.5 rounded-lg bg-[#3AC45C] border-2 border-[#111111] text-[#111111] text-xs font-bold">Correct (+${q.weight.toFixed(1)} pts)</span>`
+            : `<span class="px-2.5 py-0.5 rounded-lg bg-[#FF6B6B] border-2 border-[#111111] text-[#111111] text-xs font-bold">${userIdx === null ? 'Skipped' : 'Wrong'} (0 pts)</span>`;
+
+          list.innerHTML += `
+            <div class="toybox-subcard p-4 sm:p-5 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-bold text-sm text-[#111111]">Q${idx + 1}. ${q.domain} (${q.tierLabel})</span>
+                ${statusBadge}
+              </div>
+              <p class="text-sm font-bold text-[#111111]">${q.prompt}</p>
+              <div class="flex flex-col sm:flex-row items-center gap-4">
+                <div class="shrink-0">${q.stimulusHtml}</div>
+                <div class="flex-grow grid grid-cols-2 gap-2 w-full">
+                  ${q.options.map((opt, oIdx) => {
+                    let bg = 'bg-white';
+                    if (oIdx === correctIdx) bg = 'bg-[#3AC45C]';
+                    else if (oIdx === userIdx && !isCorrect) bg = 'bg-[#FF8787]';
+                    return `<div class="p-2 rounded-xl border-2 border-[#111111] ${bg} flex items-center gap-2">
+                      <span class="font-bold text-xs text-[#111111]">${letters[oIdx]}</span>
+                      <div class="flex-grow flex justify-center">${opt.html}</div>
+                    </div>`;
+                  }).join('')}
+                </div>
+              </div>
+              <div class="p-3 rounded-xl bg-white border-2 border-[#111111] text-xs sm:text-sm text-[#111111]">
+                <strong>Explanation:</strong> ${q.explanation}
+              </div>
+            </div>
+          `;
+        });
+      },
+
+      toggleReview() {
+        const sec = document.getElementById('review-section');
+        const btn = document.getElementById('btn-toggle-review');
+        if (sec.classList.contains('hidden')) {
+          sec.classList.remove('hidden');
+          btn.textContent = 'Hide Answer Notes ↑';
+          sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+          sec.classList.add('hidden');
+          btn.textContent = 'Answer Notes & Explanations';
+        }
+      }
+    };
+
+    window.addEventListener('DOMContentLoaded', () => App.init());
+  </script>
+</body>
+</html>
