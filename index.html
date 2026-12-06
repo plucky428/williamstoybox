@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>william's fun software and games</title>
+  <title>William's HTML Toybox Maker :)</title>
   <style>
     :root {
       --bg-yellow: #f7e652;
@@ -12,6 +12,7 @@
       --accent-green: #42c96b;
       --accent-blue: #1890ff;
       --accent-orange: #ffae19;
+      --accent-red: #ff595e;
       --ink-black: #111111;
       --surface-white: #ffffff;
     }
@@ -23,342 +24,624 @@
 
     body {
       margin: 0;
-      padding: 20px;
+      padding: 14px;
       background-color: var(--bg-yellow);
       color: var(--ink-black);
     }
 
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .box {
-      background-color: var(--panel-yellow);
+    .studio-header {
+      background: var(--panel-yellow);
       border: 2px solid var(--ink-black);
       border-radius: 16px;
-      padding: 16px 20px;
-    }
-
-    .header-box {
-      text-align: center;
-      padding: 18px 20px;
-    }
-
-    .site-title {
-      margin: 0;
-      font-size: 2rem;
-      font-weight: bold;
-    }
-
-    .subtitle {
-      margin: 6px 0 0;
-      font-size: 0.95rem;
-    }
-
-    /* Top Navigation Tabs */
-    .nav-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      padding: 12px 16px;
-    }
-
-    .tab-btn {
-      background-color: var(--surface-white);
-      color: var(--ink-black);
-      border: 2px solid var(--ink-black);
-      border-radius: 10px;
-      padding: 8px 16px;
-      font-size: 1rem;
-      font-weight: bold;
-      cursor: pointer;
-      transition: transform 0.08s ease;
-    }
-
-    .tab-btn:hover {
-      transform: translateY(-1px);
-    }
-
-    .tab-btn.active {
-      background-color: var(--accent-pink);
-      color: var(--surface-white);
-    }
-
-    /* Tab Panels */
-    .tab-panel {
-      display: none;
-    }
-
-    .tab-panel.active {
-      display: block;
-    }
-
-    .panel-header {
+      padding: 12px 18px;
+      margin-bottom: 14px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
+    }
+
+    .studio-header h1 {
+      margin: 0;
+      font-size: 1.45rem;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn {
+      background: var(--surface-white);
+      color: var(--ink-black);
+      border: 2px solid var(--ink-black);
+      border-radius: 10px;
+      padding: 7px 13px;
+      font-size: 0.9rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn:hover { filter: brightness(0.95); }
+    .btn-green { background: var(--accent-green); }
+    .btn-blue { background: var(--accent-blue); color: #fff; }
+    .btn-pink { background: var(--accent-pink); color: #fff; }
+    .btn-orange { background: var(--accent-orange); }
+    .btn-red { background: var(--accent-red); color: #fff; }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+
+    .sidebar, .canvas-wrap {
+      background: var(--panel-yellow);
+      border: 2px solid var(--ink-black);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .section-box {
+      background: var(--surface-white);
+      border: 2px solid var(--ink-black);
+      border-radius: 12px;
+      padding: 11px;
       margin-bottom: 12px;
     }
 
-    .panel-header h2 {
-      margin: 0;
+    .section-box h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
     }
 
-    /* Interactive Emoji Sandbox (Home Tab) */
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: bold;
+      margin: 6px 0 3px;
+    }
+
+    input[type="text"], input[type="number"], textarea, select {
+      width: 100%;
+      padding: 6px 8px;
+      border: 2px solid var(--ink-black);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      background: #fff;
+    }
+
+    textarea {
+      min-height: 62px;
+      resize: vertical;
+    }
+
+    .inline-check {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+      font-size: 0.88rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    /* Live Preview Stage */
+    .preview-shell {
+      background: var(--bg-yellow);
+      border: 2px dashed var(--ink-black);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .site-box {
+      background: var(--panel-yellow);
+      border: 2px solid var(--ink-black);
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-bottom: 14px;
+    }
+
+    .site-title {
+      margin: 0;
+      text-align: center;
+      font-size: 1.85rem;
+    }
+
+    .site-sub {
+      margin: 4px 0 0;
+      text-align: center;
+      font-size: 0.92rem;
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .tab-pill {
+      background: #fff;
+      border: 2px solid var(--ink-black);
+      border-radius: 10px;
+      padding: 7px 14px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .tab-pill.active {
+      background: var(--accent-pink);
+      color: #fff;
+    }
+
+    /* Emoji Arena */
     .emoji-arena {
       position: relative;
       width: 100%;
-      height: 360px;
-      background-color: var(--surface-white);
+      height: 320px;
+      background: #fff;
       border: 2px solid var(--ink-black);
       border-radius: 14px;
       overflow: hidden;
       user-select: none;
       touch-action: none;
-      background-image: radial-gradient(#e5e5e5 1.5px, transparent 1.5px);
+      background-image: radial-gradient(#dcdcdc 1.5px, transparent 1.5px);
       background-size: 20px 20px;
+      margin-bottom: 14px;
     }
 
-    .arena-hint {
+    .arena-badge {
       position: absolute;
-      bottom: 10px;
-      right: 14px;
-      font-size: 0.85rem;
+      bottom: 8px;
+      right: 12px;
+      font-size: 0.8rem;
       color: #555;
       pointer-events: none;
     }
 
-    .draggable-emoji {
+    .phys-emoji {
       position: absolute;
-      font-size: 2.6rem;
-      cursor: grab;
+      left: 0;
+      top: 0;
+      font-size: 2.5rem;
       line-height: 1;
-      transition: transform 0.08s ease;
-      filter: drop-shadow(2px 2px 0px rgba(0, 0, 0, 0.18));
+      cursor: grab;
+      will-change: transform;
+      filter: drop-shadow(2px 2px 0 rgba(0, 0, 0, 0.18));
     }
 
-    .draggable-emoji:active {
+    .phys-emoji:active {
       cursor: grabbing;
-      transform: scale(1.18) rotate(-6deg);
     }
 
-    /* Cards & Buttons */
-    .app-card {
-      background-color: var(--surface-white);
+    /* Freeform Grid-Snap Board for Page Blocks */
+    .freeform-board {
+      position: relative;
+      min-height: 380px;
+      background: rgba(255, 255, 255, 0.55);
       border: 2px solid var(--ink-black);
       border-radius: 14px;
-      padding: 18px;
-      margin-top: 12px;
+      overflow: hidden;
     }
 
-    .app-card:first-of-type {
-      margin-top: 0;
+    .freeform-board.show-grid {
+      background-image:
+        linear-gradient(to right, rgba(0,0,0,0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0,0,0,0.08) 1px, transparent 1px);
+      background-size: 20px 20px;
     }
 
-    .app-title {
-      margin: 0 0 8px;
-      font-size: 1.35rem;
+    .widget-item {
+      position: absolute;
+      background: #fff;
+      border: 2px solid var(--ink-black);
+      border-radius: 12px;
+      padding: 12px 14px;
+      cursor: move;
+      min-width: 140px;
+      box-shadow: 3px 3px 0 rgba(0,0,0,0.15);
     }
 
-    .feature-list {
-      margin: 10px 0 16px;
-      padding-left: 20px;
-      line-height: 1.6;
+    .widget-item.selected {
+      outline: 3px solid var(--accent-blue);
     }
 
-    .btn {
+    .widget-item.is-button-widget {
+      padding: 0;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      min-width: unset;
+    }
+
+    .custom-btn-preview {
       display: inline-block;
-      text-decoration: none;
-      color: var(--ink-black);
-      font-weight: bold;
-      font-size: 0.95rem;
+      padding: 10px 18px;
       border: 2px solid var(--ink-black);
       border-radius: 10px;
-      padding: 9px 16px;
-      background-color: var(--accent-green);
-      cursor: pointer;
+      font-weight: bold;
+      text-decoration: none;
+      color: var(--ink-black);
+      pointer-events: none;
     }
 
-    .btn:hover {
-      filter: brightness(0.96);
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 16px;
     }
 
-    .btn-blue {
-      background-color: var(--accent-blue);
-      color: var(--surface-white);
-    }
-
-    .btn-orange {
-      background-color: var(--accent-orange);
-    }
-
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .status-bar {
-      text-align: center;
-      font-size: 0.9rem;
-      padding: 10px;
+    .modal-card {
+      background: var(--panel-yellow);
+      border: 2px solid var(--ink-black);
+      border-radius: 16px;
+      padding: 16px;
+      max-width: 680px;
+      width: 100%;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header class="box header-box">
-      <h1 class="site-title">william's fun software and games</h1>
-      <p class="subtitle">custom tools, macros, and experimental projects :)</p>
-    </header>
+  <header class="studio-header">
+    <h1>William's HTML Maker :)</h1>
+    <div class="toolbar">
+      <button class="btn btn-blue" id="import-html-btn" type="button">Import Existing index.html</button>
+      <button class="btn btn-green" id="export-html-btn" type="button">Download index.html</button>
+      <button class="btn btn-orange" id="copy-html-btn" type="button">Copy HTML Code</button>
+    </div>
+  </header>
 
-    <!-- Top Navigation Tabs -->
-    <nav class="box nav-bar" aria-label="Main Tabs">
-      <button class="tab-btn active" data-tab="home">Home :)</button>
-      <button class="tab-btn" data-tab="downloads">Downloads</button>
-      <button class="tab-btn" data-tab="games">HTML Games</button>
-      <button class="tab-btn" data-tab="misc">Other Misc</button>
-    </nav>
+  <div class="workspace">
+    <!-- Left Controls Suite -->
+    <aside class="sidebar">
+      <div class="section-box">
+        <h3>1. Site Header & Grid</h3>
+        <label>Site Title</label>
+        <input type="text" id="site-title-input" value="william's fun software and games" />
+        <label>Subtitle</label>
+        <input type="text" id="site-sub-input" value="custom tools, macros, and experimental projects :)" />
+        <label>Grid Snap Size (px)</label>
+        <input type="number" id="grid-size-input" value="20" min="5" max="100" step="5" />
+        <label class="inline-check">
+          <input type="checkbox" id="snap-toggle" checked />
+          Enable Grid Snap
+        </label>
+        <label class="inline-check">
+          <input type="checkbox" id="show-grid-toggle" checked />
+          Show Grid Lines
+        </label>
+      </div>
 
-    <!-- HOME TAB -->
-    <main class="box tab-panel active" id="tab-home">
-      <div class="panel-header">
-        <h2>Welcome to the Toybox :)</h2>
-        <div class="btn-row">
-          <button class="btn btn-blue" id="spawn-emoji-btn" type="button">+ Spawn Emoji</button>
-          <button class="btn btn-orange" id="reset-emoji-btn" type="button">Reset Positions</button>
+      <div class="section-box">
+        <h3>2. Add Elements to Active Tab</h3>
+        <div class="palette-grid">
+          <button class="btn btn-green" type="button" onclick="addWidget('button')">+ Button</button>
+          <button class="btn btn-blue" type="button" onclick="addWidget('card')">+ App Card</button>
+          <button class="btn btn-orange" type="button" onclick="addWidget('note')">+ Text Box</button>
+          <button class="btn" type="button" onclick="addWidget('badge')">+ Badge</button>
+        </div>
+        <div style="margin-top:8px;">
+          <button class="btn btn-pink" style="width:100%;" type="button" onclick="addNewTab()">+ Add New Page Tab</button>
         </div>
       </div>
-      <div class="emoji-arena" id="emoji-arena">
-        <span class="arena-hint">drag emojis around the box!</span>
+
+      <div class="section-box" id="inspector-box">
+        <h3>3. Selected Item Inspector</h3>
+        <p id="no-selection-msg" style="font-size:0.85rem; margin:4px 0;">
+          Click any card or button on the page board to edit its text, link, color, or size.
+        </p>
+        <div id="inspector-fields" style="display:none;">
+          <label>Title / Button Label</label>
+          <input type="text" id="insp-title" />
+          <label>Description / Body Text</label>
+          <textarea id="insp-body"></textarea>
+          <label>Link / Download URL (optional)</label>
+          <input type="text" id="insp-url" placeholder="https://..." />
+          <label class="inline-check">
+            <input type="checkbox" id="insp-download" />
+            Force Download Attribute
+          </label>
+          <label>Accent Color</label>
+          <select id="insp-color">
+            <option value="#42c96b">Green (#42c96b)</option>
+            <option value="#1890ff">Blue (#1890ff)</option>
+            <option value="#f45b9c">Pink (#f45b9c)</option>
+            <option value="#ffae19">Orange (#ffae19)</option>
+            <option value="#ffffff">White (#ffffff)</option>
+          </select>
+          <div style="display:flex; gap:6px; margin-top:8px;">
+            <div style="flex:1;">
+              <label>Width (px)</label>
+              <input type="number" id="insp-width" min="80" max="860" step="10" />
+            </div>
+            <div style="flex:1;">
+              <label>Snap Now</label>
+              <button class="btn" style="width:100%;" type="button" onclick="snapSelected()">Snap</button>
+            </div>
+          </div>
+          <button class="btn btn-red" style="width:100%; margin-top:10px;" type="button" onclick="deleteSelected()">
+            Delete Item
+          </button>
+        </div>
+      </div>
+
+      <div class="section-box">
+        <h3>4. Floating Emoji Physics</h3>
+        <label>Emoji Count on Load</label>
+        <input type="number" id="emoji-count-input" value="10" min="3" max="30" />
+        <button class="btn btn-blue" style="width:100%; margin-top:8px;" type="button" onclick="respawnEmojis()">
+          Randomize Emojis Now
+        </button>
+      </div>
+    </aside>
+
+    <!-- Right Interactive Canvas -->
+    <main class="canvas-wrap">
+      <div class="preview-shell">
+        <div class="site-box">
+          <h2 class="site-title" id="prev-site-title">william's fun software and games</h2>
+          <p class="site-sub" id="prev-site-sub">custom tools, macros, and experimental projects :)</p>
+        </div>
+
+        <div class="site-box">
+          <div class="nav-tabs" id="prev-nav-tabs"></div>
+        </div>
+
+        <!-- Home Emoji Physics Sandbox (visible when Home tab active) -->
+        <div class="site-box" id="prev-home-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <strong>Home Toybox (Always Random + Inertia Bounce!)</strong>
+            <button class="btn btn-blue" type="button" onclick="respawnEmojis()">Reroll Emojis</button>
+          </div>
+          <div class="emoji-arena" id="emoji-arena">
+            <span class="arena-badge">grab, drag & fling emojis — they bounce!</span>
+          </div>
+        </div>
+
+        <!-- Drag & Grid-Snap Board for Current Tab -->
+        <div class="site-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <strong id="board-heading">Page Layout Board (Drag items to arrange)</strong>
+            <span style="font-size:0.82rem;">Click item to edit</span>
+          </div>
+          <div class="freeform-board show-grid" id="freeform-board"></div>
+        </div>
       </div>
     </main>
+  </div>
 
-    <!-- DOWNLOADS TAB -->
-    <section class="box tab-panel" id="tab-downloads">
-      <div class="panel-header">
-        <h2>Downloads</h2>
+  <!-- Import Modal -->
+  <div class="modal-backdrop" id="import-modal">
+    <div class="modal-card">
+      <h3>Import Existing index.html</h3>
+      <p style="font-size:0.88rem;">Paste your existing <code>index.html</code> source below (or a saved maker JSON state) to load its title, tabs, and cards:</p>
+      <textarea id="import-textarea" style="height:220px;" placeholder="Paste <!DOCTYPE html>... here"></textarea>
+      <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:10px;">
+        <button class="btn" type="button" onclick="closeImportModal()">Cancel</button>
+        <button class="btn btn-green" type="button" onclick="runImport()">Load Into Maker</button>
       </div>
-
-      <article class="app-card">
-        <h3 class="app-title">William's Macro :)</h3>
-        <p>
-          Configure hotkeys, load and save <code>.willcfg</code> profiles, record mouse movement,
-          adjust speed and delays, and run saved routines.
-        </p>
-        <ul class="feature-list">
-          <li>Profile support with <code>.willcfg</code> files</li>
-          <li>Custom keybinds, loop toggles, and imperfect range settings</li>
-          <li>Quick turn helpers (+180° Left, +180° Right, +360° Spin) and speed controls</li>
-        </ul>
-        <div class="btn-row">
-          <a
-            class="btn"
-            href="https://github.com/plucky428/williamstoybox/releases/download/macros/williamsmacro.zip"
-            download
-          >Download williamsmacro.zip</a>
-        </div>
-      </article>
-    </section>
-
-    <!-- HTML GAMES TAB -->
-    <section class="box tab-panel" id="tab-games">
-      <div class="panel-header">
-        <h2>HTML Games</h2>
-      </div>
-
-      <article class="app-card">
-        <h3 class="app-title">Browser Games Coming Soon :)</h3>
-        <p>
-          Drop single-file HTML games into this repo later and link them right here as playable cards.
-        </p>
-      </article>
-    </section>
-
-    <!-- OTHER MISC TAB -->
-    <section class="box tab-panel" id="tab-misc">
-      <div class="panel-header">
-        <h2>Other Misc</h2>
-      </div>
-
-      <article class="app-card">
-        <h3 class="app-title">Random Experiments & Notes</h3>
-        <p>
-          A spot for side tools, <code>.willcfg</code> preset packs, updates, and random creations.
-        </p>
-      </article>
-    </section>
-
-    <footer class="box status-bar" id="status-bar">
-      Ready :) — william's fun software and games
-    </footer>
+    </div>
   </div>
 
   <script>
-    // --- Tab Switching ---
-    const tabButtons = document.querySelectorAll(".tab-btn");
-    const tabPanels = document.querySelectorAll(".tab-panel");
-    const statusBar = document.getElementById("status-bar");
+    // --- Default State ---
+    let state = {
+      siteTitle: "william's fun software and games",
+      siteSub: "custom tools, macros, and experimental projects :)",
+      emojiCount: 10,
+      activeTabId: "home",
+      tabs: [
+        {
+          id: "home",
+          label: "Home :)",
+          hasEmojiBox: true,
+          widgets: [
+            {
+              id: "w1",
+              type: "note",
+              title: "Welcome!",
+              body: "Fling the floating emojis above or check the Downloads tab for William's Macro :)",
+              url: "",
+              download: false,
+              color: "#ffffff",
+              x: 20,
+              y: 20,
+              width: 420
+            }
+          ]
+        },
+        {
+          id: "downloads",
+          label: "Downloads",
+          hasEmojiBox: false,
+          widgets: [
+            {
+              id: "w2",
+              type: "card",
+              title: "William's Macro :)",
+              body: "Configure hotkeys, load and save .willcfg profiles, record mouse movement, and run saved routines.",
+              url: "",
+              download: false,
+              color: "#ffffff",
+              x: 20,
+              y: 20,
+              width: 480
+            },
+            {
+              id: "w3",
+              type: "button",
+              title: "Download williamsmacro.zip",
+              body: "",
+              url: "https://github.com/plucky428/williamstoybox/releases/download/macros/williamsmacro.zip",
+              download: true,
+              color: "#42c96b",
+              x: 20,
+              y: 170,
+              width: 260
+            }
+          ]
+        },
+        {
+          id: "games",
+          label: "HTML Games",
+          hasEmojiBox: false,
+          widgets: [
+            {
+              id: "w4",
+              type: "card",
+              title: "Browser Games Coming Soon :)",
+              body: "Add buttons or cards here as you upload HTML games to your repo!",
+              url: "",
+              download: false,
+              color: "#ffffff",
+              x: 20,
+              y: 20,
+              width: 440
+            }
+          ]
+        },
+        {
+          id: "misc",
+          label: "Other Misc",
+          hasEmojiBox: false,
+          widgets: [
+            {
+              id: "w5",
+              type: "card",
+              title: "Random Experiments & Notes",
+              body: "Preset packs, side tools, and updates.",
+              url: "",
+              download: false,
+              color: "#ffffff",
+              x: 20,
+              y: 20,
+              width: 440
+            }
+          ]
+        }
+      ]
+    };
 
-    tabButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const target = btn.dataset.tab;
-        tabButtons.forEach((b) => b.classList.remove("active"));
-        tabPanels.forEach((p) => p.classList.remove("active"));
+    let selectedWidgetId = null;
 
-        btn.classList.add("active");
-        document.getElementById("tab-" + target).classList.add("active");
-        statusBar.textContent = "Viewing: " + btn.textContent + " :)";
+    function getActiveTab() {
+      return state.tabs.find((t) => t.id === state.activeTabId) || state.tabs[0];
+    }
+
+    function snapValue(val) {
+      if (!document.getElementById("snap-toggle").checked) return Math.round(val);
+      const grid = Math.max(5, parseInt(document.getElementById("grid-size-input").value, 10) || 20);
+      return Math.round(val / grid) * grid;
+    }
+
+    // --- Render Tabs & Board ---
+    function renderAll() {
+      document.getElementById("prev-site-title").textContent = state.siteTitle;
+      document.getElementById("prev-site-sub").textContent = state.siteSub;
+
+      const navEl = document.getElementById("prev-nav-tabs");
+      navEl.innerHTML = "";
+      state.tabs.forEach((tab) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tab-pill" + (tab.id === state.activeTabId ? " active" : "");
+        btn.textContent = tab.label;
+        btn.onclick = () => {
+          state.activeTabId = tab.id;
+          selectedWidgetId = null;
+          renderAll();
+        };
+        navEl.appendChild(btn);
       });
-    });
 
-    // --- Interactive Draggable Emojis ---
-    const arena = document.getElementById("emoji-arena");
-    const emojiPool = ["😎", "🖱️", "🎮", "⚡", "🟡", "🚀", "👾", "🔥", "🎲", "🤖", "🌀", "⭐"];
-    let topZ = 10;
+      const activeTab = getActiveTab();
+      document.getElementById("prev-home-box").style.display = activeTab.hasEmojiBox ? "block" : "none";
+      document.getElementById("board-heading").textContent = `"${activeTab.label}" Board (Drag & Grid Snap)`;
 
-    function createDraggableEmoji(symbol, x, y) {
-      const el = document.createElement("div");
-      el.className = "draggable-emoji";
-      el.textContent = symbol;
-      el.style.left = x + "px";
-      el.style.top = y + "px";
-      el.style.zIndex = ++topZ;
+      const board = document.getElementById("freeform-board");
+      board.classList.toggle("show-grid", document.getElementById("show-grid-toggle").checked);
+      const grid = Math.max(5, parseInt(document.getElementById("grid-size-input").value, 10) || 20);
+      board.style.backgroundSize = `${grid}px ${grid}px`;
+      board.innerHTML = "";
 
+      activeTab.widgets.forEach((w) => {
+        const el = document.createElement("div");
+        el.className =
+          "widget-item" +
+          (w.type === "button" ? " is-button-widget" : "") +
+          (w.id === selectedWidgetId ? " selected" : "");
+        el.style.left = w.x + "px";
+        el.style.top = w.y + "px";
+        if (w.type !== "button") {
+          el.style.width = w.width + "px";
+          el.style.backgroundColor = w.color;
+        }
+
+        if (w.type === "button") {
+          el.innerHTML = `<span class="custom-btn-preview" style="background:${w.color}; color:${w.color === "#1890ff" || w.color === "#f45b9c" ? "#fff" : "#111"}">${escapeHtml(w.title)}</span>`;
+        } else if (w.type === "badge") {
+          el.innerHTML = `<strong>${escapeHtml(w.title)}</strong>`;
+        } else {
+          el.innerHTML = `
+            <div style="font-weight:bold; font-size:1.1rem; margin-bottom:4px;">${escapeHtml(w.title)}</div>
+            <div style="font-size:0.9rem; line-height:1.45;">${escapeHtml(w.body)}</div>
+            ${w.url ? `<div style="margin-top:6px; font-size:0.78rem; color:#1890ff; word-break:break-all;">Link: ${escapeHtml(w.url)}</div>` : ""}
+          `;
+        }
+
+        makeWidgetDraggable(el, w, board);
+        board.appendChild(el);
+      });
+
+      updateInspector();
+    }
+
+    function makeWidgetDraggable(el, widget, board) {
       let dragging = false;
-      let offsetX = 0;
-      let offsetY = 0;
+      let startX = 0, startY = 0, origX = 0, origY = 0;
 
       el.addEventListener("pointerdown", (e) => {
+        e.stopPropagation();
+        selectedWidgetId = widget.id;
         dragging = true;
-        el.style.zIndex = ++topZ;
         el.setPointerCapture(e.pointerId);
-        const rect = el.getBoundingClientRect();
-        offsetX = e.clientX - rect.left;
-        offsetY = e.clientY - rect.top;
+        startX = e.clientX;
+        startY = e.clientY;
+        origX = widget.x;
+        origY = widget.y;
+        renderAll();
       });
 
       el.addEventListener("pointermove", (e) => {
         if (!dragging) return;
-        const arenaRect = arena.getBoundingClientRect();
-        const maxX = arena.clientWidth - el.offsetWidth;
-        const maxY = arena.clientHeight - el.offsetHeight;
-
-        let newX = e.clientX - arenaRect.left - offsetX;
-        let newY = e.clientY - arenaRect.top - offsetY;
-
-        newX = Math.max(0, Math.min(newX, maxX));
-        newY = Math.max(0, Math.min(newY, maxY));
-
-        el.style.left = newX + "px";
-        el.style.top = newY + "px";
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        const maxX = Math.max(0, board.clientWidth - 60);
+        const maxY = Math.max(0, board.clientHeight - 40);
+        widget.x = Math.max(0, Math.min(maxX, snapValue(origX + dx)));
+        widget.y = Math.max(0, Math.min(maxY, snapValue(origY + dy)));
+        el.style.left = widget.x + "px";
+        el.style.top = widget.y + "px";
       });
 
       el.addEventListener("pointerup", (e) => {
@@ -366,36 +649,525 @@
         dragging = false;
         el.releasePointerCapture(e.pointerId);
       });
-
-      arena.appendChild(el);
     }
 
-    function populateDefaultEmojis() {
-      arena.querySelectorAll(".draggable-emoji").forEach((el) => el.remove());
-      const starters = ["😎", "🖱️", "🎮", "⚡", "👾", "🚀", "🟡", "🔥"];
-      starters.forEach((sym, i) => {
-        const col = i % 4;
-        const row = Math.floor(i / 4);
-        const x = 45 + col * 150;
-        const y = 40 + row * 130;
-        createDraggableEmoji(sym, x, y);
+    document.getElementById("freeform-board").addEventListener("pointerdown", () => {
+      selectedWidgetId = null;
+      renderAll();
+    });
+
+    function addWidget(type) {
+      const tab = getActiveTab();
+      const id = "w_" + Date.now();
+      const count = tab.widgets.length;
+      const widget = {
+        id,
+        type,
+        title: type === "button" ? "Click Me :)" : type === "badge" ? "NEW!" : "New Card",
+        body: type === "button" || type === "badge" ? "" : "Edit this text in the inspector on the left.",
+        url: "",
+        download: false,
+        color: type === "button" ? "#42c96b" : type === "badge" ? "#ffae19" : "#ffffff",
+        x: snapValue(20 + (count % 4) * 30),
+        y: snapValue(20 + (count % 5) * 40),
+        width: 300
+      };
+      tab.widgets.push(widget);
+      selectedWidgetId = id;
+      renderAll();
+    }
+
+    function addNewTab() {
+      const name = prompt("Name for the new tab:");
+      if (!name || !name.trim()) return;
+      const id = "tab_" + Date.now();
+      state.tabs.push({
+        id,
+        label: name.trim(),
+        hasEmojiBox: false,
+        widgets: []
       });
+      state.activeTabId = id;
+      selectedWidgetId = null;
+      renderAll();
     }
 
-    document.getElementById("spawn-emoji-btn").addEventListener("click", () => {
-      const randomEmoji = emojiPool[Math.floor(Math.random() * emojiPool.length)];
-      const randX = Math.floor(Math.random() * Math.max(40, arena.clientWidth - 70));
-      const randY = Math.floor(Math.random() * Math.max(40, arena.clientHeight - 70));
-      createDraggableEmoji(randomEmoji, randX, randY);
-      statusBar.textContent = "Spawned " + randomEmoji + " :)";
+    function updateInspector() {
+      const tab = getActiveTab();
+      const w = tab.widgets.find((item) => item.id === selectedWidgetId);
+      const noMsg = document.getElementById("no-selection-msg");
+      const fields = document.getElementById("inspector-fields");
+      if (!w) {
+        noMsg.style.display = "block";
+        fields.style.display = "none";
+        return;
+      }
+      noMsg.style.display = "none";
+      fields.style.display = "block";
+      document.getElementById("insp-title").value = w.title;
+      document.getElementById("insp-body").value = w.body;
+      document.getElementById("insp-url").value = w.url;
+      document.getElementById("insp-download").checked = !!w.download;
+      document.getElementById("insp-color").value = w.color;
+      document.getElementById("insp-width").value = w.width;
+    }
+
+    ["insp-title", "insp-body", "insp-url", "insp-color", "insp-width"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", () => {
+        const w = getActiveTab().widgets.find((item) => item.id === selectedWidgetId);
+        if (!w) return;
+        w.title = document.getElementById("insp-title").value;
+        w.body = document.getElementById("insp-body").value;
+        w.url = document.getElementById("insp-url").value;
+        w.color = document.getElementById("insp-color").value;
+        w.width = parseInt(document.getElementById("insp-width").value, 10) || 260;
+        renderAll();
+      });
     });
 
-    document.getElementById("reset-emoji-btn").addEventListener("click", () => {
-      populateDefaultEmojis();
-      statusBar.textContent = "Reset emoji playground :)";
+    document.getElementById("insp-download").addEventListener("change", (e) => {
+      const w = getActiveTab().widgets.find((item) => item.id === selectedWidgetId);
+      if (w) w.download = e.target.checked;
     });
 
-    populateDefaultEmojis();
+    function snapSelected() {
+      const w = getActiveTab().widgets.find((item) => item.id === selectedWidgetId);
+      if (!w) return;
+      w.x = snapValue(w.x);
+      w.y = snapValue(w.y);
+      renderAll();
+    }
+
+    function deleteSelected() {
+      const tab = getActiveTab();
+      tab.widgets = tab.widgets.filter((item) => item.id !== selectedWidgetId);
+      selectedWidgetId = null;
+      renderAll();
+    }
+
+    document.getElementById("site-title-input").addEventListener("input", (e) => {
+      state.siteTitle = e.target.value;
+      renderAll();
+    });
+    document.getElementById("site-sub-input").addEventListener("input", (e) => {
+      state.siteSub = e.target.value;
+      renderAll();
+    });
+    document.getElementById("grid-size-input").addEventListener("input", renderAll);
+    document.getElementById("show-grid-toggle").addEventListener("change", renderAll);
+
+    // --- Always-Random Floating Emoji Physics + Inertia Drag + Bounce ---
+    const ALL_EMOJIS = [
+      "😎","🖱️","🎮","⚡","🟡","🚀","👾","🔥","🎲","🤖","🌀","⭐",
+      "🎯","🛸","🍕","🐸","💥","🎪","💎","🌈","👻","🕹️","⚡","🍌",
+      "🦆","🔮","🧩","🎸","🍩","🦊","🐙","🛹","🧨","🌟","🍀","🎈"
+    ];
+
+    let simBodies = [];
+    const arenaEl = document.getElementById("emoji-arena");
+
+    function respawnEmojis() {
+      state.emojiCount = Math.max(3, Math.min(30, parseInt(document.getElementById("emoji-count-input").value, 10) || 10));
+      arenaEl.querySelectorAll(".phys-emoji").forEach((n) => n.remove());
+      simBodies = [];
+
+      const w = arenaEl.clientWidth || 600;
+      const h = arenaEl.clientHeight || 320;
+
+      for (let i = 0; i < state.emojiCount; i++) {
+        const symbol = ALL_EMOJIS[Math.floor(Math.random() * ALL_EMOJIS.length)];
+        const el = document.createElement("div");
+        el.className = "phys-emoji";
+        el.textContent = symbol;
+        arenaEl.appendChild(el);
+
+        const body = {
+          el,
+          x: 20 + Math.random() * Math.max(40, w - 70),
+          y: 20 + Math.random() * Math.max(40, h - 70),
+          vx: (Math.random() - 0.5) * 3.2,
+          vy: (Math.random() - 0.5) * 3.2,
+          rot: (Math.random() - 0.5) * 20,
+          vrot: (Math.random() - 0.5) * 1.5,
+          dragging: false,
+          targetX: 0,
+          targetY: 0,
+          size: 42
+        };
+
+        el.addEventListener("pointerdown", (e) => {
+          body.dragging = true;
+          el.setPointerCapture(e.pointerId);
+          const rect = arenaEl.getBoundingClientRect();
+          body.targetX = e.clientX - rect.left - body.size / 2;
+          body.targetY = e.clientY - rect.top - body.size / 2;
+        });
+
+        el.addEventListener("pointermove", (e) => {
+          if (!body.dragging) return;
+          const rect = arenaEl.getBoundingClientRect();
+          body.targetX = e.clientX - rect.left - body.size / 2;
+          body.targetY = e.clientY - rect.top - body.size / 2;
+        });
+
+        el.addEventListener("pointerup", (e) => {
+          if (!body.dragging) return;
+          body.dragging = false;
+          el.releasePointerCapture(e.pointerId);
+        });
+
+        simBodies.push(body);
+      }
+    }
+
+    function stepPhysics() {
+      const maxW = Math.max(60, arenaEl.clientWidth - 44);
+      const maxH = Math.max(60, arenaEl.clientHeight - 44);
+
+      simBodies.forEach((b) => {
+        if (b.dragging) {
+          // Springy inertia pull toward pointer
+          const ax = (b.targetX - b.x) * 0.22;
+          const ay = (b.targetY - b.y) * 0.22;
+          b.vx = b.vx * 0.65 + ax;
+          b.vy = b.vy * 0.65 + ay;
+          b.vrot = b.vx * 0.8;
+        } else {
+          // Gentle ambient float + air damping so thrown emojis stay lively
+          b.vx += (Math.random() - 0.5) * 0.08;
+          b.vy += (Math.random() - 0.5) * 0.08;
+          const speed = Math.hypot(b.vx, b.vy);
+          if (speed > 2.4) {
+            b.vx *= 0.985;
+            b.vy *= 0.985;
+          } else if (speed < 0.6) {
+            b.vx *= 1.03;
+            b.vy *= 1.03;
+          }
+          b.vrot *= 0.98;
+        }
+
+        b.x += b.vx;
+        b.y += b.vy;
+        b.rot += b.vrot;
+
+        // Elastic bounce off white arena walls
+        if (b.x < 0) {
+          b.x = 0;
+          b.vx = Math.abs(b.vx) * 0.88;
+          b.vrot = -b.vrot;
+        } else if (b.x > maxW) {
+          b.x = maxW;
+          b.vx = -Math.abs(b.vx) * 0.88;
+          b.vrot = -b.vrot;
+        }
+
+        if (b.y < 0) {
+          b.y = 0;
+          b.vy = Math.abs(b.vy) * 0.88;
+          b.vrot = -b.vrot;
+        } else if (b.y > maxH) {
+          b.y = maxH;
+          b.vy = -Math.abs(b.vy) * 0.88;
+          b.vrot = -b.vrot;
+        }
+
+        b.el.style.transform = `translate(${b.x.toFixed(1)}px, ${b.y.toFixed(1)}px) rotate(${b.rot.toFixed(1)}deg)`;
+      });
+
+      requestAnimationFrame(stepPhysics);
+    }
+
+    // --- Export Standalone index.html ---
+    function generateExportHTML() {
+      const serializedState = JSON.stringify(state);
+      return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${escapeHtml(state.siteTitle)}</title>
+  <style>
+    :root {
+      --bg-yellow: #f7e652;
+      --panel-yellow: #f5e242;
+      --accent-pink: #f45b9c;
+      --accent-green: #42c96b;
+      --accent-blue: #1890ff;
+      --ink-black: #111111;
+      --surface-white: #ffffff;
+    }
+    * { box-sizing: border-box; font-family: "Comic Sans MS", "Comic Sans", cursive, sans-serif; }
+    body { margin: 0; padding: 20px; background: var(--bg-yellow); color: var(--ink-black); }
+    .container { max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+    .box { background: var(--panel-yellow); border: 2px solid var(--ink-black); border-radius: 16px; padding: 16px 20px; }
+    .header-box { text-align: center; }
+    .site-title { margin: 0; font-size: 2rem; }
+    .subtitle { margin: 6px 0 0; font-size: 0.95rem; }
+    .nav-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .tab-btn { background: #fff; border: 2px solid var(--ink-black); border-radius: 10px; padding: 8px 16px; font-size: 1rem; font-weight: bold; cursor: pointer; }
+    .tab-btn.active { background: var(--accent-pink); color: #fff; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .emoji-arena {
+      position: relative; width: 100%; height: 360px; background: #fff;
+      border: 2px solid var(--ink-black); border-radius: 14px; overflow: hidden;
+      user-select: none; touch-action: none; margin-bottom: 14px;
+      background-image: radial-gradient(#e0e0e0 1.5px, transparent 1.5px); background-size: 20px 20px;
+    }
+    .arena-hint { position: absolute; bottom: 10px; right: 14px; font-size: 0.85rem; color: #555; pointer-events: none; }
+    .phys-emoji { position: absolute; left: 0; top: 0; font-size: 2.6rem; line-height: 1; cursor: grab; will-change: transform; filter: drop-shadow(2px 2px 0 rgba(0,0,0,0.18)); }
+    .phys-emoji:active { cursor: grabbing; }
+    .board-area { position: relative; width: 100%; min-height: 360px; }
+    .board-widget { position: absolute; border: 2px solid var(--ink-black); border-radius: 14px; padding: 14px 16px; background: #fff; }
+    .board-btn {
+      position: absolute; display: inline-block; text-decoration: none; font-weight: bold;
+      border: 2px solid var(--ink-black); border-radius: 10px; padding: 10px 18px; cursor: pointer;
+    }
+    .board-btn:hover { filter: brightness(0.95); }
+    @media (max-width: 720px) {
+      .board-area { position: static; min-height: auto; display: flex; flex-direction: column; gap: 12px; }
+      .board-widget, .board-btn { position: static; width: 100% !important; }
+    }
+    .status-bar { text-align: center; font-size: 0.9rem; padding: 10px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="box header-box">
+      <h1 class="site-title">${escapeHtml(state.siteTitle)}</h1>
+      <p class="subtitle">${escapeHtml(state.siteSub)}</p>
+    </header>
+    <nav class="box nav-bar" id="nav-bar"></nav>
+    <div id="panels-root"></div>
+    <footer class="box status-bar" id="status-bar">Ready :) — ${escapeHtml(state.siteTitle)}</footer>
+  </div>
+
+  <!-- MAKER_STATE:${serializedState} -->
+  <script>
+    const SITE_DATA = ${serializedState};
+    const ALL_EMOJIS = ["😎","🖱️","🎮","⚡","🟡","🚀","👾","🔥","🎲","🤖","🌀","⭐","🎯","🛸","🍕","🐸","💥","🎪","💎","🌈","👻","🕹️","🍌","🦆","🔮","🧩","🎸","🍩","🦊","🐙","🛹","🧨"];
+
+    function esc(s) {
+      return String(s || "").replace(/&/g,"&").replace(/</g,"<").replace(/>/g,">").replace(/"/g,""");
+    }
+
+    const navBar = document.getElementById("nav-bar");
+    const panelsRoot = document.getElementById("panels-root");
+    const statusBar = document.getElementById("status-bar");
+
+    SITE_DATA.tabs.forEach((tab, idx) => {
+      const btn = document.createElement("button");
+      btn.className = "tab-btn" + (idx === 0 ? " active" : "");
+      btn.textContent = tab.label;
+      btn.onclick = () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("panel-" + tab.id).classList.add("active");
+        statusBar.textContent = "Viewing: " + tab.label + " :)";
+      };
+      navBar.appendChild(btn);
+
+      const panel = document.createElement("section");
+      panel.className = "box tab-panel" + (idx === 0 ? " active" : "");
+      panel.id = "panel-" + tab.id;
+
+      let arenaHTML = "";
+      if (tab.hasEmojiBox) {
+        arenaHTML = '<div class="emoji-arena" id="emoji-arena"><span class="arena-hint">drag & fling the floating emojis!</span></div>';
+      }
+
+      let maxBottom = 260;
+      const widgetsHTML = tab.widgets.map(w => {
+        maxBottom = Math.max(maxBottom, (w.y || 0) + 140);
+        const textColor = (w.color === "#1890ff" || w.color === "#f45b9c") ? "#fff" : "#111";
+        if (w.type === "button") {
+          const href = w.url ? esc(w.url) : "#";
+          const dl = w.download ? " download" : "";
+          return \`<a class="board-btn" href="\${href}"\${dl} style="left:\${w.x}px; top:\${w.y}px; background:\${w.color}; color:\${textColor};">\${esc(w.title)}</a>\`;
+        }
+        return \`<div class="board-widget" style="left:\${w.x}px; top:\${w.y}px; width:\${w.width}px; background:\${w.color};">
+          <h3 style="margin:0 0 6px;">\${esc(w.title)}</h3>
+          <p style="margin:0; line-height:1.5;">\${esc(w.body)}</p>
+        </div>\`;
+      }).join("");
+
+      panel.innerHTML = arenaHTML + \`<div class="board-area" style="min-height:\${maxBottom}px;">\${widgetsHTML}</div>\`;
+      panelsRoot.appendChild(panel);
+    });
+
+    const arena = document.getElementById("emoji-arena");
+    if (arena) {
+      const bodies = [];
+      const count = SITE_DATA.emojiCount || 10;
+      for (let i = 0; i < count; i++) {
+        const sym = ALL_EMOJIS[Math.floor(Math.random() * ALL_EMOJIS.length)];
+        const el = document.createElement("div");
+        el.className = "phys-emoji";
+        el.textContent = sym;
+        arena.appendChild(el);
+        const b = {
+          el,
+          x: 20 + Math.random() * Math.max(40, (arena.clientWidth || 600) - 70),
+          y: 20 + Math.random() * Math.max(40, (arena.clientHeight || 340) - 70),
+          vx: (Math.random() - 0.5) * 3.2,
+          vy: (Math.random() - 0.5) * 3.2,
+          rot: (Math.random() - 0.5) * 20,
+          vrot: (Math.random() - 0.5) * 1.5,
+          dragging: false, targetX: 0, targetY: 0
+        };
+        el.addEventListener("pointerdown", e => {
+          b.dragging = true;
+          el.setPointerCapture(e.pointerId);
+          const r = arena.getBoundingClientRect();
+          b.targetX = e.clientX - r.left - 21;
+          b.targetY = e.clientY - r.top - 21;
+        });
+        el.addEventListener("pointermove", e => {
+          if (!b.dragging) return;
+          const r = arena.getBoundingClientRect();
+          b.targetX = e.clientX - r.left - 21;
+          b.targetY = e.clientY - r.top - 21;
+        });
+        el.addEventListener("pointerup", e => {
+          if (!b.dragging) return;
+          b.dragging = false;
+          el.releasePointerCapture(e.pointerId);
+        });
+        bodies.push(b);
+      }
+
+      function tick() {
+        const maxW = Math.max(60, arena.clientWidth - 44);
+        const maxH = Math.max(60, arena.clientHeight - 44);
+        bodies.forEach(b => {
+          if (b.dragging) {
+            const ax = (b.targetX - b.x) * 0.22;
+            const ay = (b.targetY - b.y) * 0.22;
+            b.vx = b.vx * 0.65 + ax;
+            b.vy = b.vy * 0.65 + ay;
+            b.vrot = b.vx * 0.8;
+          } else {
+            b.vx += (Math.random() - 0.5) * 0.08;
+            b.vy += (Math.random() - 0.5) * 0.08;
+            const spd = Math.hypot(b.vx, b.vy);
+            if (spd > 2.4) { b.vx *= 0.985; b.vy *= 0.985; }
+            else if (spd < 0.6) { b.vx *= 1.03; b.vy *= 1.03; }
+            b.vrot *= 0.98;
+          }
+          b.x += b.vx; b.y += b.vy; b.rot += b.vrot;
+          if (b.x < 0) { b.x = 0; b.vx = Math.abs(b.vx) * 0.88; b.vrot = -b.vrot; }
+          else if (b.x > maxW) { b.x = maxW; b.vx = -Math.abs(b.vx) * 0.88; b.vrot = -b.vrot; }
+          if (b.y < 0) { b.y = 0; b.vy = Math.abs(b.vy) * 0.88; b.vrot = -b.vrot; }
+          else if (b.y > maxH) { b.y = maxH; b.vy = -Math.abs(b.vy) * 0.88; b.vrot = -b.vrot; }
+          b.el.style.transform = \`translate(\${b.x.toFixed(1)}px, \${b.y.toFixed(1)}px) rotate(\${b.rot.toFixed(1)}deg)\`;
+        });
+        requestAnimationFrame(tick);
+      }
+      tick();
+    }
+  <\/script>
+</body>
+</html>`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&")
+        .replace(/</g, "<")
+        .replace(/>/g, ">")
+        .replace(/"/g, """);
+    }
+
+    document.getElementById("export-html-btn").addEventListener("click", () => {
+      const blob = new Blob([generateExportHTML()], { type: "text/html" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "index.html";
+      a.click();
+    });
+
+    document.getElementById("copy-html-btn").addEventListener("click", async () => {
+      await navigator.clipboard.writeText(generateExportHTML());
+      alert("Copied full index.html code to clipboard!");
+    });
+
+    // --- Import Modal ---
+    document.getElementById("import-html-btn").addEventListener("click", () => {
+      document.getElementById("import-modal").style.display = "flex";
+    });
+    function closeImportModal() {
+      document.getElementById("import-modal").style.display = "none";
+    }
+    function runImport() {
+      const raw = document.getElementById("import-textarea").value.trim();
+      if (!raw) return;
+      const stateMatch = raw.match(/<!-- MAKER_STATE:([\s\S]*?) -->/);
+      if (stateMatch) {
+        try {
+          state = JSON.parse(stateMatch[1]);
+          document.getElementById("site-title-input").value = state.siteTitle;
+          document.getElementById("site-sub-input").value = state.siteSub;
+          document.getElementById("emoji-count-input").value = state.emojiCount || 10;
+          selectedWidgetId = null;
+          renderAll();
+          respawnEmojis();
+          closeImportModal();
+          return;
+        } catch (err) {}
+      }
+      // Fallback: parse basic HTML headings/buttons into active tab
+      const doc = new DOMParser().parseFromString(raw, "text/html");
+      const titleEl = doc.querySelector(".site-title, h1");
+      if (titleEl) {
+        state.siteTitle = titleEl.textContent.trim();
+        document.getElementById("site-title-input").value = state.siteTitle;
+      }
+      const imported = [];
+      let yOffset = 20;
+      doc.querySelectorAll(".app-card, article").forEach((card, i) => {
+        const h = card.querySelector("h2, h3");
+        const p = card.querySelector("p");
+        imported.push({
+          id: "imp_" + i + "_" + Date.now(),
+          type: "card",
+          title: h ? h.textContent.trim() : "Imported Card",
+          body: p ? p.textContent.trim() : "",
+          url: "",
+          download: false,
+          color: "#ffffff",
+          x: 20,
+          y: yOffset,
+          width: 460
+        });
+        yOffset += 150;
+      });
+      doc.querySelectorAll("a.btn").forEach((link, i) => {
+        imported.push({
+          id: "imp_btn_" + i + "_" + Date.now(),
+          type: "button",
+          title: link.textContent.trim() || "Button",
+          body: "",
+          url: link.getAttribute("href") || "",
+          download: link.hasAttribute("download"),
+          color: "#42c96b",
+          x: 20,
+          y: yOffset,
+          width: 240
+        });
+        yOffset += 60;
+      });
+      if (imported.length) {
+        getActiveTab().widgets = imported;
+      }
+      renderAll();
+      closeImportModal();
+    }
+
+    renderAll();
+    respawnEmojis();
+    stepPhysics();
   </script>
 </body>
 </html>
