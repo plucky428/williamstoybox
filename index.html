@@ -11,6 +11,7 @@
       --accent-pink: #f45b9c;
       --accent-green: #42c96b;
       --accent-blue: #1890ff;
+      --accent-orange: #ffae19;
       --ink-black: #111111;
       --surface-white: #ffffff;
     }
@@ -32,7 +33,7 @@
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 16px;
     }
 
     .box {
@@ -44,7 +45,7 @@
 
     .header-box {
       text-align: center;
-      padding: 20px;
+      padding: 18px 20px;
     }
 
     .site-title {
@@ -58,6 +59,97 @@
       font-size: 0.95rem;
     }
 
+    /* Top Navigation Tabs */
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 16px;
+    }
+
+    .tab-btn {
+      background-color: var(--surface-white);
+      color: var(--ink-black);
+      border: 2px solid var(--ink-black);
+      border-radius: 10px;
+      padding: 8px 16px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.08s ease;
+    }
+
+    .tab-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .tab-btn.active {
+      background-color: var(--accent-pink);
+      color: var(--surface-white);
+    }
+
+    /* Tab Panels */
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .panel-header h2 {
+      margin: 0;
+    }
+
+    /* Interactive Emoji Sandbox (Home Tab) */
+    .emoji-arena {
+      position: relative;
+      width: 100%;
+      height: 360px;
+      background-color: var(--surface-white);
+      border: 2px solid var(--ink-black);
+      border-radius: 14px;
+      overflow: hidden;
+      user-select: none;
+      touch-action: none;
+      background-image: radial-gradient(#e5e5e5 1.5px, transparent 1.5px);
+      background-size: 20px 20px;
+    }
+
+    .arena-hint {
+      position: absolute;
+      bottom: 10px;
+      right: 14px;
+      font-size: 0.85rem;
+      color: #555;
+      pointer-events: none;
+    }
+
+    .draggable-emoji {
+      position: absolute;
+      font-size: 2.6rem;
+      cursor: grab;
+      line-height: 1;
+      transition: transform 0.08s ease;
+      filter: drop-shadow(2px 2px 0px rgba(0, 0, 0, 0.18));
+    }
+
+    .draggable-emoji:active {
+      cursor: grabbing;
+      transform: scale(1.18) rotate(-6deg);
+    }
+
+    /* Cards & Buttons */
     .app-card {
       background-color: var(--surface-white);
       border: 2px solid var(--ink-black);
@@ -66,13 +158,17 @@
       margin-top: 12px;
     }
 
+    .app-card:first-of-type {
+      margin-top: 0;
+    }
+
     .app-title {
       margin: 0 0 8px;
-      font-size: 1.4rem;
+      font-size: 1.35rem;
     }
 
     .feature-list {
-      margin: 10px 0 18px;
+      margin: 10px 0 16px;
       padding-left: 20px;
       line-height: 1.6;
     }
@@ -82,9 +178,10 @@
       text-decoration: none;
       color: var(--ink-black);
       font-weight: bold;
+      font-size: 0.95rem;
       border: 2px solid var(--ink-black);
       border-radius: 10px;
-      padding: 10px 18px;
+      padding: 9px 16px;
       background-color: var(--accent-green);
       cursor: pointer;
     }
@@ -93,10 +190,19 @@
       filter: brightness(0.96);
     }
 
-    .btn-secondary {
+    .btn-blue {
       background-color: var(--accent-blue);
       color: var(--surface-white);
-      margin-left: 8px;
+    }
+
+    .btn-orange {
+      background-color: var(--accent-orange);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
     .status-bar {
@@ -113,10 +219,35 @@
       <p class="subtitle">custom tools, macros, and experimental projects :)</p>
     </header>
 
-    <main class="box">
-      <h2>Featured Release</h2>
+    <!-- Top Navigation Tabs -->
+    <nav class="box nav-bar" aria-label="Main Tabs">
+      <button class="tab-btn active" data-tab="home">Home :)</button>
+      <button class="tab-btn" data-tab="downloads">Downloads</button>
+      <button class="tab-btn" data-tab="games">HTML Games</button>
+      <button class="tab-btn" data-tab="misc">Other Misc</button>
+    </nav>
 
-      <section class="app-card" id="williams-macro">
+    <!-- HOME TAB -->
+    <main class="box tab-panel active" id="tab-home">
+      <div class="panel-header">
+        <h2>Welcome to the Toybox :)</h2>
+        <div class="btn-row">
+          <button class="btn btn-blue" id="spawn-emoji-btn" type="button">+ Spawn Emoji</button>
+          <button class="btn btn-orange" id="reset-emoji-btn" type="button">Reset Positions</button>
+        </div>
+      </div>
+      <div class="emoji-arena" id="emoji-arena">
+        <span class="arena-hint">drag emojis around the box!</span>
+      </div>
+    </main>
+
+    <!-- DOWNLOADS TAB -->
+    <section class="box tab-panel" id="tab-downloads">
+      <div class="panel-header">
+        <h2>Downloads</h2>
+      </div>
+
+      <article class="app-card">
         <h3 class="app-title">William's Macro :)</h3>
         <p>
           Configure hotkeys, load and save <code>.willcfg</code> profiles, record mouse movement,
@@ -126,25 +257,145 @@
           <li>Profile support with <code>.willcfg</code> files</li>
           <li>Custom keybinds, loop toggles, and imperfect range settings</li>
           <li>Quick turn helpers (+180° Left, +180° Right, +360° Spin) and speed controls</li>
-          <li>The best macro software in the universe objectively</li>
-          <li>Now in C++!</li>
         </ul>
-        <a class="btn" href="https://github.com/plucky428/williamstoybox/releases/download/macros/williamsmacro.zip" download>Download William's Macro</a>
-        <a class="btn btn-secondary" href="#how-it-works">Setup Notes</a>
-      </section>
+        <div class="btn-row">
+          <a
+            class="btn"
+            href="https://github.com/plucky428/williamstoybox/releases/download/macros/williamsmacro.zip"
+            download
+          >Download williamsmacro.zip</a>
+        </div>
+      </article>
+    </section>
 
-      <section class="app-card" id="how-it-works">
-        <h3 class="app-title">Setup Notes</h3>
+    <!-- HTML GAMES TAB -->
+    <section class="box tab-panel" id="tab-games">
+      <div class="panel-header">
+        <h2>HTML Games</h2>
+      </div>
+
+      <article class="app-card">
+        <h3 class="app-title">Browser Games Coming Soon :)</h3>
         <p>
-          Extract the downloaded archive into its own folder before running the app so your
-          <code>.willcfg</code> presets stay organized.
+          Drop single-file HTML games into this repo later and link them right here as playable cards.
         </p>
-      </section>
-    </main>
+      </article>
+    </section>
 
-    <footer class="box status-bar">
+    <!-- OTHER MISC TAB -->
+    <section class="box tab-panel" id="tab-misc">
+      <div class="panel-header">
+        <h2>Other Misc</h2>
+      </div>
+
+      <article class="app-card">
+        <h3 class="app-title">Random Experiments & Notes</h3>
+        <p>
+          A spot for side tools, <code>.willcfg</code> preset packs, updates, and random creations.
+        </p>
+      </article>
+    </section>
+
+    <footer class="box status-bar" id="status-bar">
       Ready :) — william's fun software and games
     </footer>
   </div>
+
+  <script>
+    // --- Tab Switching ---
+    const tabButtons = document.querySelectorAll(".tab-btn");
+    const tabPanels = document.querySelectorAll(".tab-panel");
+    const statusBar = document.getElementById("status-bar");
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.tab;
+        tabButtons.forEach((b) => b.classList.remove("active"));
+        tabPanels.forEach((p) => p.classList.remove("active"));
+
+        btn.classList.add("active");
+        document.getElementById("tab-" + target).classList.add("active");
+        statusBar.textContent = "Viewing: " + btn.textContent + " :)";
+      });
+    });
+
+    // --- Interactive Draggable Emojis ---
+    const arena = document.getElementById("emoji-arena");
+    const emojiPool = ["😎", "🖱️", "🎮", "⚡", "🟡", "🚀", "👾", "🔥", "🎲", "🤖", "🌀", "⭐"];
+    let topZ = 10;
+
+    function createDraggableEmoji(symbol, x, y) {
+      const el = document.createElement("div");
+      el.className = "draggable-emoji";
+      el.textContent = symbol;
+      el.style.left = x + "px";
+      el.style.top = y + "px";
+      el.style.zIndex = ++topZ;
+
+      let dragging = false;
+      let offsetX = 0;
+      let offsetY = 0;
+
+      el.addEventListener("pointerdown", (e) => {
+        dragging = true;
+        el.style.zIndex = ++topZ;
+        el.setPointerCapture(e.pointerId);
+        const rect = el.getBoundingClientRect();
+        offsetX = e.clientX - rect.left;
+        offsetY = e.clientY - rect.top;
+      });
+
+      el.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        const arenaRect = arena.getBoundingClientRect();
+        const maxX = arena.clientWidth - el.offsetWidth;
+        const maxY = arena.clientHeight - el.offsetHeight;
+
+        let newX = e.clientX - arenaRect.left - offsetX;
+        let newY = e.clientY - arenaRect.top - offsetY;
+
+        newX = Math.max(0, Math.min(newX, maxX));
+        newY = Math.max(0, Math.min(newY, maxY));
+
+        el.style.left = newX + "px";
+        el.style.top = newY + "px";
+      });
+
+      el.addEventListener("pointerup", (e) => {
+        if (!dragging) return;
+        dragging = false;
+        el.releasePointerCapture(e.pointerId);
+      });
+
+      arena.appendChild(el);
+    }
+
+    function populateDefaultEmojis() {
+      arena.querySelectorAll(".draggable-emoji").forEach((el) => el.remove());
+      const starters = ["😎", "🖱️", "🎮", "⚡", "👾", "🚀", "🟡", "🔥"];
+      starters.forEach((sym, i) => {
+        const col = i % 4;
+        const row = Math.floor(i / 4);
+        const x = 45 + col * 150;
+        const y = 40 + row * 130;
+        createDraggableEmoji(sym, x, y);
+      });
+    }
+
+    document.getElementById("spawn-emoji-btn").addEventListener("click", () => {
+      const randomEmoji = emojiPool[Math.floor(Math.random() * emojiPool.length)];
+      const randX = Math.floor(Math.random() * Math.max(40, arena.clientWidth - 70));
+      const randY = Math.floor(Math.random() * Math.max(40, arena.clientHeight - 70));
+      createDraggableEmoji(randomEmoji, randX, randY);
+      statusBar.textContent = "Spawned " + randomEmoji + " :)";
+    });
+
+    document.getElementById("reset-emoji-btn").addEventListener("click", () => {
+      populateDefaultEmojis();
+      statusBar.textContent = "Reset emoji playground :)";
+    });
+
+    populateDefaultEmojis();
+  </script>
 </body>
 </html>
