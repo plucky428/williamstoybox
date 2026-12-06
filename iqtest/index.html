@@ -3,127 +3,241 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>william's brutally honest iq test :)</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>william's iq test :)</title>
   <style>
-    * {
-      font-family: "Comic Sans MS", "Comic Sans", "Chalkboard SE", cursive, sans-serif !important;
-      box-sizing: border-box;
+    :root {
+      --bg-yellow: #f7e652;
+      --panel-yellow: #f5e242;
+      --accent-pink: #f45b9c;
+      --accent-green: #42c96b;
+      --accent-blue: #1890ff;
+      --ink-black: #111111;
+      --surface-white: #ffffff;
     }
-
-    body {
-      background-color: #F6E24B;
-      color: #111111;
-      margin: 0;
-      padding: 0;
-      overflow-x: hidden;
+    * { box-sizing: border-box; font-family: "Comic Sans MS", "Comic Sans", cursive, sans-serif; }
+    body { margin: 0; padding: 20px; background: var(--bg-yellow); color: var(--ink-black); }
+    .container { max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+    .box { background: var(--panel-yellow); border: 2px solid var(--ink-black); border-radius: 16px; padding: 16px 20px; }
+    .header-box { text-align: center; }
+    .site-title { margin: 0; font-size: 2rem; }
+    .subtitle { margin: 6px 0 0; font-size: 0.95rem; }
+    .nav-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .tab-btn { background: #fff; border: 2px solid var(--ink-black); border-radius: 10px; padding: 8px 16px; font-size: 1rem; font-weight: bold; cursor: pointer; }
+    .tab-btn.active { background: var(--accent-pink); color: #fff; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .emoji-arena {
+      position: relative; width: 100%; background: #fff;
+      border: 2px solid var(--ink-black); border-radius: 14px; overflow: hidden;
+      user-select: none; touch-action: none; margin-bottom: 14px;
+      background-image: radial-gradient(#e0e0e0 1.5px, transparent 1.5px); background-size: 20px 20px;
     }
-
-    .toybox-outer {
-      background-color: #F6E24B;
-      border: 2px solid #111111;
-      border-radius: 18px;
+    .arena-hint { position: absolute; bottom: 10px; right: 14px; font-size: 0.85rem; color: #555; pointer-events: none; }
+    .phys-emoji { position: absolute; left: 0; top: 0; line-height: 1; cursor: grab; will-change: transform; user-select: none; -webkit-user-select: none; filter: drop-shadow(2px 2px 0 rgba(0,0,0,0.18)); }
+    .phys-emoji:active { cursor: grabbing; }
+    .board-area { position: relative; width: 100%; min-height: 220px; }
+    .board-widget { position: absolute; border: 2px solid var(--ink-black); border-radius: 14px; padding: 14px 16px; background: #fff; }
+    .board-btn {
+      position: absolute; display: inline-flex; align-items: center; justify-content: center;
+      text-decoration: none; font-weight: bold; border: 2px solid var(--ink-black);
+      border-radius: 10px; padding: 10px 18px; cursor: pointer;
     }
-
-    .toybox-card {
-      background-color: #FFFFFF;
-      border: 2px solid #111111;
-      border-radius: 16px;
+    .board-btn:hover { filter: brightness(0.95); }
+    @media (max-width: 720px) {
+      .board-area { position: static; min-height: auto; display: flex; flex-direction: column; gap: 12px; }
+      .board-widget, .board-btn { position: static; width: 100% !important; height: auto !important; }
     }
-
-    .btn-green {
-      background-color: #3AC45C;
-      color: #111111;
-      border: 2px solid #111111;
-      border-radius: 10px;
-      font-weight: 700;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: transform 0.1s ease, filter 0.1s ease;
-    }
-
-    .btn-green:hover {
-      filter: brightness(1.05);
-      transform: translateY(-1px);
-    }
-
-    .btn-blue {
-      background-color: #188FFF;
-      color: #FFFFFF;
-      border: 2px solid #111111;
-      border-radius: 10px;
-      font-weight: 700;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: transform 0.1s ease, filter 0.1s ease;
-    }
-
-    .btn-blue:hover {
-      filter: brightness(1.06);
-      transform: translateY(-1px);
-    }
+    .status-bar { text-align: center; font-size: 0.9rem; padding: 10px; }
   </style>
 </head>
-<body class="min-h-screen py-5 px-3 sm:px-6 flex flex-col items-center">
-  <div class="w-full max-w-4xl space-y-4">
-    <header class="toybox-outer px-4 py-5 sm:py-6 text-center">
-      <h1 class="text-2xl sm:text-4xl font-bold tracking-tight text-[#111111]">
-        william's brutally honest iq test :)
-      </h1>
-      <p class="text-xs sm:text-sm text-[#111111] mt-1.5">
-        no fake inflated scores, different questions every time, 100% free
-      </p>
+<body>
+  <div class="container">
+    <header class="box header-box">
+      <h1 class="site-title">william's iq test :)</h1>
+      <p class="subtitle">no fake inflated scores, different questions every time, 100% free</p>
     </header>
-
-    <section class="toybox-outer p-4 sm:p-6 space-y-4">
-      <h2 class="text-xl sm:text-2xl font-bold text-[#111111] px-1">
-        Featured Toybox Experiment
-      </h2>
-
-      <div class="toybox-card p-5 sm:p-7 space-y-4">
-        <h3 class="text-xl sm:text-2xl font-bold text-[#111111]">
-          Honest iq Test :)
-        </h3>
-
-        <p class="text-sm sm:text-base text-[#111111] leading-relaxed">
-          Most online IQ tests hand out fake 135+ scores so you feel smart and pay $20 for a PDF. This one uses a strict normal bell curve (Mean = 100, SD = 15) weighted by difficulty and speed. Every single run generates brand-new procedural puzzles so you can't memorize the answers.
-        </p>
-
-        <ul class="list-disc pl-6 space-y-1.5 text-sm sm:text-base text-[#111111]">
-          <li><strong>it generates new questions so u cant cheat unless u use a bot or somet:</strong> & </li>
-        </ul>
-
-        <div class="pt-2 flex flex-wrap items-center gap-3">
-          <a href="/iqtest/" class="btn-green px-5 py-2.5 text-sm sm:text-base">
-            Open /iqtest
-          </a>
-          <button id="btn-toggle-notes" type="button" class="btn-blue px-5 py-2.5 text-sm sm:text-base">
-            Scoring Notes
-          </button>
-        </div>
-      </div>
-
-      <div id="scoring-notes-card" class="toybox-card p-5 sm:p-6 space-y-2">
-        <h3 class="text-lg sm:text-xl font-bold text-[#111111]">
-          Scoring & Rules Notes
-        </h3>
-        <p class="text-sm sm:text-base text-[#111111] leading-relaxed">
-          You get <strong>20 minutes</strong> for <strong>25 procedural questions</strong> (6 Baseline, 7 Standard, 7 Advanced, 5 Ceiling). Put away calculators and scratch paper if you want an accurate number. Unanswered questions score 0 points.
-        </p>
-      </div>
-    </section>
+    <nav class="box nav-bar" id="nav-bar"></nav>
+    <div id="panels-root"></div>
+    <footer class="box status-bar" id="status-bar">Ready :) — william's brutally honest iq test</footer>
   </div>
 
+  <!-- MAKER_STATE:{"siteTitle":"william's iq test :)","siteSub":"no fake inflated scores, different questions every time, 100% free","footerText":"Ready :) — william's brutally honest iq test","toyboxHeading":"Optional Toybox","rerollBtnText":"Reroll","arenaHint":"grab & drag emojis","boardHeading":"Page Layout Board","boardHelper":"Click item to select • Drag corner to resize width & height","emojiCount":0,"emojiSize":40,"arenaHeight":260,"emojiPool":[],"activeTabId":"home","tabs":[{"id":"home","label":"Overview","hasEmojiBox":false,"widgets":[{"id":"w_intro_card","type":"card","title":"Honest iq Test :)","body":"alot of online scummy iq test give you outright nonsense scores. this one probably isnt the best calculated yet. but its not inflating or paid or sign up or has a timer or anything. you just get the no bs results","url":"","download":false,"color":"#ffffff","fontSize":15,"x":20,"y":20,"width":580,"height":0},{"id":"w_open_test_btn","type":"button","title":"do the thing","body":"","url":"/williamstoybox/iqtest/test","download":false,"color":"#42c96b","fontSize":15,"x":20,"y":160,"width":200,"height":44}]}]} -->
   <script>
-    document.getElementById("btn-toggle-notes").addEventListener("click", () => {
-      document.getElementById("scoring-notes-card").scrollIntoView({ behavior: "smooth", block: "center" });
+    const SITE_DATA = {"siteTitle":"william's iq test :)","siteSub":"no fake inflated scores, different questions every time, 100% free","footerText":"Ready :) — william's brutally honest iq test","toyboxHeading":"Optional Toybox","rerollBtnText":"Reroll","arenaHint":"grab & drag emojis","boardHeading":"Page Layout Board","boardHelper":"Click item to select • Drag corner to resize width & height","emojiCount":0,"emojiSize":40,"arenaHeight":260,"emojiPool":[],"activeTabId":"home","tabs":[{"id":"home","label":"Overview","hasEmojiBox":false,"widgets":[{"id":"w_intro_card","type":"card","title":"Honest iq Test :)","body":"alot of online scummy iq test give you outright nonsense scores. this one probably isnt the best calculated yet. but its not inflating or paid or sign up or has a timer or anything. you just get the no bs results","url":"","download":false,"color":"#ffffff","fontSize":15,"x":20,"y":20,"width":580,"height":0},{"id":"w_open_test_btn","type":"button","title":"do the thing","body":"","url":"/williamstoybox/iqtest/test","download":false,"color":"#42c96b","fontSize":15,"x":20,"y":160,"width":200,"height":44}]}]};
+    const ALL_EMOJIS = Array.isArray(SITE_DATA.emojiPool) ? SITE_DATA.emojiPool : [];
+
+    function pickUniqueEmojis(pool, count) {
+      if (!pool.length || count <= 0) return [];
+      const src = [...pool];
+      for (let i = src.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [src[i], src[j]] = [src[j], src[i]];
+      }
+      if (count <= src.length) return src.slice(0, count);
+      const out = [...src];
+      while (out.length < count) out.push(src[Math.floor(Math.random() * src.length)]);
+      return out;
+    }
+
+    function esc(s) {
+      return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    }
+    function renderBody(bodyText) {
+      const lines = String(bodyText || "").split(/\r?\n/);
+      const parts = [];
+      let ul = [];
+      function flush() {
+        if (ul.length) {
+          parts.push("<ul style=\"margin:6px 0 0;padding-left:20px;line-height:1.5;\">" + ul.join("") + "</ul>");
+          ul = [];
+        }
+      }
+      for (const l of lines) {
+        const t = l.trim();
+        if (!t) { flush(); continue; }
+        if (/^[-•*]\s+/.test(t)) {
+          ul.push("<li>" + esc(t.replace(/^[-•*]\s+/, "")) + "</li>");
+        } else {
+          flush();
+          parts.push("<p style=\"margin:0 0 6px;line-height:1.5;\">" + esc(t) + "</p>");
+        }
+      }
+      flush();
+      return parts.join("");
+    }
+    function darkBg(hex) {
+      const c = String(hex || "").replace("#", "");
+      if (c.length !== 6) return false;
+      const r = parseInt(c.slice(0, 2), 16), g = parseInt(c.slice(2, 4), 16), b = parseInt(c.slice(4, 6), 16);
+      return (r * 0.299 + g * 0.587 + b * 0.114) < 135;
+    }
+
+    const navBar = document.getElementById("nav-bar");
+    const panelsRoot = document.getElementById("panels-root");
+    const statusBar = document.getElementById("status-bar");
+    const arenaH = SITE_DATA.arenaHeight || 260;
+
+    SITE_DATA.tabs.forEach((tab, idx) => {
+      const btn = document.createElement("button");
+      btn.className = "tab-btn" + (idx === 0 ? " active" : "");
+      btn.textContent = tab.label;
+      btn.onclick = () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("panel-" + tab.id).classList.add("active");
+        statusBar.textContent = "Viewing: " + tab.label + " :)";
+      };
+      navBar.appendChild(btn);
+
+      const panel = document.createElement("section");
+      panel.className = "box tab-panel" + (idx === 0 ? " active" : "");
+      panel.id = "panel-" + tab.id;
+
+      let arenaHTML = "";
+      if (tab.hasEmojiBox && ALL_EMOJIS.length > 0 && (SITE_DATA.emojiCount || 0) > 0) {
+        arenaHTML = '<div class="emoji-arena" id="emoji-arena" style="height:' + arenaH + 'px;"><span class="arena-hint">' + esc(SITE_DATA.arenaHint || "") + '</span></div>';
+      }
+
+      let maxBottom = 220;
+      const widgetsHTML = (tab.widgets || []).map(w => {
+        const fs = w.fontSize || 15;
+        const hStyle = w.height > 0 ? ";height:" + w.height + "px" : "";
+        maxBottom = Math.max(maxBottom, (w.y || 0) + (w.height > 0 ? w.height : 150) + 30);
+        const textColor = darkBg(w.color) ? "#fff" : "#111";
+        if (w.type === "button") {
+          const href = w.url ? esc(w.url) : "#";
+          const dl = w.download ? " download" : "";
+          return `<a class="board-btn" href="${href}"${dl} style="left:${w.x}px;top:${w.y}px;width:${w.width}px${hStyle};background:${w.color};color:${textColor};font-size:${fs}px;">${esc(w.title)}</a>`;
+        }
+        return `<div class="board-widget" style="left:${w.x}px;top:${w.y}px;width:${w.width}px${hStyle};background:${w.color};font-size:${fs}px;">
+          <h3 style="margin:0 0 6px;font-size:${Math.round(fs * 1.18)}px;">${esc(w.title)}</h3>
+          ${renderBody(w.body)}
+        </div>`;
+      }).join("");
+
+      panel.innerHTML = arenaHTML + `<div class="board-area" style="min-height:${maxBottom}px;">${widgetsHTML}</div>`;
+      panelsRoot.appendChild(panel);
     });
+
+    const arena = document.getElementById("emoji-arena");
+    if (arena && ALL_EMOJIS.length > 0) {
+      const bodies = [];
+      const count = SITE_DATA.emojiCount || 0;
+      const sz = SITE_DATA.emojiSize || 40;
+      const chosen = pickUniqueEmojis(ALL_EMOJIS, count);
+      for (let i = 0; i < chosen.length; i++) {
+        const sym = chosen[i];
+        const el = document.createElement("div");
+        el.className = "phys-emoji";
+        el.textContent = sym;
+        el.style.fontSize = sz + "px";
+        arena.appendChild(el);
+        const w = arena.clientWidth || 760;
+        const h = arena.clientHeight || arenaH;
+        const b = {
+          el,
+          x: 16 + Math.random() * Math.max(20, w - sz - 24),
+          y: 16 + Math.random() * Math.max(20, h - sz - 24),
+          vx: (Math.random() - 0.5) * 3.0,
+          vy: (Math.random() - 0.5) * 3.0,
+          rot: (Math.random() - 0.5) * 20,
+          vrot: (Math.random() - 0.5) * 1.5,
+          dragging: false, targetX: 0, targetY: 0
+        };
+        el.addEventListener("pointerdown", e => {
+          e.preventDefault();
+          b.dragging = true;
+          el.setPointerCapture(e.pointerId);
+          const r = arena.getBoundingClientRect();
+          b.targetX = e.clientX - r.left - sz / 2;
+          b.targetY = e.clientY - r.top - sz / 2;
+        });
+        el.addEventListener("pointermove", e => {
+          if (!b.dragging) return;
+          const r = arena.getBoundingClientRect();
+          b.targetX = e.clientX - r.left - sz / 2;
+          b.targetY = e.clientY - r.top - sz / 2;
+        });
+        function stopDrag(e) {
+          if (!b.dragging) return;
+          b.dragging = false;
+          if (e && el.hasPointerCapture(e.pointerId)) el.releasePointerCapture(e.pointerId);
+        }
+        el.addEventListener("pointerup", stopDrag);
+        el.addEventListener("pointercancel", stopDrag);
+        bodies.push(b);
+      }
+
+      function tick() {
+        const maxW = Math.max(40, (arena.clientWidth || 760) - sz);
+        const maxH = Math.max(40, (arena.clientHeight || arenaH) - sz);
+        bodies.forEach(b => {
+          if (b.dragging) {
+            const ax = (b.targetX - b.x) * 0.22;
+            const ay = (b.targetY - b.y) * 0.22;
+            b.vx = b.vx * 0.65 + ax;
+            b.vy = b.vy * 0.65 + ay;
+            b.vrot = b.vx * 0.8;
+          } else {
+            b.vx += (Math.random() - 0.5) * 0.08;
+            b.vy += (Math.random() - 0.5) * 0.08;
+            const spd = Math.hypot(b.vx, b.vy);
+            if (spd > 2.4) { b.vx *= 0.985; b.vy *= 0.985; }
+            else if (spd < 0.6) { b.vx *= 1.03; b.vy *= 1.03; }
+            b.vrot *= 0.98;
+          }
+          b.x += b.vx; b.y += b.vy; b.rot += b.vrot;
+          if (b.x < 0) { b.x = 0; b.vx = Math.abs(b.vx) * 0.88; b.vrot = -b.vrot; }
+          else if (b.x > maxW) { b.x = maxW; b.vx = -Math.abs(b.vx) * 0.88; b.vrot = -b.vrot; }
+          if (b.y < 0) { b.y = 0; b.vy = Math.abs(b.vy) * 0.88; b.vrot = -b.vrot; }
+          else if (b.y > maxH) { b.y = maxH; b.vy = -Math.abs(b.vy) * 0.88; b.vrot = -b.vrot; }
+          b.el.style.transform = `translate(${b.x.toFixed(1)}px, ${b.y.toFixed(1)}px) rotate(${b.rot.toFixed(1)}deg)`;
+        });
+        requestAnimationFrame(tick);
+      }
+      tick();
+    }
   </script>
 </body>
 </html>
