@@ -625,7 +625,6 @@
         }
       },
 
-      // Well-defined sequences only: Arithmetic, Geometric, Fibonacci, Squared, Cubic
       generateSequence(tier) {
         let seq = [];
         let answer = 0;
@@ -635,137 +634,96 @@
         if (tier === 1) {
           const kind = Rand.pick(['arithmetic', 'geometric']);
           if (kind === 'arithmetic') {
-            const start = Rand.int(3, 30);
-            const diff = Rand.int(3, 14) * Rand.pick([1, -1]);
-            const length = 5;
-            for (let i = 0; i < length; i++) seq.push(start + i * diff);
-            answer = start + length * diff;
+            const start = Rand.int(2, 25);
+            const diff = Rand.int(3, 12) * Rand.pick([1, -1]);
+            for (let i = 0; i < 5; i++) seq.push(start + i * diff);
+            answer = start + 5 * diff;
             sequenceKind = 'Arithmetic Sequence';
-            ruleDesc = `Arithmetic sequence starting at ${start} with a constant difference of ${diff >= 0 ? '+' + diff : diff} each step. Next term: ${seq[length - 1]} ${diff >= 0 ? '+' + diff : diff} = ${answer}.`;
+            ruleDesc = `Arithmetic sequence: ${diff >= 0 ? 'add +' + diff : 'subtract ' + Math.abs(diff)} each step. Next: ${seq[4]} ${diff >= 0 ? '+' + diff : diff} = ${answer}.`;
           } else {
             const start = Rand.int(1, 5);
             const ratio = Rand.pick([2, 3]);
-            const length = 5;
-            for (let i = 0; i < length; i++) seq.push(start * Math.pow(ratio, i));
-            answer = start * Math.pow(ratio, length);
+            for (let i = 0; i < 5; i++) seq.push(start * Math.pow(ratio, i));
+            answer = start * Math.pow(ratio, 5);
             sequenceKind = 'Geometric Sequence';
-            ruleDesc = `Geometric sequence starting at ${start} and multiplying by ${ratio} each step. Next term: ${seq[length - 1]} × ${ratio} = ${answer}.`;
+            ruleDesc = `Geometric sequence: multiply by ×${ratio} each step. Next: ${seq[4]} × ${ratio} = ${answer}.`;
           }
         } else if (tier === 2) {
-          const kind = Rand.pick(['squared', 'fibonacci', 'geometric']);
+          const kind = Rand.pick(['squared', 'fibonacci']);
           if (kind === 'squared') {
-            const offset = Rand.int(0, 6);
-            const startN = Rand.int(1, 4);
-            const length = 5;
-            for (let i = 0; i < length; i++) {
+            const startN = Rand.pick([1, 2, 3]);
+            for (let i = 0; i < 5; i++) {
               const n = startN + i;
-              seq.push(n * n + offset);
+              seq.push(n * n);
             }
-            const nextN = startN + length;
-            answer = nextN * nextN + offset;
+            const nextN = startN + 5;
+            answer = nextN * nextN;
             sequenceKind = 'Squared Sequence';
-            ruleDesc = `Squared sequence (n²${offset > 0 ? ' + ' + offset : ''}) starting at n = ${startN}. Next is ${nextN}²${offset > 0 ? ' + ' + offset : ''} = ${answer}.`;
-          } else if (kind === 'fibonacci') {
-            const a = Rand.int(1, 6);
-            const b = Rand.int(2, 8);
+            ruleDesc = `Squared numbers (n²) starting at ${startN}²: ${seq.map((_, i) => `${startN + i}²`).join(', ')}. Next is ${nextN}² = ${answer}.`;
+          } else {
+            const a = Rand.int(1, 5);
+            const b = Rand.int(1, 6);
             seq = [a, b];
             for (let i = 2; i < 6; i++) {
               seq.push(seq[i - 1] + seq[i - 2]);
             }
             answer = seq[5] + seq[4];
             sequenceKind = 'Fibonacci Sequence';
-            ruleDesc = `Fibonacci-style sequence where each term equals the sum of the two preceding terms (${seq[4]} + ${seq[5]} = ${answer}).`;
-          } else {
-            const start = Rand.int(2, 6);
-            const ratio = Rand.pick([2, 3]);
-            const shift = Rand.pick([-2, -1, 1, 2]);
-            const length = 5;
-            for (let i = 0; i < length; i++) {
-              seq.push(start * Math.pow(ratio, i) + shift);
-            }
-            answer = start * Math.pow(ratio, length) + shift;
-            sequenceKind = 'Shifted Geometric Sequence';
-            ruleDesc = `Geometric progression (${start} × ${ratio}ⁿ) shifted by ${shift >= 0 ? '+' + shift : shift} each term. Next term = ${answer}.`;
+            ruleDesc = `Fibonacci sequence: each number is the sum of the two before it (${seq[4]} + ${seq[5]} = ${answer}).`;
           }
         } else if (tier === 3) {
-          const kind = Rand.pick(['cubic', 'fibonacci', 'squared']);
+          const kind = Rand.pick(['cubic', 'shifted_squared']);
           if (kind === 'cubic') {
-            const shift = Rand.pick([0, 1, -1, 2]);
-            const startN = Rand.int(1, 3);
-            const length = 5;
-            for (let i = 0; i < length; i++) {
+            const startN = Rand.pick([1, 2]);
+            for (let i = 0; i < 5; i++) {
               const n = startN + i;
-              seq.push(n * n * n + shift);
+              seq.push(n * n * n);
             }
-            const nextN = startN + length;
-            answer = nextN * nextN * nextN + shift;
+            const nextN = startN + 5;
+            answer = nextN * nextN * nextN;
             sequenceKind = 'Cubic Sequence';
-            ruleDesc = `Cubic sequence (n³${shift > 0 ? ' + ' + shift : shift < 0 ? ' - ' + Math.abs(shift) : ''}) starting at n = ${startN}. Next is ${nextN}³${shift > 0 ? ' + ' + shift : shift < 0 ? ' - ' + Math.abs(shift) : ''} = ${answer}.`;
-          } else if (kind === 'fibonacci') {
-            const a = Rand.int(1, 4);
-            const b = Rand.int(2, 5);
-            const mult = 2;
-            seq = [a, b];
-            for (let i = 2; i < 6; i++) {
-              seq.push(seq[i - 1] + mult * seq[i - 2]);
-            }
-            answer = seq[5] + mult * seq[4];
-            sequenceKind = 'Weighted Fibonacci Sequence';
-            ruleDesc = `Fibonacci-like rule where each term is (previous term) + 2 × (term before that): ${seq[5]} + 2×${seq[4]} = ${answer}.`;
+            ruleDesc = `Cubic numbers (n³) starting at ${startN}³: ${seq.map((_, i) => `${startN + i}³`).join(', ')}. Next is ${nextN}³ = ${answer}.`;
           } else {
-            const a = Rand.int(1, 3);
-            const b = Rand.int(1, 3);
-            const length = 5;
-            for (let i = 0; i < length; i++) {
-              const n = i + 1;
-              seq.push(a * n * n + b);
+            const offset = Rand.pick([-1, 1]);
+            const startN = Rand.pick([1, 2]);
+            for (let i = 0; i < 5; i++) {
+              const n = startN + i;
+              seq.push(n * n + offset);
             }
-            const nextN = length + 1;
-            answer = a * nextN * nextN + b;
-            sequenceKind = 'Quadratic (Squared) Sequence';
-            ruleDesc = `Squared sequence ${a}n²${b > 0 ? ' + ' + b : ''} for n = 1..5. At n = ${nextN}, ${a}×${nextN}²${b > 0 ? ' + ' + b : ''} = ${answer}.`;
+            const nextN = startN + 5;
+            answer = nextN * nextN + offset;
+            sequenceKind = 'Squared Sequence';
+            ruleDesc = `Squared numbers ${offset > 0 ? '+ 1' : '- 1'} (n² ${offset > 0 ? '+ 1' : '- 1'}) starting at n = ${startN}. Next is ${nextN}² ${offset > 0 ? '+ 1' : '- 1'} = ${answer}.`;
           }
         } else {
-          const kind = Rand.pick(['cubic', 'fibonacci', 'geometric']);
-          if (kind === 'cubic') {
-            const a = Rand.pick([1, 2]);
-            const c = Rand.pick([-3, -1, 1, 3, 5]);
-            const startN = Rand.int(1, 3);
-            const length = 5;
-            for (let i = 0; i < length; i++) {
+          const kind = Rand.pick(['shifted_cubic', 'tribonacci']);
+          if (kind === 'shifted_cubic') {
+            const offset = Rand.pick([-1, 1]);
+            const startN = Rand.pick([1, 2]);
+            for (let i = 0; i < 5; i++) {
               const n = startN + i;
-              seq.push(a * n * n * n + c);
+              seq.push(n * n * n + offset);
             }
-            const nextN = startN + length;
-            answer = a * nextN * nextN * nextN + c;
+            const nextN = startN + 5;
+            answer = nextN * nextN * nextN + offset;
             sequenceKind = 'Cubic Sequence';
-            ruleDesc = `Cubic progression ${a === 1 ? '' : a + '×'}n³ ${c >= 0 ? '+ ' + c : '- ' + Math.abs(c)} starting at n = ${startN}. Next term (n = ${nextN}) = ${answer}.`;
-          } else if (kind === 'fibonacci') {
-            const a = Rand.int(1, 3);
-            const b = Rand.int(1, 4);
-            const c = Rand.int(1, 4);
+            ruleDesc = `Cubic numbers ${offset > 0 ? '+ 1' : '- 1'} (n³ ${offset > 0 ? '+ 1' : '- 1'}) starting at n = ${startN}. Next is ${nextN}³ ${offset > 0 ? '+ 1' : '- 1'} = ${answer}.`;
+          } else {
+            const a = Rand.int(1, 2);
+            const b = Rand.int(1, 3);
+            const c = Rand.int(1, 3);
             seq = [a, b, c];
             for (let i = 3; i < 6; i++) {
               seq.push(seq[i - 1] + seq[i - 2] + seq[i - 3]);
             }
             answer = seq[5] + seq[4] + seq[3];
-            sequenceKind = 'Tribonacci (3-Term Fibonacci) Sequence';
-            ruleDesc = `Three-term Fibonacci (Tribonacci) sequence: each number is the sum of the previous three (${seq[3]} + ${seq[4]} + ${seq[5]} = ${answer}).`;
-          } else {
-            const start = Rand.int(2, 5);
-            const ratio = Rand.pick([2, 3]);
-            const length = 5;
-            for (let i = 0; i < length; i++) {
-              seq.push(start * Math.pow(ratio, i));
-            }
-            answer = start * Math.pow(ratio, length);
-            sequenceKind = 'Geometric Sequence';
-            ruleDesc = `Geometric sequence starting at ${start} with ratio ×${ratio}. Next term: ${seq[length - 1]} × ${ratio} = ${answer}.`;
+            sequenceKind = 'Tribonacci Sequence';
+            ruleDesc = `Tribonacci sequence: each number is the sum of the previous three (${seq[3]} + ${seq[4]} + ${seq[5]} = ${answer}).`;
           }
         }
 
         const distractors = new Set();
-        const deltas = [-15, -9, -6, -4, -2, -1, 1, 2, 4, 6, 9, 14, 21];
+        const deltas = [-12, -8, -5, -3, -2, -1, 1, 2, 3, 5, 8, 12, 18];
         while (distractors.size < 3) {
           const candidate = answer + Rand.pick(deltas);
           if (candidate !== answer && candidate > 0) {
@@ -779,19 +737,14 @@
         ]);
 
         const stimulusHtml = `
-          <div class="flex flex-col items-center gap-2 bg-[#FFFDF0] border-2 border-[#111111] px-4 py-5 rounded-2xl w-full max-w-xl">
-            <span class="text-xs font-bold uppercase px-2.5 py-0.5 rounded bg-[#F6E24B] border border-[#111111]">
-              ${sequenceKind}
-            </span>
-            <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 pt-1">
-              ${seq.map(num => `
-                <div class="px-3.5 py-2 rounded-xl bg-white border-2 border-[#111111] font-bold text-lg sm:text-xl text-[#111111]">
-                  ${num}
-                </div>
-              `).join('')}
-              <div class="px-4 py-2 rounded-xl bg-[#F6E24B] border-2 border-[#111111] font-bold text-lg sm:text-xl text-[#111111]">
-                ?
+          <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 bg-[#FFFDF0] border-2 border-[#111111] px-4 py-5 rounded-2xl w-full max-w-xl">
+            ${seq.map(num => `
+              <div class="px-3.5 py-2 rounded-xl bg-white border-2 border-[#111111] font-bold text-lg sm:text-xl text-[#111111]">
+                ${num}
               </div>
+            `).join('')}
+            <div class="px-4 py-2 rounded-xl bg-[#F6E24B] border-2 border-[#111111] font-bold text-lg sm:text-xl text-[#111111]">
+              ?
             </div>
           </div>
         `;
@@ -799,13 +752,13 @@
         return {
           domain: 'Quantitative Logic',
           tier,
-          prompt: `Identify the sequence (${sequenceKind.toLowerCase()}) and find the next number.`,
+          prompt: 'Identify the sequence type (arithmetic, geometric, Fibonacci, squared, or cubic) and find the next number.',
           stimulusHtml,
           options: optionsRaw.map(o => ({
             html: `<span class="font-bold text-lg text-[#111111]">${o.val}</span>`,
             isCorrect: o.isCorrect
           })),
-          explanation: ruleDesc
+          explanation: `${sequenceKind}: ${ruleDesc}`
         };
       },
 
@@ -1203,10 +1156,6 @@
         document.getElementById('custom-modal').classList.remove('flex');
       },
 
-      // Optimised IQ calculation:
-      // 1) Accounts for 1-in-4 (0.25) chance guessing floor so random guessing maps near the lower floor (~70)
-      // 2) Uses a logistic/power calibration curve centered at 100 with SD 15
-      // 3) Slightly scales precision bonus by test length (Big 40 > Normal 25 > Small 15)
       finishTest() {
         clearInterval(this.timerInterval);
         const totalSeconds = TEST_MODES[this.modeKey].seconds;
@@ -1241,7 +1190,6 @@
         const chanceFloor = 0.25;
         const adjustedSkill = Math.max(0, Math.min(1, (weightedRatio - chanceFloor) / (1 - chanceFloor)));
 
-        // Maps adjustedSkill = 0.36 -> IQ 100 (average human performance above pure chance)
         const pivot = 0.36;
         let baseIQ;
         if (adjustedSkill <= pivot) {
