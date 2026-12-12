@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>William's HTML Toybox Maker :)</title>
+  <title>William's HTML Maker :)</title>
   <style>
     :root {
       --bg-yellow: #f7e652;
@@ -74,12 +74,12 @@
 
     .workspace {
       display: grid;
-      grid-template-columns: 310px 1fr;
+      grid-template-columns: 340px 1fr;
       gap: 14px;
       align-items: start;
     }
 
-    @media (max-width: 900px) {
+    @media (max-width: 920px) {
       .workspace { grid-template-columns: 1fr; }
     }
 
@@ -105,12 +105,12 @@
 
     label {
       display: block;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: bold;
       margin: 6px 0 3px;
     }
 
-    input[type="text"], input[type="number"], textarea, select {
+    input[type="text"], input[type="number"], input[type="color"], textarea {
       width: 100%;
       padding: 6px 8px;
       border: 2px solid var(--ink-black);
@@ -119,9 +119,21 @@
       background: #fff;
     }
 
+    input[type="color"] {
+      padding: 2px 4px;
+      height: 34px;
+      cursor: pointer;
+    }
+
     textarea {
-      min-height: 62px;
+      min-height: 76px;
       resize: vertical;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
     }
 
     .inline-check {
@@ -129,7 +141,7 @@
       align-items: center;
       gap: 6px;
       margin-top: 6px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: bold;
       cursor: pointer;
     }
@@ -140,7 +152,21 @@
       gap: 6px;
     }
 
-    /* Live Preview Stage */
+    .swatch-row {
+      display: flex;
+      gap: 5px;
+      margin-top: 6px;
+    }
+
+    .swatch-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 2px solid var(--ink-black);
+      cursor: pointer;
+      padding: 0;
+    }
+
     .preview-shell {
       background: var(--bg-yellow);
       border: 2px dashed var(--ink-black);
@@ -189,11 +215,10 @@
       color: #fff;
     }
 
-    /* Emoji Arena */
     .emoji-arena {
       position: relative;
       width: 100%;
-      height: 320px;
+      height: 260px;
       background: #fff;
       border: 2px solid var(--ink-black);
       border-radius: 14px;
@@ -202,7 +227,7 @@
       touch-action: none;
       background-image: radial-gradient(#dcdcdc 1.5px, transparent 1.5px);
       background-size: 20px 20px;
-      margin-bottom: 14px;
+      margin-bottom: 8px;
     }
 
     .arena-badge {
@@ -218,10 +243,11 @@
       position: absolute;
       left: 0;
       top: 0;
-      font-size: 2.5rem;
       line-height: 1;
       cursor: grab;
       will-change: transform;
+      user-select: none;
+      -webkit-user-select: none;
       filter: drop-shadow(2px 2px 0 rgba(0, 0, 0, 0.18));
     }
 
@@ -229,10 +255,9 @@
       cursor: grabbing;
     }
 
-    /* Freeform Grid-Snap Board for Page Blocks */
     .freeform-board {
       position: relative;
-      min-height: 380px;
+      min-height: 360px;
       background: rgba(255, 255, 255, 0.55);
       border: 2px solid var(--ink-black);
       border-radius: 14px;
@@ -253,12 +278,15 @@
       border-radius: 12px;
       padding: 12px 14px;
       cursor: move;
-      min-width: 140px;
+      min-width: 110px;
       box-shadow: 3px 3px 0 rgba(0,0,0,0.15);
+      user-select: none;
+      -webkit-user-select: none;
     }
 
     .widget-item.selected {
       outline: 3px solid var(--accent-blue);
+      z-index: 5;
     }
 
     .widget-item.is-button-widget {
@@ -266,11 +294,15 @@
       background: transparent;
       border: none;
       box-shadow: none;
-      min-width: unset;
     }
 
     .custom-btn-preview {
-      display: inline-block;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      min-height: 40px;
       padding: 10px 18px;
       border: 2px solid var(--ink-black);
       border-radius: 10px;
@@ -280,15 +312,45 @@
       pointer-events: none;
     }
 
+    .resize-handle {
+      position: absolute;
+      right: -5px;
+      bottom: -5px;
+      width: 16px;
+      height: 16px;
+      background: var(--accent-blue);
+      border: 2px solid var(--ink-black);
+      border-radius: 4px;
+      cursor: nwse-resize;
+      z-index: 10;
+      touch-action: none;
+    }
+
+    .inline-editable {
+      cursor: text;
+    }
+
+    .inline-editable:focus {
+      outline: 2px dashed var(--accent-blue);
+      background: rgba(24, 144, 255, 0.08);
+      border-radius: 4px;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
     .modal-backdrop {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.5);
+      background: rgba(0,0,0,0.55);
       align-items: center;
       justify-content: center;
-      z-index: 999;
+      z-index: 9999;
       padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
     }
 
     .modal-card {
@@ -299,11 +361,18 @@
       max-width: 680px;
       width: 100%;
     }
+
+    .import-status {
+      margin-top: 8px;
+      font-size: 0.86rem;
+      font-weight: bold;
+      min-height: 20px;
+    }
   </style>
 </head>
 <body>
   <header class="studio-header">
-    <h1>William's HTML Maker :)</h1>
+    <h1 id="maker-studio-title">William's HTML Maker :)</h1>
     <div class="toolbar">
       <button class="btn btn-blue" id="import-html-btn" type="button">Import Existing index.html</button>
       <button class="btn btn-green" id="export-html-btn" type="button">Download index.html</button>
@@ -312,16 +381,25 @@
   </header>
 
   <div class="workspace">
-    <!-- Left Controls Suite -->
     <aside class="sidebar">
       <div class="section-box">
-        <h3>1. Site Header & Grid</h3>
+        <h3>1. Site Header, Footer &amp; Grid</h3>
         <label>Site Title</label>
-        <input type="text" id="site-title-input" value="william's fun software and games" />
+        <input type="text" id="site-title-input" />
         <label>Subtitle</label>
-        <input type="text" id="site-sub-input" value="custom tools, macros, and experimental projects :)" />
-        <label>Grid Snap Size (px)</label>
-        <input type="number" id="grid-size-input" value="20" min="5" max="100" step="5" />
+        <input type="text" id="site-sub-input" />
+        <label>Footer Status Text</label>
+        <input type="text" id="footer-text-input" />
+        <div class="row-2">
+          <div>
+            <label>Grid Snap (px)</label>
+            <input type="number" id="grid-size-input" min="5" max="100" step="5" />
+          </div>
+          <div>
+            <label>Arena Height (px)</label>
+            <input type="number" id="arena-height-input" min="140" max="700" step="10" />
+          </div>
+        </div>
         <label class="inline-check">
           <input type="checkbox" id="snap-toggle" checked />
           Enable Grid Snap
@@ -330,145 +408,263 @@
           <input type="checkbox" id="show-grid-toggle" checked />
           Show Grid Lines
         </label>
+        <div style="margin-top:8px;">
+          <button class="btn" id="auto-stack-btn" style="width:100%;" type="button">Auto-Stack Items Cleanly</button>
+        </div>
       </div>
 
       <div class="section-box">
-        <h3>2. Add Elements to Active Tab</h3>
-        <div class="palette-grid">
-          <button class="btn btn-green" type="button" onclick="addWidget('button')">+ Button</button>
-          <button class="btn btn-blue" type="button" onclick="addWidget('card')">+ App Card</button>
-          <button class="btn btn-orange" type="button" onclick="addWidget('note')">+ Text Box</button>
-          <button class="btn" type="button" onclick="addWidget('badge')">+ Badge</button>
+        <h3>2. Tabs &amp; Page Elements</h3>
+        <label>Active Tab Name</label>
+        <div style="display:flex; gap:6px;">
+          <input type="text" id="active-tab-name-input" />
+          <button class="btn btn-red" id="del-tab-btn" type="button" title="Delete current tab">Del</button>
         </div>
+        <label class="inline-check">
+          <input type="checkbox" id="active-tab-emoji-toggle" />
+          Show Floating Emoji Box on This Tab (Optional)
+        </label>
         <div style="margin-top:8px;">
-          <button class="btn btn-pink" style="width:100%;" type="button" onclick="addNewTab()">+ Add New Page Tab</button>
+          <button class="btn btn-pink" id="add-tab-btn" style="width:100%;" type="button">+ Add New Page Tab</button>
+        </div>
+        <div class="palette-grid" style="margin-top:8px;">
+          <button class="btn btn-green" id="add-btn-widget" type="button">+ Button</button>
+          <button class="btn btn-blue" id="add-card-widget" type="button">+ App Card</button>
+          <button class="btn btn-orange" id="add-note-widget" type="button">+ Text Box</button>
+          <button class="btn" id="add-badge-widget" type="button">+ Badge</button>
         </div>
       </div>
 
       <div class="section-box" id="inspector-box">
         <h3>3. Selected Item Inspector</h3>
-        <p id="no-selection-msg" style="font-size:0.85rem; margin:4px 0;">
-          Click any card or button on the page board to edit its text, link, color, or size.
+        <p id="no-selection-msg" style="font-size:0.84rem; margin:4px 0;">
+          Click any card, button, or text box on the board to select it. Boxes auto-size to text by default (0 = auto).
         </p>
         <div id="inspector-fields" style="display:none;">
           <label>Title / Button Label</label>
           <input type="text" id="insp-title" />
-          <label>Description / Body Text</label>
+          <label>Description / Body Text (use "- " for bullets)</label>
           <textarea id="insp-body"></textarea>
           <label>Link / Download URL (optional)</label>
-          <input type="text" id="insp-url" placeholder="https://..." />
+          <input type="text" id="insp-url" placeholder="https://... or /iqtest/" />
           <label class="inline-check">
             <input type="checkbox" id="insp-download" />
             Force Download Attribute
           </label>
-          <label>Accent Color</label>
-          <select id="insp-color">
-            <option value="#42c96b">Green (#42c96b)</option>
-            <option value="#1890ff">Blue (#1890ff)</option>
-            <option value="#f45b9c">Pink (#f45b9c)</option>
-            <option value="#ffae19">Orange (#ffae19)</option>
-            <option value="#ffffff">White (#ffffff)</option>
-          </select>
-          <div style="display:flex; gap:6px; margin-top:8px;">
-            <div style="flex:1;">
+          <label>Background / Accent Color</label>
+          <input type="color" id="insp-color" />
+          <div class="swatch-row">
+            <button type="button" class="swatch-dot" style="background:#ffffff" data-swatch="#ffffff"></button>
+            <button type="button" class="swatch-dot" style="background:#42c96b" data-swatch="#42c96b"></button>
+            <button type="button" class="swatch-dot" style="background:#1890ff" data-swatch="#1890ff"></button>
+            <button type="button" class="swatch-dot" style="background:#f45b9c" data-swatch="#f45b9c"></button>
+            <button type="button" class="swatch-dot" style="background:#ffae19" data-swatch="#ffae19"></button>
+            <button type="button" class="swatch-dot" style="background:#f7e652" data-swatch="#f7e652"></button>
+          </div>
+          <div class="row-2" style="margin-top:8px;">
+            <div>
               <label>Width (px)</label>
-              <input type="number" id="insp-width" min="80" max="860" step="10" />
+              <input type="number" id="insp-width" min="80" max="920" step="10" />
             </div>
-            <div style="flex:1;">
-              <label>Snap Now</label>
-              <button class="btn" style="width:100%;" type="button" onclick="snapSelected()">Snap</button>
+            <div>
+              <label>Height (0 = auto)</label>
+              <input type="number" id="insp-height" min="0" max="900" step="10" />
             </div>
           </div>
-          <button class="btn btn-red" style="width:100%; margin-top:10px;" type="button" onclick="deleteSelected()">
-            Delete Item
-          </button>
+          <div class="row-2" style="margin-top:6px;">
+            <div>
+              <label>Font Size (0 = auto)</label>
+              <input type="number" id="insp-font-size" min="0" max="48" step="1" />
+            </div>
+            <div>
+              <label>Auto Size</label>
+              <button class="btn btn-green" id="auto-size-item-btn" style="width:100%;" type="button">Reset to Auto</button>
+            </div>
+          </div>
+          <div class="row-2" style="margin-top:6px;">
+            <button class="btn" id="snap-item-btn" type="button">Snap to Grid</button>
+            <button class="btn btn-red" id="del-item-btn" type="button">Delete Item</button>
+          </div>
         </div>
       </div>
 
       <div class="section-box">
-        <h3>4. Floating Emoji Physics</h3>
-        <label>Emoji Count on Load</label>
-        <input type="number" id="emoji-count-input" value="10" min="3" max="30" />
-        <button class="btn btn-blue" style="width:100%; margin-top:8px;" type="button" onclick="respawnEmojis()">
-          Randomize Emojis Now
-        </button>
+        <h3>4. Optional Emoji Box (Only When Enabled)</h3>
+        <div class="row-2">
+          <div>
+            <label>Emoji Count (0–200)</label>
+            <input type="number" id="emoji-count-input" min="0" max="200" />
+          </div>
+          <div>
+            <label>Emoji Size (px)</label>
+            <input type="number" id="emoji-size-input" min="18" max="120" step="2" />
+          </div>
+        </div>
+        <label>Add Emojis (optional)</label>
+        <div style="display:flex; gap:6px;">
+          <input type="text" id="quick-emoji-input" placeholder="Type emojis if you want them" />
+          <button class="btn btn-green" id="quick-add-emoji-btn" type="button">+ Add</button>
+        </div>
+        <label>Custom Emoji Pool (<span id="emoji-pool-count">0</span> unique)</label>
+        <textarea id="emoji-pool-input" style="min-height:60px;" placeholder="Leave empty if you don't want emojis"></textarea>
+        <div class="row-2" style="margin-top:6px;">
+          <button class="btn btn-blue" id="reroll-sidebar-btn" type="button">Reroll Now</button>
+          <button class="btn" id="clear-pool-btn" type="button">Clear Pool</button>
+        </div>
+        <label>Toybox Section Title</label>
+        <input type="text" id="toybox-heading-input" />
+        <label>Reroll Button Text</label>
+        <input type="text" id="reroll-btn-text-input" />
+        <label>Emoji Box Hint Text</label>
+        <input type="text" id="arena-hint-input" />
+        <label>Board Heading Text</label>
+        <input type="text" id="board-heading-input" />
+        <label>Board Helper Text</label>
+        <input type="text" id="board-helper-input" />
       </div>
     </aside>
 
-    <!-- Right Interactive Canvas -->
     <main class="canvas-wrap">
       <div class="preview-shell">
         <div class="site-box">
-          <h2 class="site-title" id="prev-site-title">william's fun software and games</h2>
-          <p class="site-sub" id="prev-site-sub">custom tools, macros, and experimental projects :)</p>
+          <h2 class="site-title inline-editable" id="prev-site-title" contenteditable="true"></h2>
+          <p class="site-sub inline-editable" id="prev-site-sub" contenteditable="true"></p>
         </div>
 
         <div class="site-box">
           <div class="nav-tabs" id="prev-nav-tabs"></div>
         </div>
 
-        <!-- Home Emoji Physics Sandbox (visible when Home tab active) -->
-        <div class="site-box" id="prev-home-box">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-            <strong>Home Toybox (Always Random + Inertia Bounce!)</strong>
-            <button class="btn btn-blue" type="button" onclick="respawnEmojis()">Reroll Emojis</button>
+        <div class="site-box" id="prev-home-box" style="display:none;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+            <strong class="inline-editable" id="prev-toybox-heading" contenteditable="true"></strong>
+            <button class="btn btn-blue" id="prev-reroll-btn" type="button"></button>
           </div>
           <div class="emoji-arena" id="emoji-arena">
-            <span class="arena-badge">grab, drag & fling emojis — they bounce!</span>
+            <span class="arena-badge" id="prev-arena-hint"></span>
           </div>
         </div>
 
-        <!-- Drag & Grid-Snap Board for Current Tab -->
         <div class="site-box">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-            <strong id="board-heading">Page Layout Board (Drag items to arrange)</strong>
-            <span style="font-size:0.82rem;">Click item to edit</span>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+            <strong class="inline-editable" id="prev-board-heading" contenteditable="true"></strong>
+            <span style="font-size:0.82rem;" id="prev-board-helper"></span>
           </div>
           <div class="freeform-board show-grid" id="freeform-board"></div>
+        </div>
+
+        <div class="site-box" style="margin-bottom:0; text-align:center;">
+          <span class="inline-editable" id="prev-footer-text" contenteditable="true" style="font-size:0.9rem;"></span>
         </div>
       </div>
     </main>
   </div>
 
-  <!-- Import Modal -->
   <div class="modal-backdrop" id="import-modal">
     <div class="modal-card">
       <h3>Import Existing index.html</h3>
-      <p style="font-size:0.88rem;">Paste your existing <code>index.html</code> source below (or a saved maker JSON state) to load its title, tabs, and cards:</p>
-      <textarea id="import-textarea" style="height:220px;" placeholder="Paste <!DOCTYPE html>... here"></textarea>
+      <p style="font-size:0.88rem; margin:4px 0 8px;">
+        Pick your <code>index.html</code> file or paste its HTML source below:
+      </p>
+      <div style="margin-bottom:8px;">
+        <input type="file" id="import-file-input" accept=".html,.htm,.txt" />
+      </div>
+      <textarea id="import-textarea" style="height:210px;" placeholder="Paste HTML or <!-- MAKER_STATE:... --> here"></textarea>
+      <div class="import-status" id="import-status"></div>
       <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:10px;">
-        <button class="btn" type="button" onclick="closeImportModal()">Cancel</button>
-        <button class="btn btn-green" type="button" onclick="runImport()">Load Into Maker</button>
+        <button class="btn" id="cancel-import-btn" type="button">Cancel</button>
+        <button class="btn btn-green" id="confirm-import-btn" type="button">Load Into Maker</button>
       </div>
     </div>
   </div>
 
   <script>
-    // --- Default State ---
+    function extractEmojisFromText(raw) {
+      const cleaned = String(raw || "").replace(/[\s,]+/g, "");
+      if (!cleaned) return [];
+      let clusters = [];
+      if (typeof Intl !== "undefined" && typeof Intl.Segmenter === "function") {
+        const seg = new Intl.Segmenter(undefined, { granularity: "grapheme" });
+        clusters = Array.from(seg.segment(cleaned), (s) => s.segment);
+      } else {
+        clusters = Array.from(cleaned);
+      }
+      const unique = [];
+      const seen = new Set();
+      for (const item of clusters) {
+        if (!item || item === "\uFE0F" || item === "\u200D") continue;
+        if (!seen.has(item)) {
+          seen.add(item);
+          unique.push(item);
+        }
+      }
+      return unique;
+    }
+
+    function pickRandomEmojis(pool, count) {
+      if (!Array.isArray(pool) || !pool.length || count <= 0) return [];
+      const source = [...pool];
+      for (let i = source.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [source[i], source[j]] = [source[j], source[i]];
+      }
+      if (count <= source.length) return source.slice(0, count);
+      const out = [...source];
+      while (out.length < count) {
+        out.push(source[Math.floor(Math.random() * source.length)]);
+      }
+      return out;
+    }
+
+    function formatBodyHtml(bodyText) {
+      const lines = String(bodyText || "").split(/\r?\n/);
+      const parts = [];
+      let listItems = [];
+
+      function flushList() {
+        if (listItems.length) {
+          parts.push(`<ul style="margin:6px 0 0; padding-left:20px; line-height:1.45;">${listItems.join("")}</ul>`);
+          listItems = [];
+        }
+      }
+
+      for (const line of lines) {
+        const trimmed = line.trim();
+        if (!trimmed) {
+          flushList();
+          continue;
+        }
+        if (/^[-•*]\s+/.test(trimmed)) {
+          listItems.push(`<li>${escapeHtml(trimmed.replace(/^[-•*]\s+/, ""))}</li>`);
+        } else {
+          flushList();
+          parts.push(`<p style="margin:0 0 6px; line-height:1.45;">${escapeHtml(trimmed)}</p>`);
+        }
+      }
+      flushList();
+      return parts.join("");
+    }
+
     let state = {
       siteTitle: "william's fun software and games",
       siteSub: "custom tools, macros, and experimental projects :)",
-      emojiCount: 10,
-      activeTabId: "home",
+      footerText: "Ready :) — william's fun software and games",
+      toyboxHeading: "Optional Toybox",
+      rerollBtnText: "Reroll",
+      arenaHint: "grab & drag emojis",
+      boardHeading: "Page Layout Board",
+      boardHelper: "Auto-size text & boxes by default • Drag corner to resize",
+      emojiCount: 0,
+      emojiSize: 40,
+      arenaHeight: 260,
+      emojiPool: [],
+      activeTabId: "downloads",
       tabs: [
         {
           id: "home",
           label: "Home :)",
-          hasEmojiBox: true,
-          widgets: [
-            {
-              id: "w1",
-              type: "note",
-              title: "Welcome!",
-              body: "Fling the floating emojis above or check the Downloads tab for William's Macro :)",
-              url: "",
-              download: false,
-              color: "#ffffff",
-              x: 20,
-              y: 20,
-              width: 420
-            }
-          ]
+          hasEmojiBox: false,
+          widgets: []
         },
         {
           id: "downloads",
@@ -476,28 +672,32 @@
           hasEmojiBox: false,
           widgets: [
             {
-              id: "w2",
+              id: "w_macro_card",
               type: "card",
               title: "William's Macro :)",
-              body: "Configure hotkeys, load and save .willcfg profiles, record mouse movement, and run saved routines.",
+              body: "the best macro on earth btw no bullshit no virus do a scan (if it does say virus on virustotal or malware bytes or whatever let me know on the github)",
               url: "",
               download: false,
               color: "#ffffff",
+              fontSize: 0,
               x: 20,
               y: 20,
-              width: 480
+              width: 660,
+              height: 0
             },
             {
-              id: "w3",
+              id: "w_macro_btn",
               type: "button",
               title: "Download williamsmacro.zip",
               body: "",
               url: "https://github.com/plucky428/williamstoybox/releases/download/macros/williamsmacro.zip",
               download: true,
               color: "#42c96b",
+              fontSize: 0,
               x: 20,
-              y: 170,
-              width: 260
+              y: 155,
+              width: 300,
+              height: 0
             }
           ]
         },
@@ -505,39 +705,13 @@
           id: "games",
           label: "HTML Games",
           hasEmojiBox: false,
-          widgets: [
-            {
-              id: "w4",
-              type: "card",
-              title: "Browser Games Coming Soon :)",
-              body: "Add buttons or cards here as you upload HTML games to your repo!",
-              url: "",
-              download: false,
-              color: "#ffffff",
-              x: 20,
-              y: 20,
-              width: 440
-            }
-          ]
+          widgets: []
         },
         {
           id: "misc",
           label: "Other Misc",
           hasEmojiBox: false,
-          widgets: [
-            {
-              id: "w5",
-              type: "card",
-              title: "Random Experiments & Notes",
-              body: "Preset packs, side tools, and updates.",
-              url: "",
-              download: false,
-              color: "#ffffff",
-              x: 20,
-              y: 20,
-              width: 440
-            }
-          ]
+          widgets: []
         }
       ]
     };
@@ -554,10 +728,65 @@
       return Math.round(val / grid) * grid;
     }
 
-    // --- Render Tabs & Board ---
+    function getParsedEmojiPool() {
+      const pool = extractEmojisFromText(document.getElementById("emoji-pool-input").value);
+      document.getElementById("emoji-pool-count").textContent = String(pool.length);
+      return pool;
+    }
+
+    function syncInputsFromState() {
+      const cleanPool = extractEmojisFromText(state.emojiPool || []);
+      state.emojiPool = cleanPool;
+      document.getElementById("site-title-input").value = state.siteTitle || "";
+      document.getElementById("site-sub-input").value = state.siteSub || "";
+      document.getElementById("footer-text-input").value = state.footerText || "";
+      document.getElementById("arena-height-input").value = state.arenaHeight || 260;
+      document.getElementById("emoji-count-input").value = state.emojiCount ?? 0;
+      document.getElementById("emoji-size-input").value = state.emojiSize || 40;
+      document.getElementById("emoji-pool-input").value = state.emojiPool.join("");
+      document.getElementById("emoji-pool-count").textContent = String(state.emojiPool.length);
+      document.getElementById("toybox-heading-input").value = state.toyboxHeading || "";
+      document.getElementById("reroll-btn-text-input").value = state.rerollBtnText || "";
+      document.getElementById("arena-hint-input").value = state.arenaHint || "";
+      document.getElementById("board-heading-input").value = state.boardHeading || "";
+      document.getElementById("board-helper-input").value = state.boardHelper || "";
+    }
+
+    function isDarkColor(hex) {
+      const clean = String(hex || "").replace("#", "");
+      if (clean.length !== 6) return false;
+      const r = parseInt(clean.slice(0, 2), 16);
+      const g = parseInt(clean.slice(2, 4), 16);
+      const b = parseInt(clean.slice(4, 6), 16);
+      return (r * 0.299 + g * 0.587 + b * 0.114) < 135;
+    }
+
+    function autoStackWidgets() {
+      const tab = getActiveTab();
+      let curY = 20;
+      (tab.widgets || []).forEach((w) => {
+        w.x = snapValue(20);
+        w.y = snapValue(curY);
+        const estH = w.height > 0 ? w.height : (w.type === "button" ? 44 : 110);
+        curY += estH + 18;
+      });
+      renderAll();
+    }
+
+    document.getElementById("auto-stack-btn").addEventListener("click", autoStackWidgets);
+
     function renderAll() {
       document.getElementById("prev-site-title").textContent = state.siteTitle;
       document.getElementById("prev-site-sub").textContent = state.siteSub;
+      document.getElementById("prev-footer-text").textContent = state.footerText;
+      document.getElementById("prev-toybox-heading").textContent = state.toyboxHeading;
+      document.getElementById("prev-reroll-btn").textContent = state.rerollBtnText;
+      document.getElementById("prev-arena-hint").textContent = state.arenaHint;
+      document.getElementById("prev-board-heading").textContent = state.boardHeading;
+      document.getElementById("prev-board-helper").textContent = state.boardHelper;
+
+      const arenaEl = document.getElementById("emoji-arena");
+      arenaEl.style.height = (state.arenaHeight || 260) + "px";
 
       const navEl = document.getElementById("prev-nav-tabs");
       navEl.innerHTML = "";
@@ -566,17 +795,18 @@
         btn.type = "button";
         btn.className = "tab-pill" + (tab.id === state.activeTabId ? " active" : "");
         btn.textContent = tab.label;
-        btn.onclick = () => {
+        btn.addEventListener("click", () => {
           state.activeTabId = tab.id;
           selectedWidgetId = null;
           renderAll();
-        };
+        });
         navEl.appendChild(btn);
       });
 
       const activeTab = getActiveTab();
+      document.getElementById("active-tab-name-input").value = activeTab.label;
+      document.getElementById("active-tab-emoji-toggle").checked = !!activeTab.hasEmojiBox;
       document.getElementById("prev-home-box").style.display = activeTab.hasEmojiBox ? "block" : "none";
-      document.getElementById("board-heading").textContent = `"${activeTab.label}" Board (Drag & Grid Snap)`;
 
       const board = document.getElementById("freeform-board");
       board.classList.toggle("show-grid", document.getElementById("show-grid-toggle").checked);
@@ -584,71 +814,142 @@
       board.style.backgroundSize = `${grid}px ${grid}px`;
       board.innerHTML = "";
 
-      activeTab.widgets.forEach((w) => {
+      let maxBoardBottom = 360;
+
+      (activeTab.widgets || []).forEach((w) => {
         const el = document.createElement("div");
+        const fs = w.fontSize && w.fontSize > 0 ? w.fontSize : 15;
+        const width = w.width && w.width > 0 ? w.width : 420;
+        const height = w.height && w.height > 0 ? w.height : 0;
+
         el.className =
           "widget-item" +
           (w.type === "button" ? " is-button-widget" : "") +
           (w.id === selectedWidgetId ? " selected" : "");
-        el.style.left = w.x + "px";
-        el.style.top = w.y + "px";
+        el.style.left = (w.x || 0) + "px";
+        el.style.top = (w.y || 0) + "px";
+        el.style.width = width + "px";
+        if (height > 0) {
+          el.style.height = height + "px";
+        } else {
+          el.style.height = "auto";
+        }
         if (w.type !== "button") {
-          el.style.width = w.width + "px";
-          el.style.backgroundColor = w.color;
+          el.style.backgroundColor = w.color || "#ffffff";
+          el.style.fontSize = fs + "px";
         }
 
         if (w.type === "button") {
-          el.innerHTML = `<span class="custom-btn-preview" style="background:${w.color}; color:${w.color === "#1890ff" || w.color === "#f45b9c" ? "#fff" : "#111"}">${escapeHtml(w.title)}</span>`;
+          const fg = isDarkColor(w.color) ? "#ffffff" : "#111111";
+          el.innerHTML = `<span class="custom-btn-preview" style="background:${w.color || "#42c96b"}; color:${fg}; font-size:${fs}px;">${escapeHtml(w.title)}</span>`;
         } else if (w.type === "badge") {
-          el.innerHTML = `<strong>${escapeHtml(w.title)}</strong>`;
+          el.innerHTML = `<strong style="display:block;">${escapeHtml(w.title)}</strong>${w.body ? `<div style="margin-top:4px;">${formatBodyHtml(w.body)}</div>` : ""}`;
         } else {
           el.innerHTML = `
-            <div style="font-weight:bold; font-size:1.1rem; margin-bottom:4px;">${escapeHtml(w.title)}</div>
-            <div style="font-size:0.9rem; line-height:1.45;">${escapeHtml(w.body)}</div>
-            ${w.url ? `<div style="margin-top:6px; font-size:0.78rem; color:#1890ff; word-break:break-all;">Link: ${escapeHtml(w.url)}</div>` : ""}
+            <div style="font-weight:bold; font-size:${Math.round(fs * 1.2)}px; margin-bottom:6px;">${escapeHtml(w.title)}</div>
+            <div>${formatBodyHtml(w.body)}</div>
+            ${w.url ? `<div style="margin-top:6px; font-size:12px; color:#1890ff; word-break:break-all;">Link: ${escapeHtml(w.url)}</div>` : ""}
           `;
         }
 
-        makeWidgetDraggable(el, w, board);
+        const handle = document.createElement("div");
+        handle.className = "resize-handle";
+        handle.title = "Drag to resize width and height (0 = auto)";
+        el.appendChild(handle);
+
+        makeWidgetInteractive(el, handle, w, board);
         board.appendChild(el);
+
+        const estH = height > 0 ? height : (el.offsetHeight || 110);
+        maxBoardBottom = Math.max(maxBoardBottom, (w.y || 0) + estH + 40);
       });
 
+      board.style.minHeight = maxBoardBottom + "px";
       updateInspector();
     }
 
-    function makeWidgetDraggable(el, widget, board) {
-      let dragging = false;
-      let startX = 0, startY = 0, origX = 0, origY = 0;
+    function makeWidgetInteractive(el, handle, widget, board) {
+      let mode = null;
+      let startX = 0, startY = 0, origX = 0, origY = 0, origW = 0, origH = 0;
+
+      function selectThisWidget() {
+        if (selectedWidgetId !== widget.id) {
+          selectedWidgetId = widget.id;
+          board.querySelectorAll(".widget-item").forEach((node) => node.classList.remove("selected"));
+          el.classList.add("selected");
+          updateInspector();
+        }
+      }
 
       el.addEventListener("pointerdown", (e) => {
+        if (e.target === handle) return;
+        e.preventDefault();
         e.stopPropagation();
-        selectedWidgetId = widget.id;
-        dragging = true;
-        el.setPointerCapture(e.pointerId);
+        selectThisWidget();
+        mode = "move";
         startX = e.clientX;
         startY = e.clientY;
-        origX = widget.x;
-        origY = widget.y;
-        renderAll();
+        origX = widget.x || 0;
+        origY = widget.y || 0;
+        el.setPointerCapture(e.pointerId);
       });
 
-      el.addEventListener("pointermove", (e) => {
-        if (!dragging) return;
+      handle.addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        selectThisWidget();
+        mode = "resize";
+        startX = e.clientX;
+        startY = e.clientY;
+        origW = widget.width || el.offsetWidth || 280;
+        origH = widget.height || el.offsetHeight || 110;
+        handle.setPointerCapture(e.pointerId);
+      });
+
+      function onMove(e) {
+        if (!mode) return;
         const dx = e.clientX - startX;
         const dy = e.clientY - startY;
-        const maxX = Math.max(0, board.clientWidth - 60);
-        const maxY = Math.max(0, board.clientHeight - 40);
-        widget.x = Math.max(0, Math.min(maxX, snapValue(origX + dx)));
-        widget.y = Math.max(0, Math.min(maxY, snapValue(origY + dy)));
-        el.style.left = widget.x + "px";
-        el.style.top = widget.y + "px";
-      });
 
-      el.addEventListener("pointerup", (e) => {
-        if (!dragging) return;
-        dragging = false;
-        el.releasePointerCapture(e.pointerId);
-      });
+        if (mode === "move") {
+          const maxX = Math.max(0, (board.clientWidth || 700) - el.offsetWidth);
+          const maxY = Math.max(0, (board.clientHeight || 360) - el.offsetHeight);
+          widget.x = Math.max(0, Math.min(maxX, snapValue(origX + dx)));
+          widget.y = Math.max(0, Math.min(maxY, snapValue(origY + dy)));
+          el.style.left = widget.x + "px";
+          el.style.top = widget.y + "px";
+        } else if (mode === "resize") {
+          const maxW = Math.max(100, (board.clientWidth || 700) - (widget.x || 0));
+          const nextW = Math.max(90, Math.min(maxW, snapValue(origW + dx)));
+          const nextH = Math.max(36, snapValue(origH + dy));
+          widget.width = nextW;
+          widget.height = nextH;
+          el.style.width = nextW + "px";
+          el.style.height = nextH + "px";
+          if (selectedWidgetId === widget.id) {
+            document.getElementById("insp-width").value = nextW;
+            document.getElementById("insp-height").value = nextH;
+          }
+        }
+      }
+
+      function onEnd(e) {
+        if (!mode) return;
+        const target = mode === "resize" ? handle : el;
+        mode = null;
+        if (e && target.hasPointerCapture(e.pointerId)) {
+          target.releasePointerCapture(e.pointerId);
+        }
+        renderAll();
+      }
+
+      el.addEventListener("pointermove", onMove);
+      el.addEventListener("pointerup", onEnd);
+      el.addEventListener("pointercancel", onEnd);
+
+      handle.addEventListener("pointermove", onMove);
+      handle.addEventListener("pointerup", onEnd);
+      handle.addEventListener("pointercancel", onEnd);
     }
 
     document.getElementById("freeform-board").addEventListener("pointerdown", () => {
@@ -658,26 +959,33 @@
 
     function addWidget(type) {
       const tab = getActiveTab();
-      const id = "w_" + Date.now();
+      const id = "w_" + Date.now() + "_" + Math.floor(Math.random() * 999);
       const count = tab.widgets.length;
       const widget = {
         id,
         type,
         title: type === "button" ? "Click Me :)" : type === "badge" ? "NEW!" : "New Card",
-        body: type === "button" || type === "badge" ? "" : "Edit this text in the inspector on the left.",
+        body: type === "button" || type === "badge" ? "" : "Auto-sizes to fit your text. Drag the corner handle to resize.",
         url: "",
         download: false,
         color: type === "button" ? "#42c96b" : type === "badge" ? "#ffae19" : "#ffffff",
+        fontSize: 0,
         x: snapValue(20 + (count % 4) * 30),
-        y: snapValue(20 + (count % 5) * 40),
-        width: 300
+        y: snapValue(20 + (count % 5) * 45),
+        width: type === "button" ? 240 : 520,
+        height: 0
       };
       tab.widgets.push(widget);
       selectedWidgetId = id;
       renderAll();
     }
 
-    function addNewTab() {
+    document.getElementById("add-btn-widget").addEventListener("click", () => addWidget("button"));
+    document.getElementById("add-card-widget").addEventListener("click", () => addWidget("card"));
+    document.getElementById("add-note-widget").addEventListener("click", () => addWidget("note"));
+    document.getElementById("add-badge-widget").addEventListener("click", () => addWidget("badge"));
+
+    document.getElementById("add-tab-btn").addEventListener("click", () => {
       const name = prompt("Name for the new tab:");
       if (!name || !name.trim()) return;
       const id = "tab_" + Date.now();
@@ -690,11 +998,22 @@
       state.activeTabId = id;
       selectedWidgetId = null;
       renderAll();
-    }
+    });
+
+    document.getElementById("del-tab-btn").addEventListener("click", () => {
+      if (state.tabs.length <= 1) {
+        alert("You need at least one tab!");
+        return;
+      }
+      state.tabs = state.tabs.filter((t) => t.id !== state.activeTabId);
+      state.activeTabId = state.tabs[0].id;
+      selectedWidgetId = null;
+      renderAll();
+    });
 
     function updateInspector() {
       const tab = getActiveTab();
-      const w = tab.widgets.find((item) => item.id === selectedWidgetId);
+      const w = (tab.widgets || []).find((item) => item.id === selectedWidgetId);
       const noMsg = document.getElementById("no-selection-msg");
       const fields = document.getElementById("inspector-fields");
       if (!w) {
@@ -704,15 +1023,28 @@
       }
       noMsg.style.display = "none";
       fields.style.display = "block";
-      document.getElementById("insp-title").value = w.title;
-      document.getElementById("insp-body").value = w.body;
-      document.getElementById("insp-url").value = w.url;
+      document.getElementById("insp-title").value = w.title || "";
+      document.getElementById("insp-body").value = w.body || "";
+      document.getElementById("insp-url").value = w.url || "";
       document.getElementById("insp-download").checked = !!w.download;
-      document.getElementById("insp-color").value = w.color;
-      document.getElementById("insp-width").value = w.width;
+      document.getElementById("insp-color").value = w.color && w.color.startsWith("#") ? w.color : "#ffffff";
+      document.getElementById("insp-width").value = w.width || 420;
+      document.getElementById("insp-height").value = w.height || 0;
+      document.getElementById("insp-font-size").value = w.fontSize || 0;
     }
 
-    ["insp-title", "insp-body", "insp-url", "insp-color", "insp-width"].forEach((id) => {
+    document.querySelectorAll("[data-swatch]").forEach((dot) => {
+      dot.addEventListener("click", () => {
+        const hex = dot.getAttribute("data-swatch");
+        const w = getActiveTab().widgets.find((item) => item.id === selectedWidgetId);
+        if (!w) return;
+        w.color = hex;
+        document.getElementById("insp-color").value = hex;
+        renderAll();
+      });
+    });
+
+    ["insp-title", "insp-body", "insp-url", "insp-color", "insp-width", "insp-height", "insp-font-size"].forEach((id) => {
       document.getElementById(id).addEventListener("input", () => {
         const w = getActiveTab().widgets.find((item) => item.id === selectedWidgetId);
         if (!w) return;
@@ -720,9 +1052,19 @@
         w.body = document.getElementById("insp-body").value;
         w.url = document.getElementById("insp-url").value;
         w.color = document.getElementById("insp-color").value;
-        w.width = parseInt(document.getElementById("insp-width").value, 10) || 260;
+        w.width = Math.max(80, parseInt(document.getElementById("insp-width").value, 10) || 420);
+        w.height = Math.max(0, parseInt(document.getElementById("insp-height").value, 10) || 0);
+        w.fontSize = Math.max(0, parseInt(document.getElementById("insp-font-size").value, 10) || 0);
         renderAll();
       });
+    });
+
+    document.getElementById("auto-size-item-btn").addEventListener("click", () => {
+      const w = getActiveTab().widgets.find((item) => item.id === selectedWidgetId);
+      if (!w) return;
+      w.height = 0;
+      w.fontSize = 0;
+      renderAll();
     });
 
     document.getElementById("insp-download").addEventListener("change", (e) => {
@@ -730,20 +1072,43 @@
       if (w) w.download = e.target.checked;
     });
 
-    function snapSelected() {
+    document.getElementById("snap-item-btn").addEventListener("click", () => {
       const w = getActiveTab().widgets.find((item) => item.id === selectedWidgetId);
       if (!w) return;
-      w.x = snapValue(w.x);
-      w.y = snapValue(w.y);
+      w.x = snapValue(w.x || 0);
+      w.y = snapValue(w.y || 0);
+      w.width = Math.max(80, snapValue(w.width || 420));
+      if (w.height > 0) w.height = Math.max(36, snapValue(w.height));
       renderAll();
-    }
+    });
 
-    function deleteSelected() {
+    document.getElementById("del-item-btn").addEventListener("click", () => {
       const tab = getActiveTab();
       tab.widgets = tab.widgets.filter((item) => item.id !== selectedWidgetId);
       selectedWidgetId = null;
       renderAll();
-    }
+    });
+
+    document.getElementById("prev-site-title").addEventListener("input", (e) => {
+      state.siteTitle = e.target.textContent;
+      document.getElementById("site-title-input").value = state.siteTitle;
+    });
+    document.getElementById("prev-site-sub").addEventListener("input", (e) => {
+      state.siteSub = e.target.textContent;
+      document.getElementById("site-sub-input").value = state.siteSub;
+    });
+    document.getElementById("prev-toybox-heading").addEventListener("input", (e) => {
+      state.toyboxHeading = e.target.textContent;
+      document.getElementById("toybox-heading-input").value = state.toyboxHeading;
+    });
+    document.getElementById("prev-board-heading").addEventListener("input", (e) => {
+      state.boardHeading = e.target.textContent;
+      document.getElementById("board-heading-input").value = state.boardHeading;
+    });
+    document.getElementById("prev-footer-text").addEventListener("input", (e) => {
+      state.footerText = e.target.textContent;
+      document.getElementById("footer-text-input").value = state.footerText;
+    });
 
     document.getElementById("site-title-input").addEventListener("input", (e) => {
       state.siteTitle = e.target.value;
@@ -753,49 +1118,137 @@
       state.siteSub = e.target.value;
       renderAll();
     });
+    document.getElementById("footer-text-input").addEventListener("input", (e) => {
+      state.footerText = e.target.value;
+      renderAll();
+    });
+    document.getElementById("arena-height-input").addEventListener("input", (e) => {
+      state.arenaHeight = Math.max(140, Math.min(700, parseInt(e.target.value, 10) || 260));
+      renderAll();
+    });
+    document.getElementById("active-tab-name-input").addEventListener("input", (e) => {
+      getActiveTab().label = e.target.value;
+      renderAll();
+    });
+    document.getElementById("active-tab-emoji-toggle").addEventListener("change", (e) => {
+      getActiveTab().hasEmojiBox = e.target.checked;
+      renderAll();
+      if (e.target.checked) respawnEmojis();
+    });
+    document.getElementById("toybox-heading-input").addEventListener("input", (e) => {
+      state.toyboxHeading = e.target.value;
+      renderAll();
+    });
+    document.getElementById("reroll-btn-text-input").addEventListener("input", (e) => {
+      state.rerollBtnText = e.target.value;
+      renderAll();
+    });
+    document.getElementById("arena-hint-input").addEventListener("input", (e) => {
+      state.arenaHint = e.target.value;
+      renderAll();
+    });
+    document.getElementById("board-heading-input").addEventListener("input", (e) => {
+      state.boardHeading = e.target.value;
+      renderAll();
+    });
+    document.getElementById("board-helper-input").addEventListener("input", (e) => {
+      state.boardHelper = e.target.value;
+      renderAll();
+    });
     document.getElementById("grid-size-input").addEventListener("input", renderAll);
     document.getElementById("show-grid-toggle").addEventListener("change", renderAll);
 
-    // --- Always-Random Floating Emoji Physics + Inertia Drag + Bounce ---
-    const ALL_EMOJIS = [
-      "😎","🖱️","🎮","⚡","🟡","🚀","👾","🔥","🎲","🤖","🌀","⭐",
-      "🎯","🛸","🍕","🐸","💥","🎪","💎","🌈","👻","🕹️","⚡","🍌",
-      "🦆","🔮","🧩","🎸","🍩","🦊","🐙","🛹","🧨","🌟","🍀","🎈"
-    ];
+    document.getElementById("quick-add-emoji-btn").addEventListener("click", () => {
+      const inp = document.getElementById("quick-emoji-input");
+      const added = extractEmojisFromText(inp.value);
+      if (!added.length) return;
+      const pool = extractEmojisFromText(getParsedEmojiPool().concat(added).join(""));
+      state.emojiPool = pool;
+      if (!state.emojiCount) {
+        state.emojiCount = Math.min(10, pool.length);
+        document.getElementById("emoji-count-input").value = state.emojiCount;
+      }
+      document.getElementById("emoji-pool-input").value = pool.join("");
+      document.getElementById("emoji-pool-count").textContent = String(pool.length);
+      inp.value = "";
+      respawnEmojis();
+    });
+
+    document.getElementById("clear-pool-btn").addEventListener("click", () => {
+      state.emojiPool = [];
+      state.emojiCount = 0;
+      document.getElementById("emoji-count-input").value = 0;
+      document.getElementById("emoji-pool-input").value = "";
+      document.getElementById("emoji-pool-count").textContent = "0";
+      respawnEmojis();
+    });
+
+    document.getElementById("emoji-pool-input").addEventListener("input", () => {
+      const pool = getParsedEmojiPool();
+      state.emojiPool = pool;
+      document.getElementById("emoji-pool-count").textContent = String(pool.length);
+    });
+
+    document.getElementById("emoji-pool-input").addEventListener("change", () => {
+      const pool = getParsedEmojiPool();
+      state.emojiPool = pool;
+      document.getElementById("emoji-pool-input").value = pool.join("");
+      respawnEmojis();
+    });
+
+    document.getElementById("emoji-size-input").addEventListener("input", (e) => {
+      state.emojiSize = Math.max(18, Math.min(120, parseInt(e.target.value, 10) || 40));
+      simBodies.forEach((b) => {
+        b.size = state.emojiSize;
+        b.el.style.fontSize = state.emojiSize + "px";
+      });
+    });
+
+    document.getElementById("reroll-sidebar-btn").addEventListener("click", respawnEmojis);
+    document.getElementById("prev-reroll-btn").addEventListener("click", respawnEmojis);
 
     let simBodies = [];
     const arenaEl = document.getElementById("emoji-arena");
 
     function respawnEmojis() {
-      state.emojiCount = Math.max(3, Math.min(30, parseInt(document.getElementById("emoji-count-input").value, 10) || 10));
+      state.emojiCount = Math.max(0, Math.min(200, parseInt(document.getElementById("emoji-count-input").value, 10) || 0));
+      state.emojiSize = Math.max(18, Math.min(120, parseInt(document.getElementById("emoji-size-input").value, 10) || 40));
+      state.emojiPool = getParsedEmojiPool();
+
       arenaEl.querySelectorAll(".phys-emoji").forEach((n) => n.remove());
       simBodies = [];
 
-      const w = arenaEl.clientWidth || 600;
-      const h = arenaEl.clientHeight || 320;
+      if (!state.emojiPool.length || state.emojiCount <= 0) return;
 
-      for (let i = 0; i < state.emojiCount; i++) {
-        const symbol = ALL_EMOJIS[Math.floor(Math.random() * ALL_EMOJIS.length)];
+      const w = arenaEl.clientWidth || 720;
+      const h = arenaEl.clientHeight || state.arenaHeight || 260;
+      const sz = state.emojiSize;
+      const chosen = pickRandomEmojis(state.emojiPool, state.emojiCount);
+
+      for (let i = 0; i < chosen.length; i++) {
+        const symbol = chosen[i];
         const el = document.createElement("div");
         el.className = "phys-emoji";
         el.textContent = symbol;
+        el.style.fontSize = sz + "px";
         arenaEl.appendChild(el);
 
         const body = {
           el,
-          x: 20 + Math.random() * Math.max(40, w - 70),
-          y: 20 + Math.random() * Math.max(40, h - 70),
-          vx: (Math.random() - 0.5) * 3.2,
-          vy: (Math.random() - 0.5) * 3.2,
+          x: 16 + Math.random() * Math.max(20, w - sz - 24),
+          y: 16 + Math.random() * Math.max(20, h - sz - 24),
+          vx: (Math.random() - 0.5) * 3.0,
+          vy: (Math.random() - 0.5) * 3.0,
           rot: (Math.random() - 0.5) * 20,
           vrot: (Math.random() - 0.5) * 1.5,
           dragging: false,
           targetX: 0,
           targetY: 0,
-          size: 42
+          size: sz
         };
 
         el.addEventListener("pointerdown", (e) => {
+          e.preventDefault();
           body.dragging = true;
           el.setPointerCapture(e.pointerId);
           const rect = arenaEl.getBoundingClientRect();
@@ -810,77 +1263,92 @@
           body.targetY = e.clientY - rect.top - body.size / 2;
         });
 
-        el.addEventListener("pointerup", (e) => {
+        function stopEmojiDrag(e) {
           if (!body.dragging) return;
           body.dragging = false;
-          el.releasePointerCapture(e.pointerId);
-        });
+          if (e && el.hasPointerCapture(e.pointerId)) {
+            el.releasePointerCapture(e.pointerId);
+          }
+        }
+
+        el.addEventListener("pointerup", stopEmojiDrag);
+        el.addEventListener("pointercancel", stopEmojiDrag);
 
         simBodies.push(body);
       }
     }
 
     function stepPhysics() {
-      const maxW = Math.max(60, arenaEl.clientWidth - 44);
-      const maxH = Math.max(60, arenaEl.clientHeight - 44);
+      if (simBodies.length) {
+        const sz = state.emojiSize || 40;
+        const maxW = Math.max(40, (arenaEl.clientWidth || 720) - sz);
+        const maxH = Math.max(40, (arenaEl.clientHeight || state.arenaHeight || 260) - sz);
 
-      simBodies.forEach((b) => {
-        if (b.dragging) {
-          // Springy inertia pull toward pointer
-          const ax = (b.targetX - b.x) * 0.22;
-          const ay = (b.targetY - b.y) * 0.22;
-          b.vx = b.vx * 0.65 + ax;
-          b.vy = b.vy * 0.65 + ay;
-          b.vrot = b.vx * 0.8;
-        } else {
-          // Gentle ambient float + air damping so thrown emojis stay lively
-          b.vx += (Math.random() - 0.5) * 0.08;
-          b.vy += (Math.random() - 0.5) * 0.08;
-          const speed = Math.hypot(b.vx, b.vy);
-          if (speed > 2.4) {
-            b.vx *= 0.985;
-            b.vy *= 0.985;
-          } else if (speed < 0.6) {
-            b.vx *= 1.03;
-            b.vy *= 1.03;
+        simBodies.forEach((b) => {
+          if (b.dragging) {
+            const ax = (b.targetX - b.x) * 0.22;
+            const ay = (b.targetY - b.y) * 0.22;
+            b.vx = b.vx * 0.65 + ax;
+            b.vy = b.vy * 0.65 + ay;
+            b.vrot = b.vx * 0.8;
+          } else {
+            b.vx += (Math.random() - 0.5) * 0.08;
+            b.vy += (Math.random() - 0.5) * 0.08;
+            const speed = Math.hypot(b.vx, b.vy);
+            if (speed > 2.4) {
+              b.vx *= 0.985;
+              b.vy *= 0.985;
+            } else if (speed < 0.6) {
+              b.vx *= 1.03;
+              b.vy *= 1.03;
+            }
+            b.vrot *= 0.98;
           }
-          b.vrot *= 0.98;
-        }
 
-        b.x += b.vx;
-        b.y += b.vy;
-        b.rot += b.vrot;
+          b.x += b.vx;
+          b.y += b.vy;
+          b.rot += b.vrot;
 
-        // Elastic bounce off white arena walls
-        if (b.x < 0) {
-          b.x = 0;
-          b.vx = Math.abs(b.vx) * 0.88;
-          b.vrot = -b.vrot;
-        } else if (b.x > maxW) {
-          b.x = maxW;
-          b.vx = -Math.abs(b.vx) * 0.88;
-          b.vrot = -b.vrot;
-        }
+          if (b.x < 0) {
+            b.x = 0;
+            b.vx = Math.abs(b.vx) * 0.88;
+            b.vrot = -b.vrot;
+          } else if (b.x > maxW) {
+            b.x = maxW;
+            b.vx = -Math.abs(b.vx) * 0.88;
+            b.vrot = -b.vrot;
+          }
 
-        if (b.y < 0) {
-          b.y = 0;
-          b.vy = Math.abs(b.vy) * 0.88;
-          b.vrot = -b.vrot;
-        } else if (b.y > maxH) {
-          b.y = maxH;
-          b.vy = -Math.abs(b.vy) * 0.88;
-          b.vrot = -b.vrot;
-        }
+          if (b.y < 0) {
+            b.y = 0;
+            b.vy = Math.abs(b.vy) * 0.88;
+            b.vrot = -b.vrot;
+          } else if (b.y > maxH) {
+            b.y = maxH;
+            b.vy = -Math.abs(b.vy) * 0.88;
+            b.vrot = -b.vrot;
+          }
 
-        b.el.style.transform = `translate(${b.x.toFixed(1)}px, ${b.y.toFixed(1)}px) rotate(${b.rot.toFixed(1)}deg)`;
-      });
+          b.el.style.transform = `translate(${b.x.toFixed(1)}px, ${b.y.toFixed(1)}px) rotate(${b.rot.toFixed(1)}deg)`;
+        });
+      }
 
       requestAnimationFrame(stepPhysics);
     }
 
-    // --- Export Standalone index.html ---
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
     function generateExportHTML() {
-      const serializedState = JSON.stringify(state);
+      state.emojiPool = getParsedEmojiPool();
+      const serializedState = JSON.stringify(state).replace(/<\/script>/gi, "<\\/script>");
+      const closeScript = "</" + "script>";
+
       return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -910,24 +1378,25 @@
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
     .emoji-arena {
-      position: relative; width: 100%; height: 360px; background: #fff;
+      position: relative; width: 100%; background: #fff;
       border: 2px solid var(--ink-black); border-radius: 14px; overflow: hidden;
       user-select: none; touch-action: none; margin-bottom: 14px;
       background-image: radial-gradient(#e0e0e0 1.5px, transparent 1.5px); background-size: 20px 20px;
     }
     .arena-hint { position: absolute; bottom: 10px; right: 14px; font-size: 0.85rem; color: #555; pointer-events: none; }
-    .phys-emoji { position: absolute; left: 0; top: 0; font-size: 2.6rem; line-height: 1; cursor: grab; will-change: transform; filter: drop-shadow(2px 2px 0 rgba(0,0,0,0.18)); }
+    .phys-emoji { position: absolute; left: 0; top: 0; line-height: 1; cursor: grab; will-change: transform; user-select: none; -webkit-user-select: none; filter: drop-shadow(2px 2px 0 rgba(0,0,0,0.18)); }
     .phys-emoji:active { cursor: grabbing; }
-    .board-area { position: relative; width: 100%; min-height: 360px; }
+    .board-area { position: relative; width: 100%; min-height: 220px; }
     .board-widget { position: absolute; border: 2px solid var(--ink-black); border-radius: 14px; padding: 14px 16px; background: #fff; }
     .board-btn {
-      position: absolute; display: inline-block; text-decoration: none; font-weight: bold;
-      border: 2px solid var(--ink-black); border-radius: 10px; padding: 10px 18px; cursor: pointer;
+      position: absolute; display: inline-flex; align-items: center; justify-content: center;
+      text-decoration: none; font-weight: bold; border: 2px solid var(--ink-black);
+      border-radius: 10px; padding: 10px 18px; cursor: pointer;
     }
     .board-btn:hover { filter: brightness(0.95); }
     @media (max-width: 720px) {
       .board-area { position: static; min-height: auto; display: flex; flex-direction: column; gap: 12px; }
-      .board-widget, .board-btn { position: static; width: 100% !important; }
+      .board-widget, .board-btn { position: static; width: 100% !important; height: auto !important; }
     }
     .status-bar { text-align: center; font-size: 0.9rem; padding: 10px; }
   </style>
@@ -940,21 +1409,64 @@
     </header>
     <nav class="box nav-bar" id="nav-bar"></nav>
     <div id="panels-root"></div>
-    <footer class="box status-bar" id="status-bar">Ready :) — ${escapeHtml(state.siteTitle)}</footer>
+    <footer class="box status-bar" id="status-bar">${escapeHtml(state.footerText)}</footer>
   </div>
 
   <!-- MAKER_STATE:${serializedState} -->
   <script>
     const SITE_DATA = ${serializedState};
-    const ALL_EMOJIS = ["😎","🖱️","🎮","⚡","🟡","🚀","👾","🔥","🎲","🤖","🌀","⭐","🎯","🛸","🍕","🐸","💥","🎪","💎","🌈","👻","🕹️","🍌","🦆","🔮","🧩","🎸","🍩","🦊","🐙","🛹","🧨"];
+    const ALL_EMOJIS = Array.isArray(SITE_DATA.emojiPool) ? SITE_DATA.emojiPool : [];
+
+    function pickUniqueEmojis(pool, count) {
+      if (!pool.length || count <= 0) return [];
+      const src = [...pool];
+      for (let i = src.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [src[i], src[j]] = [src[j], src[i]];
+      }
+      if (count <= src.length) return src.slice(0, count);
+      const out = [...src];
+      while (out.length < count) out.push(src[Math.floor(Math.random() * src.length)]);
+      return out;
+    }
 
     function esc(s) {
-      return String(s || "").replace(/&/g,"&").replace(/</g,"<").replace(/>/g,">").replace(/"/g,""");
+      return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    }
+    function renderBody(bodyText) {
+      const lines = String(bodyText || "").split(/\\r?\\n/);
+      const parts = [];
+      let ul = [];
+      function flush() {
+        if (ul.length) {
+          parts.push("<ul style=\\"margin:6px 0 0;padding-left:20px;line-height:1.5;\\">" + ul.join("") + "</ul>");
+          ul = [];
+        }
+      }
+      for (const l of lines) {
+        const t = l.trim();
+        if (!t) { flush(); continue; }
+        if (/^[-•*]\\s+/.test(t)) {
+          ul.push("<li>" + esc(t.replace(/^[-•*]\\s+/, "")) + "</li>");
+        } else {
+          flush();
+          parts.push("<p style=\\"margin:0 0 6px;line-height:1.5;\\">" + esc(t) + "</p>");
+        }
+      }
+      flush();
+      return parts.join("");
+    }
+    function darkBg(hex) {
+      const c = String(hex || "").replace("#", "");
+      if (c.length !== 6) return false;
+      const r = parseInt(c.slice(0, 2), 16), g = parseInt(c.slice(2, 4), 16), b = parseInt(c.slice(4, 6), 16);
+      return (r * 0.299 + g * 0.587 + b * 0.114) < 135;
     }
 
     const navBar = document.getElementById("nav-bar");
     const panelsRoot = document.getElementById("panels-root");
     const statusBar = document.getElementById("status-bar");
+    const arenaH = SITE_DATA.arenaHeight || 260;
 
     SITE_DATA.tabs.forEach((tab, idx) => {
       const btn = document.createElement("button");
@@ -974,73 +1486,95 @@
       panel.id = "panel-" + tab.id;
 
       let arenaHTML = "";
-      if (tab.hasEmojiBox) {
-        arenaHTML = '<div class="emoji-arena" id="emoji-arena"><span class="arena-hint">drag & fling the floating emojis!</span></div>';
+      if (tab.hasEmojiBox && ALL_EMOJIS.length > 0 && (SITE_DATA.emojiCount || 0) > 0) {
+        arenaHTML = '<div class="emoji-arena" id="emoji-arena" style="height:' + arenaH + 'px;"><span class="arena-hint">' + esc(SITE_DATA.arenaHint || "") + '</span></div>';
       }
 
-      let maxBottom = 260;
-      const widgetsHTML = tab.widgets.map(w => {
-        maxBottom = Math.max(maxBottom, (w.y || 0) + 140);
-        const textColor = (w.color === "#1890ff" || w.color === "#f45b9c") ? "#fff" : "#111";
+      const widgetsHTML = (tab.widgets || []).map(w => {
+        const fs = w.fontSize && w.fontSize > 0 ? w.fontSize : 15;
+        const hStyle = w.height && w.height > 0 ? ";height:" + w.height + "px" : ";height:auto";
+        const textColor = darkBg(w.color) ? "#fff" : "#111";
         if (w.type === "button") {
           const href = w.url ? esc(w.url) : "#";
           const dl = w.download ? " download" : "";
-          return \`<a class="board-btn" href="\${href}"\${dl} style="left:\${w.x}px; top:\${w.y}px; background:\${w.color}; color:\${textColor};">\${esc(w.title)}</a>\`;
+          return \`<a class="board-btn" href="\${href}"\${dl} style="left:\${w.x}px;top:\${w.y}px;width:\${w.width}px\${hStyle};background:\${w.color};color:\${textColor};font-size:\${fs}px;">\${esc(w.title)}</a>\`;
         }
-        return \`<div class="board-widget" style="left:\${w.x}px; top:\${w.y}px; width:\${w.width}px; background:\${w.color};">
-          <h3 style="margin:0 0 6px;">\${esc(w.title)}</h3>
-          <p style="margin:0; line-height:1.5;">\${esc(w.body)}</p>
+        return \`<div class="board-widget" style="left:\${w.x}px;top:\${w.y}px;width:\${w.width}px\${hStyle};background:\${w.color};font-size:\${fs}px;">
+          <h3 style="margin:0 0 6px;font-size:\${Math.round(fs * 1.2)}px;">\${esc(w.title)}</h3>
+          \${renderBody(w.body)}
         </div>\`;
       }).join("");
 
-      panel.innerHTML = arenaHTML + \`<div class="board-area" style="min-height:\${maxBottom}px;">\${widgetsHTML}</div>\`;
+      panel.innerHTML = arenaHTML + \`<div class="board-area" id="board-\${tab.id}">\${widgetsHTML}</div>\`;
       panelsRoot.appendChild(panel);
     });
 
+    function syncAutoBoardHeights() {
+      document.querySelectorAll(".board-area").forEach(board => {
+        let bottom = 200;
+        board.querySelectorAll(".board-widget, .board-btn").forEach(el => {
+          const top = parseFloat(el.style.top) || 0;
+          bottom = Math.max(bottom, top + el.offsetHeight + 28);
+        });
+        board.style.minHeight = bottom + "px";
+      });
+    }
+    window.addEventListener("load", syncAutoBoardHeights);
+    window.addEventListener("resize", syncAutoBoardHeights);
+    setTimeout(syncAutoBoardHeights, 50);
+
     const arena = document.getElementById("emoji-arena");
-    if (arena) {
+    if (arena && ALL_EMOJIS.length > 0) {
       const bodies = [];
-      const count = SITE_DATA.emojiCount || 10;
-      for (let i = 0; i < count; i++) {
-        const sym = ALL_EMOJIS[Math.floor(Math.random() * ALL_EMOJIS.length)];
+      const count = SITE_DATA.emojiCount || 0;
+      const sz = SITE_DATA.emojiSize || 40;
+      const chosen = pickUniqueEmojis(ALL_EMOJIS, count);
+      for (let i = 0; i < chosen.length; i++) {
+        const sym = chosen[i];
         const el = document.createElement("div");
         el.className = "phys-emoji";
         el.textContent = sym;
+        el.style.fontSize = sz + "px";
         arena.appendChild(el);
+        const w = arena.clientWidth || 760;
+        const h = arena.clientHeight || arenaH;
         const b = {
           el,
-          x: 20 + Math.random() * Math.max(40, (arena.clientWidth || 600) - 70),
-          y: 20 + Math.random() * Math.max(40, (arena.clientHeight || 340) - 70),
-          vx: (Math.random() - 0.5) * 3.2,
-          vy: (Math.random() - 0.5) * 3.2,
+          x: 16 + Math.random() * Math.max(20, w - sz - 24),
+          y: 16 + Math.random() * Math.max(20, h - sz - 24),
+          vx: (Math.random() - 0.5) * 3.0,
+          vy: (Math.random() - 0.5) * 3.0,
           rot: (Math.random() - 0.5) * 20,
           vrot: (Math.random() - 0.5) * 1.5,
           dragging: false, targetX: 0, targetY: 0
         };
         el.addEventListener("pointerdown", e => {
+          e.preventDefault();
           b.dragging = true;
           el.setPointerCapture(e.pointerId);
           const r = arena.getBoundingClientRect();
-          b.targetX = e.clientX - r.left - 21;
-          b.targetY = e.clientY - r.top - 21;
+          b.targetX = e.clientX - r.left - sz / 2;
+          b.targetY = e.clientY - r.top - sz / 2;
         });
         el.addEventListener("pointermove", e => {
           if (!b.dragging) return;
           const r = arena.getBoundingClientRect();
-          b.targetX = e.clientX - r.left - 21;
-          b.targetY = e.clientY - r.top - 21;
+          b.targetX = e.clientX - r.left - sz / 2;
+          b.targetY = e.clientY - r.top - sz / 2;
         });
-        el.addEventListener("pointerup", e => {
+        function stopDrag(e) {
           if (!b.dragging) return;
           b.dragging = false;
-          el.releasePointerCapture(e.pointerId);
-        });
+          if (e && el.hasPointerCapture(e.pointerId)) el.releasePointerCapture(e.pointerId);
+        }
+        el.addEventListener("pointerup", stopDrag);
+        el.addEventListener("pointercancel", stopDrag);
         bodies.push(b);
       }
 
       function tick() {
-        const maxW = Math.max(60, arena.clientWidth - 44);
-        const maxH = Math.max(60, arena.clientHeight - 44);
+        const maxW = Math.max(40, (arena.clientWidth || 760) - sz);
+        const maxH = Math.max(40, (arena.clientHeight || arenaH) - sz);
         bodies.forEach(b => {
           if (b.dragging) {
             const ax = (b.targetX - b.x) * 0.22;
@@ -1067,104 +1601,158 @@
       }
       tick();
     }
-  <\/script>
+  ${closeScript}
 </body>
 </html>`;
     }
 
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&")
-        .replace(/</g, "<")
-        .replace(/>/g, ">")
-        .replace(/"/g, """);
-    }
-
     document.getElementById("export-html-btn").addEventListener("click", () => {
       const blob = new Blob([generateExportHTML()], { type: "text/html" });
+      const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
+      a.href = url;
       a.download = "index.html";
+      document.body.appendChild(a);
       a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     });
 
     document.getElementById("copy-html-btn").addEventListener("click", async () => {
-      await navigator.clipboard.writeText(generateExportHTML());
-      alert("Copied full index.html code to clipboard!");
+      const html = generateExportHTML();
+      try {
+        await navigator.clipboard.writeText(html);
+        alert("Copied full index.html code to clipboard!");
+      } catch (err) {
+        const ta = document.createElement("textarea");
+        ta.value = html;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        alert("Copied full index.html code to clipboard!");
+      }
     });
 
-    // --- Import Modal ---
-    document.getElementById("import-html-btn").addEventListener("click", () => {
-      document.getElementById("import-modal").style.display = "flex";
-    });
+    const importModal = document.getElementById("import-modal");
+    const importTextarea = document.getElementById("import-textarea");
+    const importStatus = document.getElementById("import-status");
+    const importFileInput = document.getElementById("import-file-input");
+
+    function openImportModal() {
+      importStatus.textContent = "";
+      importModal.classList.add("open");
+      importTextarea.focus();
+    }
+
     function closeImportModal() {
-      document.getElementById("import-modal").style.display = "none";
-    }
-    function runImport() {
-      const raw = document.getElementById("import-textarea").value.trim();
-      if (!raw) return;
-      const stateMatch = raw.match(/<!-- MAKER_STATE:([\s\S]*?) -->/);
-      if (stateMatch) {
-        try {
-          state = JSON.parse(stateMatch[1]);
-          document.getElementById("site-title-input").value = state.siteTitle;
-          document.getElementById("site-sub-input").value = state.siteSub;
-          document.getElementById("emoji-count-input").value = state.emojiCount || 10;
-          selectedWidgetId = null;
-          renderAll();
-          respawnEmojis();
-          closeImportModal();
-          return;
-        } catch (err) {}
-      }
-      // Fallback: parse basic HTML headings/buttons into active tab
-      const doc = new DOMParser().parseFromString(raw, "text/html");
-      const titleEl = doc.querySelector(".site-title, h1");
-      if (titleEl) {
-        state.siteTitle = titleEl.textContent.trim();
-        document.getElementById("site-title-input").value = state.siteTitle;
-      }
-      const imported = [];
-      let yOffset = 20;
-      doc.querySelectorAll(".app-card, article").forEach((card, i) => {
-        const h = card.querySelector("h2, h3");
-        const p = card.querySelector("p");
-        imported.push({
-          id: "imp_" + i + "_" + Date.now(),
-          type: "card",
-          title: h ? h.textContent.trim() : "Imported Card",
-          body: p ? p.textContent.trim() : "",
-          url: "",
-          download: false,
-          color: "#ffffff",
-          x: 20,
-          y: yOffset,
-          width: 460
-        });
-        yOffset += 150;
-      });
-      doc.querySelectorAll("a.btn").forEach((link, i) => {
-        imported.push({
-          id: "imp_btn_" + i + "_" + Date.now(),
-          type: "button",
-          title: link.textContent.trim() || "Button",
-          body: "",
-          url: link.getAttribute("href") || "",
-          download: link.hasAttribute("download"),
-          color: "#42c96b",
-          x: 20,
-          y: yOffset,
-          width: 240
-        });
-        yOffset += 60;
-      });
-      if (imported.length) {
-        getActiveTab().widgets = imported;
-      }
-      renderAll();
-      closeImportModal();
+      importModal.classList.remove("open");
     }
 
+    document.getElementById("import-html-btn").addEventListener("click", openImportModal);
+    document.getElementById("cancel-import-btn").addEventListener("click", closeImportModal);
+
+    importModal.addEventListener("click", (e) => {
+      if (e.target === importModal) closeImportModal();
+    });
+
+    importFileInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        importTextarea.value = String(reader.result || "");
+        importStatus.textContent = "Loaded file: " + file.name + " — click 'Load Into Maker'.";
+      };
+      reader.readAsText(file);
+    });
+
+    function runImport() {
+      const raw = (importTextarea.value || "").trim();
+      if (!raw) {
+        importStatus.textContent = "Paste HTML code or select an index.html file first.";
+        return;
+      }
+
+      try {
+        const stateMatch = raw.match(/<!--\s*MAKER_STATE:([\s\S]*?)\s*-->/);
+        if (stateMatch) {
+          const parsed = JSON.parse(stateMatch[1]);
+          if (parsed && typeof parsed === "object") {
+            state = {
+              ...state,
+              ...parsed,
+              emojiPool: Array.isArray(parsed.emojiPool) ? extractEmojisFromText(parsed.emojiPool) : [],
+              tabs: Array.isArray(parsed.tabs) && parsed.tabs.length ? parsed.tabs : state.tabs
+            };
+            selectedWidgetId = null;
+            syncInputsFromState();
+            renderAll();
+            respawnEmojis();
+            closeImportModal();
+            return;
+          }
+        }
+
+        const doc = new DOMParser().parseFromString(raw, "text/html");
+        const titleEl = doc.querySelector(".site-title, header h1, h1");
+        if (titleEl && titleEl.textContent.trim()) {
+          state.siteTitle = titleEl.textContent.trim();
+        }
+        const subEl = doc.querySelector(".subtitle, header p");
+        if (subEl && subEl.textContent.trim()) {
+          state.siteSub = subEl.textContent.trim();
+        }
+
+        const imported = [];
+        let yOffset = 20;
+
+        doc.querySelectorAll("section .card, .app-card, article, .board-widget").forEach((card, i) => {
+          const h = card.querySelector("h2, h3, h4");
+          const clone = card.cloneNode(true);
+          if (clone.querySelector("h1, h2, h3, h4")) clone.querySelector("h1, h2, h3, h4").remove();
+          clone.querySelectorAll("a, button").forEach((el) => el.remove());
+          const lines = [];
+          clone.querySelectorAll("p, li").forEach((node) => {
+            const t = (node.textContent || "").trim();
+            if (t) lines.push(node.tagName === "LI" ? "- " + t : t);
+          });
+          const bodyText = lines.length ? lines.join("\n") : (clone.textContent || "").trim();
+
+          imported.push({
+            id: "imp_card_" + i + "_" + Date.now(),
+            type: "card",
+            title: h ? h.textContent.trim() : "Card",
+            body: bodyText,
+            url: "",
+            download: false,
+            color: "#ffffff",
+            fontSize: 0,
+            x: 20,
+            y: yOffset,
+            width: 660,
+            height: 0
+          });
+          yOffset += Math.max(140, lines.length * 24 + 85);
+        });
+
+        if (imported.length) {
+          getActiveTab().widgets = imported;
+          selectedWidgetId = imported[0].id;
+        }
+
+        syncInputsFromState();
+        renderAll();
+        respawnEmojis();
+        closeImportModal();
+      } catch (err) {
+        importStatus.textContent = "Couldn't parse that HTML: " + (err && err.message ? err.message : "unknown error");
+      }
+    }
+
+    document.getElementById("confirm-import-btn").addEventListener("click", runImport);
+
+    syncInputsFromState();
     renderAll();
     respawnEmojis();
     stepPhysics();
